@@ -1,0 +1,176 @@
+{
+ "job": {
+  "title": "Warehouse Supervisor",
+  "company": "",
+  "post": "Lead 10-15 people, improve unload and pick times, scheduling, safety. 2+ years leading a team. Forklift certification required. Excel."
+ },
+ "resume": {
+  "name": "Marcus Hill",
+  "contact": [
+   "Columbus, OH",
+   "(555) 010-0163",
+   "marcus.hill@example.com"
+  ],
+  "summary": "Shift lead who runs a team of 8 at Target and cut truck unload time from 4 hours to 3. I write the weekly schedule, train the new hires and do the safety walk before every truck.",
+  "skills": [
+   {
+    "group": "Leading people",
+    "items": [
+     "weekly scheduling for a team of 8",
+     "training new hires"
+    ]
+   },
+   {
+    "group": "Warehouse",
+    "items": [
+     "truck unload",
+     "cycle counts",
+     "inventory",
+     "pallet jack",
+     "safety walks"
+    ]
+   },
+   {
+    "group": "Computer",
+    "items": [
+     "Excel"
+    ]
+   }
+  ],
+  "jobs": [
+   {
+    "title": "Shift lead",
+    "company": "Target",
+    "place": "",
+    "dates": "2021 to now",
+    "bullets": [
+     "Cut truck unload from 4 hours to 3 by having two people sort by aisle on the dock, so pallets went straight to the floor.",
+     "Run a team of 8 and write their schedule every week in Excel.",
+     "Do the safety walk before every truck: dock plate, straps and pallet jacks.",
+     "Trained about 12 new hires since becoming lead.",
+     "Do the weekly cycle counts for the back room."
+    ]
+   },
+   {
+    "title": "Cashier",
+    "company": "Kroger",
+    "place": "",
+    "dates": "2018 to 2021",
+    "bullets": [
+     "Ran a register and counted my own drawer."
+    ]
+   }
+  ],
+  "education": [
+   {
+    "what": "GED",
+    "when": "2017"
+   }
+  ]
+ },
+ "cover": [
+  "Hello,",
+  "I'm applying for the Warehouse Supervisor job. I'm a shift lead at Target, where I run a team of 8. Our trucks took 4 hours to unload. I had two people sort by aisle on the dock while the rest pulled, so pallets went straight to the floor. Now it takes 3 hours.",
+  "Your post asks for someone who can handle unload times, scheduling and safety. I write the schedule every week in Excel and do the safety walk before every truck.",
+  "One thing to be straight about: you ask for forklift certification and I don't have it yet. I use a pallet jack every day. Is that something you'd train for, or do I need it before I start?",
+  "I'd be glad to come see the floor. My number is (555) 010-0163."
+ ],
+ "match": [
+  {
+   "need": "Lead 10 to 15 people",
+   "have": "Partly",
+   "quote": "run a team of 8",
+   "do": "Say 8. Don't round up. Have a story ready about a hard shift with all 8."
+  },
+  {
+   "need": "Improve unload times",
+   "have": "Yes",
+   "quote": "cut truck unload from 4 hours to 3",
+   "do": "Your best proof. It's the first line of your resume. Say how you did it."
+  },
+  {
+   "need": "Improve pick times",
+   "have": "Not yet",
+   "quote": "",
+   "do": "You've unloaded, not picked. Say so if asked, then use the sort-by-aisle story."
+  },
+  {
+   "need": "Scheduling",
+   "have": "Yes",
+   "quote": "I write the schedule for the 8 people every week in Excel.",
+   "do": "Know how you handle a call-out the same morning."
+  },
+  {
+   "need": "Safety",
+   "have": "Yes",
+   "quote": "I do the safety walk before every truck.",
+   "do": "Think of one thing you caught on a walk."
+  },
+  {
+   "need": "2+ years leading a team",
+   "have": "Yes",
+   "quote": "Shift lead, Target, 2021-now",
+   "do": "Give the month you became lead if they ask."
+  },
+  {
+   "need": "Forklift certification (required)",
+   "have": "Not yet",
+   "quote": "",
+   "do": "It says required. Call before you apply and ask if they train. Or look up a local class first."
+  },
+  {
+   "need": "Excel",
+   "have": "Yes",
+   "quote": "every week in Excel",
+   "do": "Be ready to say what your sheet looks like."
+  }
+ ],
+ "verdict": "Worth applying, but ask about the forklift first. It's the one thing that could end it.",
+ "questions": [
+  {
+   "q": "You've led 8 people. We have 10 to 15. What changes?",
+   "why": "It's the gap they can see on your resume.",
+   "use": "Don't argue the number. Say what you already do for 8, the weekly schedule and the training, and what you'd do the first week: learn every name and find out who already knows the dock."
+  },
+  {
+   "q": "Walk me through how you cut the unload time.",
+   "why": "They want to know you did it and can do it again.",
+   "use": "Four hours. Two people sorting by aisle on the dock. Pallets straight to the floor. Three hours. Then stop talking."
+  },
+  {
+   "q": "Are you forklift certified?",
+   "why": "The post says it's required.",
+   "use": "\"No, not yet. I use a pallet jack every day. Do you train for it, or should I get it before I start?\""
+  },
+  {
+   "q": "Two people call out an hour before a truck. What do you do?",
+   "why": "Scheduling on paper is easy. This is the real job.",
+   "use": "Use a true day it happened. Who did you call, what did you skip, when did the truck finish? [Pick the day before you go.]"
+  },
+  {
+   "q": "Tell me about a time you stopped work because something wasn't safe.",
+   "why": "They asked for safety in the post.",
+   "use": "You check the dock plate, straps and pallet jacks before every truck. Pick one time you found a problem. [Think of it now.]"
+  },
+  {
+   "q": "How do you handle somebody who keeps showing up late?",
+   "why": "New supervisors often let it slide.",
+   "use": "Say what you really do with your 8. Private talk first, what happens next, and whether it worked."
+  },
+  {
+   "q": "Why leave Target?",
+   "why": "They're checking whether you'll leave them too.",
+   "use": "Say what you're going toward, a bigger floor and a bigger team. Nothing bad about Target."
+  }
+ ],
+ "ask_them": [
+  "What does a good first 90 days look like here?",
+  "How long does a truck take to unload now, and what do you want it to be?",
+  "What happened with the last person in this job?"
+ ],
+ "todo": [
+  "The company name wasn't in the post. Add it to the cover note if you find it.",
+  "Add the month you became shift lead.",
+  "Add the store city for Target and Kroger if you want it on there."
+ ]
+}

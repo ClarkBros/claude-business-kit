@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Main service] in [Town] | [Business name]</title>
+<meta name="description" content="[What you do], [where]. [One real reason to pick you]. [What to do next].">
+<link rel="canonical" href="[https://yourdomain.com/]">
+<meta property="og:type" content="website">
+<meta property="og:title" content="[Business name]: [main service] in [Town]">
+<meta property="og:description" content="[Same promise as the headline, in one line]">
+<meta property="og:url" content="[https://yourdomain.com/]">
+<meta property="og:image" content="[https://yourdomain.com/]share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Business name], [main service] in [Town]">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "[LocalBusiness or a closer type, see references/launch.md]",
+  "name": "[Business name]",
+  "url": "[https://yourdomain.com/]",
+  "telephone": "[phone]",
+  "address": {"@type": "PostalAddress", "addressLocality": "[Town]", "addressRegion": "[State]", "addressCountry": "US"},
+  "areaServed": ["[Area 1]", "[Area 2]"]
+}
+</script>
+<style>
+/* FONTS: young-serif, figtree */
+:root{
+  --field:#dfe9ea;   /* misty wall */
+  --ink:#1d3140;
+  --paper:#f9fbfb;
+  --wash:#ccdadd;
+  --go:#7b2f4c;      /* plum button */
+  --on-go:#ffffff;
+  --display:"Young Serif",Georgia,"Times New Roman",serif;
+  --text:"Figtree","Segoe UI",Roboto,sans-serif;
+}
+/* contrast: ink/field, ink/paper, ink/wash, on-go/go, go/paper */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--field);color:var(--ink);font:400 1.14rem/1.65 var(--text)}
+a{color:inherit}h1,h2,h3,p,ul,dl,figure{margin:0}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+.in{width:min(1040px,100% - 44px);margin-inline:auto}
+.narrow{width:min(660px,100% - 44px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 30px;border-radius:99px;background:var(--go);color:var(--on-go);font-weight:600;text-decoration:none}
+.btn:hover{box-shadow:inset 0 0 0 99px rgb(0 0 0/.14)}
+.quiet{min-height:48px;display:inline-flex;align-items:center;font-weight:600;text-underline-offset:5px}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0}
+.name{font:400 1.35rem/1.2 var(--display);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.hero{display:grid;gap:38px;padding:24px 0 80px;align-items:center}
+h1{font:400 clamp(2.6rem,8.6vw,4.5rem)/1.08 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:1.25rem;margin:22px 0 30px;max-width:36ch}
+.act{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+.arch{aspect-ratio:4/5;max-height:560px;width:100%;border-radius:999px 999px 14px 14px;background:linear-gradient(var(--wash) 62%,#b5c8cc 62%);position:relative;overflow:hidden;display:grid;place-items:center;padding:30px;text-align:center}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sheet{background:var(--paper);border-radius:38px 38px 0 0;padding:84px 0}
+h2{font:400 clamp(2rem,6vw,2.9rem)/1.15 var(--display);margin-bottom:26px;text-wrap:balance}
+details{border-bottom:1px solid var(--wash)}
+summary{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:20px 0;min-height:56px;cursor:pointer;font-size:1.22rem;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span:first-child::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.7em;border-right:2px solid var(--go);border-bottom:2px solid var(--go);transform:rotate(-45deg);transition:transform .2s}
+details[open] summary span:first-child::before{transform:rotate(45deg) translate(-.12em,-.12em)}
+summary span:last-child{white-space:nowrap;font-weight:500}
+details p{padding:0 0 22px 1.3em;max-width:54ch}
+.letter{padding:90px 0}.letter p+p{margin-top:1.1em}.letter .sign{font:400 1.5rem/1 var(--display);margin-top:28px}
+.voice{background:var(--ink);color:#fff;padding:96px 0;text-align:center}
+.voice blockquote{margin:0;font:400 clamp(1.6rem,5vw,2.5rem)/1.35 var(--display)}
+.voice cite{display:block;font:500 1.05rem var(--text);margin-top:22px}
+.visit{background:var(--paper);padding:90px 0}.visit .in{display:grid;gap:44px}
+.visit dl div{display:flex;justify-content:space-between;gap:18px;padding:9px 0}.visit dt{font-weight:600}.visit dd{margin:0;text-align:right}
+footer{background:var(--paper);padding:0 0 44px}footer .in{border-top:1px solid var(--wash);padding-top:18px;display:flex;flex-wrap:wrap;gap:4px 30px;align-items:center}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+.todo{background:#fff6b8;color:#3b3000;padding:0 .3em;border-radius:4px}
+@media(min-width:800px){.hero{grid-template-columns:1.25fr 1fr;gap:80px;padding:34px 0 110px}.visit .in{grid-template-columns:1fr 1fr;gap:90px}.sheet{padding:110px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="name" href="#top">[Business name]</a><a class="quiet" href="tel:[phone]">[phone]</a></div></header>
+<main id="top">
+  <div class="in hero">
+    <div>
+      <h1>[How they will feel or what they get, in their words]</h1>
+      <p class="lede">[What you do, for who, where. One calm sentence.]</p>
+      <div class="act"><a class="btn" href="[booking link]">[Book a visit]</a><a class="quiet" href="#services">See services and prices</a></div>
+    </div>
+    <figure class="arch"><span class="todo">[Photo: you, at work, near a window]</span></figure>
+  </div>
+  <section class="sheet" id="services"><div class="narrow">
+    <h2>[Services and prices]</h2>
+    <details open><summary><span>[Service 1]</span><span>$[00], [00] min</span></summary><p>[What happens, what is included, who it suits.]</p></details>
+    <details><summary><span>[Service 2]</span><span>$[00], [00] min</span></summary><p>[What happens, what is included, who it suits.]</p></details>
+    <details><summary><span>[Service 3]</span><span>$[00], [00] min</span></summary><p>[What happens, what is included, who it suits.]</p></details>
+  </div></section>
+  <section class="letter"><div class="narrow">
+    <h2>[Your first visit]</h2>
+    <p>[Tell them what happens when they walk in. Where to park, who meets them, how long it takes.]</p>
+    <p>[Say the thing people are nervous about, and what you do about it.]</p>
+    <p class="sign">[Your first name]</p>
+  </div></section>
+  <section class="voice"><div class="narrow"><blockquote><span class="todo">[Paste one real review, word for word]</span></blockquote><cite>[First name, where it is posted]</cite></div></section>
+  <section class="visit"><div class="in">
+    <div><h2>[Hours]</h2><dl><div><dt>[Days]</dt><dd>[Hours]</dd></div><div><dt>[Days]</dt><dd>[Hours]</dd></div><div><dt>[Day]</dt><dd>Closed</dd></div></dl></div>
+    <div><h2>[Find us]</h2><p>[Street address]<br>[Town, state, ZIP]</p><p style="margin:14px 0 24px">[Parking or entrance note.]</p><a class="btn" href="[booking link]">[Book a visit]</a></div>
+  </div></section>
+</main>
+<footer><div class="in"><span>[Business name]</span><a href="tel:[phone]">[phone]</a><a href="privacy.html">Privacy</a></div></footer>
+</body>
+</html>

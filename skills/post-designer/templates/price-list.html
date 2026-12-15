@@ -1,0 +1,13 @@
+<!--{"use":"Your prices in one clear picture people can screenshot.","sizes":["portrait","story","square"],"colors":"dark","needs":{"title":"under 5 words","rows":"a list of 3 to 9, each {\"t\": \"service\", \"p\": \"$95\", \"d\": \"short note, optional\"}"},"can":{"note":"what changes the price","cta":"how to book"}}-->
+<style>
+.pl{position:absolute;inset:0;display:grid;grid-template-columns:190px 1fr}
+.pl .side{background:var(--main);color:var(--on-main);position:relative}.pl .side .hd{position:absolute;left:0;top:0;transform-origin:0 0;width:calc(var(--h) - 100px);height:190px;transform:translate(0,calc(var(--h) - 50px)) rotate(-90deg);display:flex;align-items:center}
+.pl .main{padding:60px 60px 50px 56px;display:flex;flex-direction:column;min-width:0}
+.story .pl .main{padding:266px 60px 334px 56px}.story .pl .side .hd{width:1320px;transform:translate(0,calc(var(--h) - 325px)) rotate(-90deg)}
+.pl .rows{flex:1;min-height:0;display:flex;flex-direction:column}
+.pl .rw{flex:1;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:3px solid var(--soft)}
+.pl .rw b{display:block;font-size:38px;line-height:1.15;letter-spacing:-.01em}.pl .rw span{font-size:26px;line-height:1.25;color:var(--quiet);display:block;margin-top:5px}.pl .rw .hd{font-size:60px;white-space:nowrap}
+.pl .n{font-size:27px;line-height:1.35;margin-top:28px;color:var(--quiet)}.pl .c{font-size:34px;font-weight:800;margin-top:18px;line-height:1.25}
+.story .pl .rw span{font-size:31px}.story .pl .n{font-size:32px}.story .pl .rw b{font-size:43px}
+</style>
+<div class="pl"><div class="side" data-turn><div class="hd" data-fit="60,132"><div>{{title}}</div></div></div><div class="main"><div class="rows" data-box>{{#rows}}<div class="rw" data-box><div><b>{{t}}</b>{{#d}}<span>{{d}}</span>{{/d}}</div><div class="hd">{{p}}</div></div>{{/rows}}</div>{{#note}}<div class="n">{{note}}</div>{{/note}}<div class="c">{{cta}}</div></div></div>

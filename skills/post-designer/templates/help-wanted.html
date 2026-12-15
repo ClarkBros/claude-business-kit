@@ -1,0 +1,12 @@
+<!--{"use":"A job opening, set like an old newspaper want ad.","sizes":["square","portrait","story"],"colors":"light","needs":{"job":"the job, 1 to 4 words","pay":"the real pay, like $19 to $23 an hour","points":"a list of 3 or 4 short facts: hours, place, what you need"},"can":{"apply":"how to apply"}}-->
+<style>
+.hw{position:absolute;inset:0;padding:54px}.story .hw{padding:262px 54px 332px}
+.hw .fr{height:100%;border:5px solid var(--ink);outline:2px solid var(--ink);outline-offset:-19px;padding:52px 60px 46px;display:flex;flex-direction:column;text-align:center}
+.hw .k{display:flex;align-items:center;gap:24px;font-size:38px;font-weight:700}.hw .k:before,.hw .k:after{content:"";flex:1;height:5px;background:var(--ink)}
+.hw .j{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:16px 0}
+.hw .pay{background:var(--main);color:var(--on-main);font-size:56px;padding:18px 20px 22px;margin:0 -60px}
+.hw ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;text-align:left;gap:0 50px;margin:28px 0 24px}.hw li{font-size:31px;line-height:1.3;padding:15px 0;border-bottom:2px solid var(--soft);font-weight:500}
+.hw .a{font-size:35px;font-weight:800;line-height:1.25}.hw .w{font-size:29px;margin-top:6px}
+.story .hw .w{font-size:33px}.story .hw li{font-size:36px}.story .hw .a{font-size:42px}
+</style>
+<div class="hw"><div class="fr" data-box><div class="k">Help wanted</div><div class="j hd" data-fit="70,300"><div>{{job}}</div></div><div class="pay hd">{{pay}}</div><ul>{{#points}}<li>{{item}}</li>{{/points}}</ul><div class="a">{{apply}}</div><div class="w">{{{sig}}}</div></div></div>

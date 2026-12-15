@@ -1,0 +1,17 @@
+User-agent: *
+Disallow: /admin/
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+Disallow: /
+
+# Search bots. These help people find you when they ask an AI or a search engine.
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Googlebot
+User-agent: Bingbot
+Disallow: /admin/
+Allow: /
+
+Sitemap: https://daltonexterior.example/sitemap.xml

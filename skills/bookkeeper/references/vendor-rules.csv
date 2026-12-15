@@ -1,0 +1,133 @@
+keyword,category,sure,question
+THANK YOU PAYMENT,Transfer,yes,
+PAYMENT THANK YOU,Transfer,yes,
+CREDIT CARD PAYMENT,Transfer,yes,
+CARDMEMBER SERV,Transfer,yes,
+AUTOPAY PAYMENT,Transfer,check,Is this paying off a credit card? If so the card's own charges are the costs and this is only a transfer.
+ONLINE TRANSFER,Transfer,check,Is this moving money between your own accounts?
+TRANSFER TO,Transfer,check,Is this moving money between your own accounts?
+TRANSFER FROM,Transfer,check,Is this moving money between your own accounts?
+OWNER DRAW,Personal (owner draw),yes,
+STRIPE FEE,Bank and card fees,yes,
+STRIPE,Sales,yes,
+SQUARE INC,Sales,yes,
+SQ *,Sales,check,Is this money from your Square sales or something you bought from a shop that uses Square?
+PAYPAL,Sales,check,PayPal can be a sale or a purchase or a transfer. Which one is this?
+SHOPIFY,Software and subscriptions,yes,
+VENMO,Sales,check,Was this a customer paying you or personal money?
+CASH APP,Sales,check,Was this a customer paying you or personal money?
+ZELLE FROM,Sales,check,Was this a customer paying for jobs? Or a loan or family or your own money going in?
+ZELLE TO,Contract labor,check,Who is this and was it for work? If they did jobs for you they may need a 1099.
+CHECK DEPOSIT,Sales,check,Which jobs do these checks belong to? The bank line does not say who paid.
+MOBILE DEPOSIT,Sales,check,Which jobs do these deposits belong to?
+CASH DEPOSIT,Sales,check,Was this from jobs or your own cash going in?
+INTEREST PAID,Other income,yes,
+INTEREST PAYMENT,Other income,yes,
+IRS,Taxes (not a business cost),check,Is this your own income tax? That is not a cost of the business. Payroll tax is.
+USATAXPYMT,Taxes (not a business cost),check,Is this your own income tax? That is not a cost of the business. Payroll tax is.
+COMPTROLLER,Sales tax paid,check,Is this sales tax you collected from customers and passed on?
+SBA LOAN,Loan payment (not a cost),check,What part of this was interest? Only the interest is a cost.
+KABBAGE,Loan payment (not a cost),check,What part of this was interest? Only the interest is a cost.
+ONDECK,Loan payment (not a cost),check,What part of this was interest? Only the interest is a cost.
+HOME DEPOT,Job materials and supplies,yes,
+LOWES,Job materials and supplies,yes,
+LOWE'S,Job materials and supplies,yes,
+MENARDS,Job materials and supplies,yes,
+ACE HARDWARE,Job materials and supplies,yes,
+HARBOR FREIGHT,Tools and equipment,yes,
+NORTHERN TOOL,Tools and equipment,yes,
+SHERWIN WILLIAMS,Job materials and supplies,yes,
+BENJAMIN MOORE,Job materials and supplies,yes,
+GRAINGER,Job materials and supplies,yes,
+FASTENAL,Job materials and supplies,yes,
+SUNBELT RENTALS,Equipment rental,yes,
+UNITED RENTALS,Equipment rental,yes,
+SHELL,Gas and vehicle,yes,
+EXXON,Gas and vehicle,yes,
+CHEVRON,Gas and vehicle,yes,
+TEXACO,Gas and vehicle,yes,
+VALERO,Gas and vehicle,yes,
+MARATHON,Gas and vehicle,yes,
+CIRCLE K,Gas and vehicle,yes,
+QUIKTRIP,Gas and vehicle,yes,
+QT,Gas and vehicle,yes,
+BUC-EE'S,Gas and vehicle,yes,
+RACETRAC,Gas and vehicle,yes,
+SPEEDWAY,Gas and vehicle,yes,
+7-ELEVEN,Gas and vehicle,yes,
+BP,Gas and vehicle,yes,
+JIFFY LUBE,Gas and vehicle,yes,
+AUTOZONE,Gas and vehicle,yes,
+O'REILLY,Gas and vehicle,yes,
+DISCOUNT TIRE,Gas and vehicle,yes,
+TOLL,Gas and vehicle,yes,
+STATE FARM,Insurance,check,Is this the business policy or your own car or home policy?
+GEICO,Insurance,check,Is this the business policy or your own car or home policy?
+PROGRESSIVE,Insurance,check,Is this the business policy or your own car or home policy?
+ALLSTATE,Insurance,check,Is this the business policy or your own car or home policy?
+NEXT INSURANCE,Insurance,yes,
+HISCOX,Insurance,yes,
+RENT,Rent,check,Is this the shop or is it your home? Home rent is personal. A home office is figured separately at tax time.
+PROPERTY MGMT,Rent,check,Is this the shop or is it your home? Home rent is personal. A home office is figured separately at tax time.
+PUBLIC STORAGE,Rent,yes,
+ADOBE,Software and subscriptions,yes,
+CANVA,Software and subscriptions,yes,
+MAILCHIMP,Software and subscriptions,yes,
+CALENDLY,Software and subscriptions,yes,
+DROPBOX,Software and subscriptions,yes,
+QUICKBOOKS,Software and subscriptions,yes,
+INTUIT,Software and subscriptions,yes,
+GOOGLE WORKSPACE,Software and subscriptions,yes,
+GOOGLE ADS,Advertising,yes,
+MICROSOFT,Software and subscriptions,yes,
+OPENAI,Software and subscriptions,yes,
+CLAUDE,Software and subscriptions,yes,
+JOBBER,Software and subscriptions,yes,
+HOUSECALL PRO,Software and subscriptions,yes,
+PADDLE.NET,Software and subscriptions,yes,
+FACEBK,Advertising,yes,
+META PLATFORMS,Advertising,yes,
+YELP,Advertising,yes,
+NEXTDOOR,Advertising,yes,
+VISTAPRINT,Advertising,yes,
+VERIZON,Phone and internet,check,Is this line all business or shared? Only the business share counts.
+T-MOBILE,Phone and internet,check,Is this line all business or shared? Only the business share counts.
+ATT,Phone and internet,check,Is this line all business or shared? Only the business share counts.
+AT&T,Phone and internet,check,Is this line all business or shared? Only the business share counts.
+SPECTRUM,Phone and internet,check,Is this line all business or shared? Only the business share counts.
+USPS,Shipping and postage,yes,
+UPS,Shipping and postage,yes,
+FEDEX,Shipping and postage,yes,
+OFFICE DEPOT,Office supplies,yes,
+STAPLES,Office supplies,yes,
+GUSTO,Payroll,yes,
+ADP,Payroll,yes,
+OVERDRAFT,Bank and card fees,yes,
+MONTHLY SERVICE FEE,Bank and card fees,yes,
+SERVICE CHARGE,Bank and card fees,yes,
+WIRE FEE,Bank and card fees,yes,
+ATM,Personal (owner draw),check,What was the cash for? With no receipt it counts as personal.
+AMAZON,Job materials and supplies,check,What was bought? Pull the order history to split business from personal.
+AMZN,Job materials and supplies,check,What was bought? Pull the order history to split business from personal.
+WALMART,Job materials and supplies,check,Job supplies or groceries?
+COSTCO,Job materials and supplies,check,Job supplies or groceries?
+SAMS CLUB,Job materials and supplies,check,Job supplies or groceries?
+TARGET,Personal (owner draw),check,Anything here for the business?
+KROGER,Personal (owner draw),check,Groceries are personal. Was any of this job supplies?
+ALDI,Personal (owner draw),check,Groceries are personal. Was any of this job supplies?
+HEB,Personal (owner draw),check,Groceries are personal. Was any of this job supplies?
+PUBLIX,Personal (owner draw),check,Groceries are personal. Was any of this job supplies?
+CHICK-FIL-A,Meals,check,Who were you with and was it about work? Lunch alone on a normal work day is usually personal.
+MCDONALD'S,Meals,check,Who were you with and was it about work? Lunch alone on a normal work day is usually personal.
+STARBUCKS,Meals,check,Who were you with and was it about work? Lunch alone on a normal work day is usually personal.
+CHIPOTLE,Meals,check,Who were you with and was it about work? Lunch alone on a normal work day is usually personal.
+DOORDASH,Meals,check,Who were you with and was it about work? Lunch alone on a normal work day is usually personal.
+UBER EATS,Meals,check,Who were you with and was it about work? Lunch alone on a normal work day is usually personal.
+HULU,Personal (owner draw),yes,
+NETFLIX,Personal (owner draw),yes,
+SPOTIFY,Personal (owner draw),yes,
+DISNEY PLUS,Personal (owner draw),yes,
+AMC,Personal (owner draw),yes,
+CINEMARK,Personal (owner draw),yes,
+PLANET FIT,Personal (owner draw),yes,
+LA FITNESS,Personal (owner draw),yes,

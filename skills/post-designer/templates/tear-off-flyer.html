@@ -1,0 +1,22 @@
+<!--{"use":"A printed flyer for a board or shop window, with phone tabs to cut and pull off.","sizes":["letter","a4"],"colors":"light","needs":{"headline":"what you do for them, under 9 words","services":"a list of 3 to 8 items, each {\"t\": \"service\", \"p\": \"price or blank\"}","tab":"what each tab says, like Ray, gutters"},"can":{"photo":"photo file for the top","intro":"one or two sentences","link":"web address, becomes a QR code people can scan","linktext":"words beside the code","focus":"part of the photo to keep"}}-->
+<style>
+.tf{position:absolute;inset:0;display:flex;flex-direction:column;font-size:30px}
+.tf .top{display:flex;flex-direction:column;background:var(--main);color:var(--on-main);position:relative}
+.tf .pic{height:330px}.tf .hh{height:290px;margin:48px 80px 44px}.a4 .tf .pic{height:410px}
+.tf .mid{flex:1;min-height:0;padding:46px 80px 40px;display:grid;grid-template-columns:1fr 300px;gap:30px 64px;align-content:space-between}
+.tf .mid.noqr{grid-template-columns:1fr}
+.tf .in{font-size:33px;line-height:1.4;grid-column:1/-1;max-width:980px}
+.tf ul{list-style:none}.tf li{display:flex;justify-content:space-between;gap:20px;border-top:2px solid var(--soft);padding:13px 0;font-size:32px;font-weight:600}.tf li:last-child{border-bottom:2px solid var(--soft)}
+.tf li span:last-child{font-weight:800;color:var(--pop-text);white-space:nowrap}
+.tf .qr svg{width:300px;height:300px;display:block}.tf .qr p{font-size:25px;line-height:1.3;margin-top:8px;text-align:center}
+.tf .call{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.tf .call .hd{font-size:82px;white-space:nowrap}.tf .call .nm{font-size:32px;font-weight:700;line-height:1.25}
+.tf .tabs{height:250px;display:grid;grid-template-columns:repeat(10,1fr);border-top:3px dashed var(--ink)}
+.tf .tabs div{border-left:3px dashed var(--ink);writing-mode:vertical-rl;transform:rotate(180deg);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:23px;line-height:1.35;font-weight:600}
+.tf .tabs div:first-child{border-right:0}.tf .tabs div:last-child{border-left:0}.tf .tabs b{font-size:27px;font-weight:800;white-space:nowrap}
+.tf.nopic .hh{height:600px;margin:90px 80px 80px}.tf.nopic li{font-size:40px;padding:19px 0}.tf.nopic .in{font-size:38px}
+</style>
+<div class="tf {{^photo}}nopic{{/photo}}"><div class="top">{{#photo}}<div class="pic"><img class="cover" style="object-position:{{focus}}" src="{{{photo}}}" alt=""></div>{{/photo}}<div class="hd hh" data-fit="70,300"><div>{{headline}}</div></div></div>
+<div class="mid {{^link}}noqr{{/link}}" data-box>{{#intro}}<div class="in">{{intro}}</div>{{/intro}}<ul>{{#services}}<li><span>{{t}}</span><span>{{p}}</span></li>{{/services}}</ul>{{#link}}<div class="qr">{{{qr}}}<p>{{linktext}}</p></div>{{/link}}
+<div class="call"><div class="hd">{{phone}}</div><div class="nm">{{name}}<br>{{site}}</div></div></div>
+<div class="tabs" data-bleed>{{{tabs10}}}</div></div>

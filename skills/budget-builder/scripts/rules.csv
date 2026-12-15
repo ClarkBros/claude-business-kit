@@ -1,0 +1,180 @@
+keyword,category
+RENT,Housing
+MORTGAGE,Housing
+PROPERTY MGMT,Housing
+HOA,Housing
+APARTMENTS,Housing
+ELECTRIC,Utilities
+ENERGY,Utilities
+POWER CO,Utilities
+WATER UTIL,Utilities
+WATER DEPT,Utilities
+GAS CO,Utilities
+SEWER,Utilities
+WASTE MANAGEMENT,Utilities
+COMCAST,Phone and internet
+XFINITY,Phone and internet
+SPECTRUM,Phone and internet
+VERIZON,Phone and internet
+T-MOBILE,Phone and internet
+TMOBILE,Phone and internet
+ATT,Phone and internet
+AT&T,Phone and internet
+MINT MOBILE,Phone and internet
+STATE FARM,Insurance
+GEICO,Insurance
+PROGRESSIVE,Insurance
+ALLSTATE,Insurance
+INSURANCE,Insurance
+INS PREM,Insurance
+KROGER,Groceries
+WALMART,Groceries
+WAL-MART,Groceries
+WM SUPERCENTER,Groceries
+ALDI,Groceries
+PUBLIX,Groceries
+SAFEWAY,Groceries
+H-E-B,Groceries
+HEB,Groceries
+TRADER JOE,Groceries
+WHOLEFDS,Groceries
+WHOLE FOODS,Groceries
+COSTCO,Groceries
+COSTCO GAS,Gas and car
+SAMS CLUB,Groceries
+WEGMANS,Groceries
+FOOD LION,Groceries
+MEIJER,Groceries
+TESCO,Groceries
+SAINSBURY,Groceries
+LIDL,Groceries
+SHELL,Gas and car
+QT,Gas and car
+EXXON,Gas and car
+CHEVRON,Gas and car
+CIRCLE K,Gas and car
+BUC-EE,Gas and car
+SPEEDWAY,Gas and car
+MARATHON,Gas and car
+VALERO,Gas and car
+AUTOZONE,Gas and car
+OREILLY AUTO,Gas and car
+JIFFY LUBE,Gas and car
+CAR WASH,Gas and car
+UBER,Getting around
+LYFT,Getting around
+PARKING,Getting around
+TRANSIT,Getting around
+UBER EATS,Eating out
+DOORDASH,Eating out
+GRUBHUB,Eating out
+MCDONALD,Eating out
+STARBUCKS,Eating out
+CHICK-FIL-A,Eating out
+CHIPOTLE,Eating out
+TACO BELL,Eating out
+WENDYS,Eating out
+BURGER KING,Eating out
+SUBWAY,Eating out
+DUNKIN,Eating out
+DOMINO,Eating out
+PIZZA,Eating out
+CAFE,Eating out
+COFFEE,Eating out
+RESTAURANT,Eating out
+GRILL,Eating out
+TST*,Eating out
+AMC,Fun
+REGAL CINEMA,Fun
+CINEMARK,Fun
+TICKETMASTER,Fun
+STEAM,Fun
+STEAMGAMES,Fun
+NETFLIX,Subscriptions
+HULU,Subscriptions
+SPOTIFY,Subscriptions
+DISNEY PLUS,Subscriptions
+DISNEYPLUS,Subscriptions
+HBO,Subscriptions
+PARAMOUNT+,Subscriptions
+PEACOCK,Subscriptions
+YOUTUBE,Subscriptions
+APPLE.COM/BILL,Subscriptions
+GOOGLE STORAGE,Subscriptions
+GOOGLE ONE,Subscriptions
+AMAZON PRIME,Subscriptions
+AUDIBLE,Subscriptions
+ADOBE,Subscriptions
+CANVA,Subscriptions
+DROPBOX,Subscriptions
+MAILCHIMP,Subscriptions
+CALENDLY,Subscriptions
+LOOMLY,Subscriptions
+PLANET FIT,Subscriptions
+CLUB FEES,Subscriptions
+LA FITNESS,Subscriptions
+OPENAI,Subscriptions
+MICROSOFT 365,Subscriptions
+AMAZON,Shopping
+AMZN,Shopping
+TARGET,Shopping
+BEST BUY,Shopping
+EBAY,Shopping
+ETSY,Shopping
+TJ MAXX,Shopping
+OLD NAVY,Shopping
+HOME DEPOT,Home and tools
+LOWES,Home and tools
+LOWE'S,Home and tools
+SHERWIN WILLIAMS,Home and tools
+ACE HARDWARE,Home and tools
+MENARDS,Home and tools
+IKEA,Home and tools
+CVS,Health
+WALGREENS,Health
+PHARMACY,Health
+DENTAL,Health
+DENTIST,Health
+MEDICAL,Health
+HOSPITAL,Health
+DAYCARE,Kids and school
+CHILDCARE,Kids and school
+SCHOOL,Kids and school
+TUITION,Kids and school
+PETSMART,Pets
+PETCO,Pets
+CHEWY,Pets
+VET,Pets
+VETERINARY,Pets
+STUDENT LOAN,Loan payments
+NAVIENT,Loan payments
+NELNET,Loan payments
+AUTO LOAN,Loan payments
+LOAN PMT,Loan payments
+OVERDRAFT,Bank fees
+NSF FEE,Bank fees
+MONTHLY SERVICE FEE,Bank fees
+ATM FEE,Bank fees
+LATE FEE,Bank fees
+INTEREST CHARGE,Bank fees
+FOREIGN TRANSACTION FEE,Bank fees
+ATM WITHDRAWAL,Cash taken out
+CASH WITHDRAWAL,Cash taken out
+PAYROLL,Income
+DIRECT DEP,Income
+DIR DEP,Income
+CHECK DEPOSIT,Income
+MOBILE DEPOSIT,Income
+STRIPE TRANSFER,Income
+ZELLE FROM,Income
+VENMO CASHOUT,Income
+INTEREST PAID,Income
+CREDIT CARD PAYMENT,Moved money
+CARD PAYMENT THANK YOU,Moved money
+PAYMENT THANK YOU,Moved money
+AUTOPAY PAYMENT,Moved money
+ONLINE TRANSFER,Moved money
+TRANSFER TO SAVINGS,Moved money
+TRANSFER FROM SAVINGS,Moved money
+TRANSFER TO CHK,Moved money
+TRANSFER FROM CHK,Moved money

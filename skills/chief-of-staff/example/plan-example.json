@@ -1,0 +1,36 @@
+{"label":"Made-up sample. Not a real business.","business":"Dalton Exterior Cleaning. Started on a Tuesday, so this runs Tuesday to Tuesday",
+"goal":{"text":"January jobs booked:","have":6200,"need":15000,"money":true,"math":[
+ "Your average job this year is $351, so $8,800 is about 25 more jobs. You book about half the quotes you send. That's about 50 quotes.",
+ "You have about 14 people waiting on a quote now, and 13 or 14 more ask each week. Quote all of them by December 31 and you land near $13,200. The last $1,800 has to come from bigger jobs, so sell roofs ($650) first."]},
+"one_thing":{"do":"Send every quote people are already waiting for, by Friday lunch","why":"Last week 13 people asked and 4 got a price. The week before, 14 asked and 9 did. Up to 14 people want to hire you and haven't heard back. At your usual numbers that's about 7 jobs, or $2,450.","done":"Nobody who asked before Friday is without a price."},
+"days":[
+ {"date":"2026-12-15","top":[{"do":"Answer Karen about Thursday's roof. Check the calendar note below first","when":"before noon"},{"do":"Tell Priya yes to $650 and give her a day","when":"today"},{"do":"Ask Marco if the ladder is fixed. Thursday is a roof job","when":"today"}],"note":"I don't have today's calendar, so these have no set times."},
+ {"date":"2026-12-16","top":[{"do":"Send 3 quotes, oldest first","when":"8-8:30","goal":true},{"do":"Send 3 more quotes, Pat's first","when":"11:30-12","goal":true},{"do":"Finish the November mileage log and send it to Dee","when":"4-5"}]},
+ {"date":"2026-12-17","top":[{"do":"Send 3 quotes from the truck","when":"4:30-5","goal":true}],"note":"One thing today. You're on a roof until 4."},
+ {"date":"2026-12-18","top":[{"do":"Send 3 quotes","when":"8-8:30","goal":true},{"do":"Send the last 2. Offer a roof wash on every one that fits","when":"12:30-1","goal":true},{"do":"Friday check. Five questions","when":"4:30-5"}]},
+ {"date":"2026-12-21","top":[{"do":"Quote everyone who asked over the weekend","when":"8-8:30","goal":true},{"do":"Call everyone who got a price and hasn't answered","when":"12:30-1:30","goal":true},{"do":"Plan the week of January 4. See the note below","when":"4:30-5"}]},
+ {"date":"2026-12-22","top":[{"do":"Send yesterday's quotes","when":"8-8:30","goal":true},{"do":"Decide window prices with Jess","when":"4:30-5"}]}],
+"heads_up":[
+ "Karen says her roof is Thursday. Your calendar has an Ortiz job Wednesday 9 to 11, and a roof job Thursday with no name on it. Are those both Karen? Check before you answer her.",
+ "Tom Beck wrote \"Thanks, looks great!\" on Monday. You still have a Beck job Wednesday 1 to 3:30. If it's done, you just got 3 hours back.",
+ "Pat's asking for a gutter price. You already quoted $180 on November 12. Pat now says it's two stories. Is it still $180?",
+ "Priya wants the first week of January. That's the week you're taking down lights for twelve customers. Book her before Jess fills the days."],
+"slipped":[
+ {"what":"Quotes not sent","age":"9 from last week, up to 5 from the week before","now":"It's the one thing this week"},
+ {"what":"Ladder repair (Marco)","age":"No date was ever set","now":"Ask today. Needed by Thursday"},
+ {"what":"November mileage log","age":"Dee needs it before Friday, and you see an accountant Friday at 9","now":"Wednesday at 4"},
+ {"what":"Window price decision","age":"You said you'd have numbers by \"next Tuesday\"","now":"Tuesday the 22nd at 4:30. If you meant today, tell me"},
+ {"what":"Two shirts for the new guy (Marco)","age":"You asked for it the same day","now":"Ask when you ask about the ladder"}],
+"numbers":[
+ {"name":"People who asked for a quote","before":"14","now":"13","means":"Fine. Getting asked isn't the problem."},
+ {"name":"Quotes you sent","before":"9","now":"4","means":"This is the problem. Down more than half."},
+ {"name":"Asked and got a price","before":"64%","now":"31%","means":"Two out of three people heard nothing."},
+ {"name":"Jobs booked","before":"5","now":"2","means":"Down because the quotes are down."},
+ {"name":"Booked, out of quotes sent","before":"56%","now":"50%","means":"About the same. People still say yes when they get a price."}],
+"leave":["Window price talk before Tuesday. It won't change January by Friday.","Lena Fox. She picked someone else.","The Shopify, LinkedIn and Home Depot emails."],
+"waiting":[
+ {"who":"Karen Ortiz","by":"noon today","wants":"Is the roof still on for Thursday? Her HOA needs to know.","draft":"Hi Karen, yes, we're on for your roof Thursday. We'll be there at 8am. Ray\n\n(Only send this once you've checked that Thursday's job is hers.)"},
+ {"who":"Priya Shah","by":"today","wants":"Is $650 still good? Wants the first week of January.","draft":"Hi Priya, yes, $650 is still good. I can do [day, week of January 4] at 9am. Want it? Ray"},
+ {"who":"Pat Lindgren","by":"Wednesday","wants":"Gutter price for a two story, and do you do screens?","draft":"Hi Pat, gutters on a two story are [price]. Takes about [hours]. Screens: [yes or no, and price]. Want me to hold a day? Ray"},
+ {"who":"Dee Alvarez","by":"Wednesday night","wants":"November mileage log, before Friday.","draft":"Hi Dee, here's November mileage. Tell me if you need anything else before Friday. Ray"}],
+"ask":["What's on today? It isn't on the calendar you gave me.","Do you work Saturday? I left the weekend empty.","How long does a quote take you? I planned 10 minutes each.","Does the $6,200 already count Priya's $650? I assumed not."]}

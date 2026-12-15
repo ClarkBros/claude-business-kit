@@ -1,0 +1,459 @@
+{
+ "business": "Dalton Exterior Cleaning",
+ "label": "SAMPLE. Every business here is made up, and the links go nowhere. Yours will be real.",
+ "place": "Dallas and Tarrant counties, Texas",
+ "date": "December 15, 2026",
+ "yours": [
+  {
+   "service": "Roof wash",
+   "price": 650,
+   "note": "$125 under the only local roof price I found, and theirs stops at one story and 3,000 sq ft. You have room."
+  },
+  {
+   "service": "Gutter cleaning, one story",
+   "price": 180,
+   "note": "Nothing to fix. The $119 one is a 'starts at' price, so the real gap is smaller than it looks."
+  },
+  {
+   "service": "Gutter cleaning, two story",
+   "price": null,
+   "note": "Everyone who posts both charges more for two stories: $60 more at one, $125 more at the other. You quoted Pat $180, and Pat just said the house is two story."
+  },
+  {
+   "service": "Driveway pressure wash",
+   "price": 420,
+   "note": "You quoted $420 for one driveway in October and never heard back. The posted price for an average driveway is $125. Check what your $420 covers."
+  },
+  {
+   "service": "Window washing",
+   "price": 260,
+   "note": "Nobody local posts a whole-house price. They charge per window, so count windows. See the same-price point below."
+  },
+  {
+   "service": "Holiday lights",
+   "price": 900,
+   "note": "In their range, near the bottom. Their page says takedown and storage are included. Check that yours are too."
+  }
+ ],
+ "prices": [
+  {
+   "service": "Roof wash",
+   "business": "Competitor A",
+   "place": "Northside, serves DFW",
+   "low": 775,
+   "high": null,
+   "unit": "job",
+   "kind": "fixed",
+   "quote": "One Story House Roof Cleaning ($775.00/each). Up to 3000 sq ft, larger homes will require an estimate",
+   "url": "https://example.com/competitor-page-1",
+   "read": "December 15, 2026",
+   "fresh": "Saved copy of the page. Check it live."
+  },
+  {
+   "service": "Roof wash",
+   "business": "Competitor A",
+   "place": "Northside, serves DFW",
+   "low": 875,
+   "high": null,
+   "unit": "job",
+   "kind": "fixed",
+   "quote": "Two Story House Roof Cleaning ($875.00/each). Up to 3000 sq ft",
+   "url": "https://example.com/competitor-page-1",
+   "read": "December 15, 2026",
+   "fresh": "Saved copy of the page. Check it live.",
+   "same_job": false,
+   "why_not": "Two story. Your price doesn't say which."
+  },
+  {
+   "service": "Gutter cleaning, one story",
+   "business": "Competitor A",
+   "place": "Northside, serves DFW",
+   "low": 119,
+   "high": null,
+   "unit": "job",
+   "kind": "starting",
+   "quote": "Gutter Cleaning starts at $119 for single-story homes and $179 for two-story homes",
+   "url": "https://example.com/competitor-page-1",
+   "read": "December 15, 2026",
+   "fresh": "Saved copy of the page. Check it live."
+  },
+  {
+   "service": "Gutter cleaning, one story",
+   "business": "Competitor G",
+   "place": "Garland",
+   "low": 225,
+   "high": null,
+   "unit": "job",
+   "kind": "fixed",
+   "quote": "One-Story Home Gutter Cleaning: Original price $225",
+   "url": "https://example.com/competitor-page-2",
+   "read": "December 15, 2026"
+  },
+  {
+   "service": "Gutter cleaning, one story",
+   "business": "Competitor G",
+   "place": "Garland",
+   "low": 123.75,
+   "high": null,
+   "unit": "job",
+   "kind": "deal",
+   "quote": "One-Story Home Gutter Cleaning: From $123.75",
+   "url": "https://example.com/competitor-page-2",
+   "read": "December 15, 2026",
+   "same_job": false,
+   "why_not": "a deal site price. Not what they charge direct."
+  },
+  {
+   "service": "Gutter cleaning, one story",
+   "business": "Competitor C",
+   "place": "Dallas page",
+   "low": 249,
+   "high": 499,
+   "unit": "job",
+   "kind": "range",
+   "quote": "Pricing: $249-$499 for most residential homes without gutter guards",
+   "url": "https://example.com/competitor-page-3",
+   "read": "December 15, 2026",
+   "same_job": false,
+   "why_not": "Covers all home sizes, so it isn't a one-story price."
+  },
+  {
+   "service": "Gutter cleaning, two story",
+   "business": "Competitor A",
+   "place": "Northside, serves DFW",
+   "low": 179,
+   "high": null,
+   "unit": "job",
+   "kind": "starting",
+   "quote": "Gutter Cleaning starts at $119 for single-story homes and $179 for two-story homes",
+   "url": "https://example.com/competitor-page-1",
+   "read": "December 15, 2026",
+   "fresh": "Saved copy of the page. Check it live."
+  },
+  {
+   "service": "Gutter cleaning, two story",
+   "business": "Competitor G",
+   "place": "Garland",
+   "low": 350,
+   "high": null,
+   "unit": "job",
+   "kind": "fixed",
+   "quote": "Two-Story Home Gutter Cleaning: Original $350",
+   "url": "https://example.com/competitor-page-2",
+   "read": "December 15, 2026"
+  },
+  {
+   "service": "Gutter cleaning, two story",
+   "business": "Competitor G",
+   "place": "Garland",
+   "low": 192.5,
+   "high": null,
+   "unit": "job",
+   "kind": "deal",
+   "quote": "Two-Story Home Gutter Cleaning: now $192.50",
+   "url": "https://example.com/competitor-page-2",
+   "read": "December 15, 2026",
+   "same_job": false,
+   "why_not": "a deal site price. Not what they charge direct."
+  },
+  {
+   "service": "Driveway pressure wash",
+   "business": "Competitor A",
+   "place": "Northside, serves DFW",
+   "low": 125,
+   "high": null,
+   "unit": "job",
+   "kind": "fixed",
+   "quote": "Driveway Cleaning - Average Driveway ($125.00/each)",
+   "url": "https://example.com/competitor-page-1",
+   "read": "December 15, 2026",
+   "fresh": "Saved copy of the page. Check it live."
+  },
+  {
+   "service": "Driveway pressure wash",
+   "business": "Competitor B",
+   "place": "Aubrey",
+   "low": 0.15,
+   "high": null,
+   "unit": "sq ft",
+   "kind": "rough",
+   "quote": "Normally its 15 cents a Square foot",
+   "url": "https://example.com/competitor-page-4",
+   "read": "December 15, 2026",
+   "same_job": false,
+   "why_not": "Priced by the square foot.",
+   "match_unit": "sq ft"
+  },
+  {
+   "service": "Driveway pressure wash",
+   "business": "Competitor A",
+   "place": "Northside, serves DFW",
+   "low": 499,
+   "high": null,
+   "unit": "job",
+   "kind": "fixed",
+   "quote": "Total House Wash, One Story: $499.00 each. Up to 2,000 sq ft",
+   "url": "https://example.com/competitor-page-1",
+   "read": "December 15, 2026",
+   "fresh": "Saved copy of the page. Check it live.",
+   "same_job": false,
+   "why_not": "Whole house, not a driveway."
+  },
+  {
+   "service": "Window washing",
+   "business": "Competitor D",
+   "place": "Garland",
+   "low": 13,
+   "high": null,
+   "unit": "window, in and out",
+   "kind": "fixed",
+   "quote": "Our regular prices are $13 per window (inside and out)",
+   "url": "https://example.com/competitor-page-5",
+   "read": "December 15, 2026",
+   "same_job": false,
+   "why_not": "Priced per window.",
+   "match_unit": "windows, inside and out"
+  },
+  {
+   "service": "Window washing",
+   "business": "Competitor D",
+   "place": "Garland",
+   "low": 8,
+   "high": null,
+   "unit": "window, outside",
+   "kind": "fixed",
+   "quote": "and $8 for out only",
+   "url": "https://example.com/competitor-page-5",
+   "read": "December 15, 2026",
+   "same_job": false,
+   "why_not": "Priced per window, outside only."
+  },
+  {
+   "service": "Window washing",
+   "business": "Competitor E",
+   "place": "Dallas",
+   "low": 3,
+   "high": 7,
+   "unit": "window",
+   "kind": "rough",
+   "quote": "Our base price can be around $3.00-$7.00 per window",
+   "url": "https://example.com/competitor-page-6",
+   "read": "December 15, 2026",
+   "same_job": false,
+   "why_not": "Priced per window, and they say 'around'."
+  },
+  {
+   "service": "Holiday lights",
+   "business": "Competitor F",
+   "place": "Dallas-Fort Worth",
+   "low": 750,
+   "high": 2500,
+   "unit": "job",
+   "kind": "range",
+   "quote": "Most homes range $750 to $2,500+",
+   "url": "https://example.com/competitor-page-7",
+   "read": "December 15, 2026"
+  },
+  {
+   "service": "Window washing",
+   "business": "Competitor A",
+   "place": "Northside, serves DFW",
+   "low": 4,
+   "high": null,
+   "unit": "window, outside",
+   "kind": "rough",
+   "quote": "Exterior Window Cleaning ($4.00/each). the price below will provide you with a rough idea",
+   "url": "https://example.com/competitor-page-1",
+   "read": "December 15, 2026",
+   "fresh": "Saved copy of the page. Check it live.",
+   "same_job": false,
+   "why_not": "Priced per window, and it's a rough guide."
+  },
+  {
+   "service": "Window washing",
+   "business": "Competitor A",
+   "place": "Northside, serves DFW",
+   "low": 4,
+   "high": null,
+   "unit": "window, inside",
+   "kind": "rough",
+   "quote": "Interior Window Cleaning: $4.00 each",
+   "url": "https://example.com/competitor-page-1",
+   "read": "December 15, 2026",
+   "fresh": "Saved copy of the page. Check it live.",
+   "same_job": false,
+   "why_not": "Priced per window, and it's a rough guide."
+  }
+ ],
+ "your_offers": {
+  "Posts prices online": "Free quotes",
+  "Price changes by story": "No",
+  "Comes back if you're not happy": "Once, within 7 days",
+  "Says insured": "Yes",
+  "Discount for more than one job": ""
+ },
+ "offers": {
+  "features": [
+   "Posts prices online",
+   "Price changes by story",
+   "Comes back if you're not happy",
+   "Says insured",
+   "Discount for more than one job"
+  ],
+  "rows": [
+   {
+    "business": "Competitor A",
+    "url": "https://example.com/competitor-page-1",
+    "says": {
+     "Posts prices online": "Yes, about 20",
+     "Price changes by story": "Yes",
+     "Says insured": "\"fully insured\""
+    }
+   },
+   {
+    "business": "Competitor G",
+    "url": "https://example.com/competitor-page-2",
+    "says": {
+     "Posts prices online": "On a deal site",
+     "Price changes by story": "Yes"
+    }
+   },
+   {
+    "business": "Competitor C",
+    "url": "https://example.com/competitor-page-3",
+    "says": {
+     "Posts prices online": "A range",
+     "Comes back if you're not happy": "Missed work fixed if you tell them within 30 days"
+    }
+   },
+   {
+    "business": "Competitor D",
+    "url": "https://example.com/competitor-page-5",
+    "says": {
+     "Posts prices online": "Yes, per window",
+     "Comes back if you're not happy": "\"We guarantee our work\", no details"
+    }
+   },
+   {
+    "business": "Competitor E",
+    "url": "https://example.com/competitor-page-6",
+    "says": {
+     "Posts prices online": "Rough, per window",
+     "Discount for more than one job": "\"Recurring and Referral Discounts available\", no amount"
+    }
+   },
+   {
+    "business": "Competitor B",
+    "url": "https://example.com/competitor-page-4",
+    "says": {
+     "Posts prices online": "Per sq ft",
+     "Discount for more than one job": "A percentage off, no number"
+    }
+   },
+   {
+    "business": "Competitor F",
+    "url": "https://example.com/competitor-page-7",
+    "says": {
+     "Posts prices online": "Yes, ranges",
+     "Price changes by story": "Yes",
+     "Comes back if you're not happy": "In-season fixes included"
+    }
+   },
+   {
+    "business": "Competitor O",
+    "url": "https://example.com/competitor-page-8",
+    "says": {
+     "Posts prices online": "No",
+     "Comes back if you're not happy": "\"Satisfaction Guaranteed\"",
+     "Says insured": "\"Fully Insured\""
+    }
+   },
+   {
+    "business": "Competitor P",
+    "url": "https://example.com/competitor-page-9",
+    "says": {
+     "Posts prices online": "No",
+     "Discount for more than one job": "\"discounts when you bundle\", no amount"
+    }
+   },
+   {
+    "business": "Competitor Q",
+    "url": "https://example.com/competitor-page-10",
+    "says": {
+     "Posts prices online": "No",
+     "Discount for more than one job": "\"Bundled service plans\", no amount"
+    }
+   }
+  ]
+ },
+ "gaps": [
+  {
+   "gap": "A bundle with a real price on it",
+   "evidence": "Four of ten mention bundles or repeat discounts. None of them says how much.",
+   "checked": 10,
+   "try": "Post one: gutters plus roof wash, one price, one visit. Your two prices add up to $830 today.",
+   "sure": "Fairly sure"
+  },
+  {
+   "gap": "One price for all the windows on a house",
+   "evidence": "The window prices I found from three local businesses are per window, or need a visit first.",
+   "checked": 3,
+   "try": "Post a price for up to [number] windows, one story. People like knowing the total.",
+   "sure": "Less sure, small sample"
+  }
+ ],
+ "left_out": [
+  {
+   "business": "Competitor H",
+   "why": "It's on a Dallas page, but the business is in Springfield, North Carolina. $10 a window there tells you nothing here.",
+   "url": "https://example.com/competitor-page-11"
+  },
+  {
+   "business": "Competitor I",
+   "why": "Came up in a Dallas search with a full price list. The phone number is from Alberta, Canada.",
+   "url": "https://example.com/competitor-page-12"
+  },
+  {
+   "business": "Competitor J",
+   "why": "Its numbers are averages across lots of pros, not one business's price.",
+   "url": "https://example.com/competitor-page-13"
+  },
+  {
+   "business": "Competitor K",
+   "why": "The Dallas page says from $599, but it also talks about Massachusetts pricing. Can't tell if $599 is for Dallas.",
+   "url": "https://example.com/competitor-page-14"
+  },
+  {
+   "business": "Competitor L",
+   "why": "Says $146 'starting price' and never says for what.",
+   "url": "https://example.com/competitor-page-15"
+  },
+  {
+   "business": "Competitor M",
+   "why": "Says $75 'starting price' and never says for what.",
+   "url": "https://example.com/competitor-page-16"
+  },
+  {
+   "business": "Competitor N",
+   "why": "Says $350 'starting price' and never says for what.",
+   "url": "https://example.com/competitor-page-17"
+  }
+ ],
+ "findings": [
+  "Roof wash: you're the cheap one. $650 against $775 for a one-story roof up to 3,000 sq ft.",
+  "Gutters: you charge one price for every house. Both businesses that post by story charge more for two stories, $60 more at one and $125 more at the other.",
+  "Driveways: $420 is more than three times the one posted price for an average driveway, $125. That may be why Hank went quiet. Or your job is bigger. The sheet can't tell.",
+  "Windows: your $260 matches Competitor D ($13 a window, inside and out) on a 20-window house. Past 20 windows you're under them, and you may not know it."
+ ],
+ "moves": [
+  "Set a two-story gutter price before you answer Pat. The posted ones run from $179 to $350.",
+  "Say what $420 of pressure washing covers, in square feet. If it's only a driveway, it's high.",
+  "Try $725 on the next new roof quote. That's still under the $775 I found. Honor the $650 you already quoted Priya."
+ ],
+ "watch": [
+  "The Competitor A prices come from a saved copy of the page. Open the link and check before you quote them to anyone.",
+  "Most local businesses don't post prices. Eight more pages I read show none at all, so this is a small group.",
+  "Roof wash and driveway each rest on one competitor. Call two more and ask, as a homeowner would.",
+  "The $225 and $350 gutter prices are the 'original price' on a a deal site. Real customers may pay less."
+ ]
+}

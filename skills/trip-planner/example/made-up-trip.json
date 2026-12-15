@@ -1,0 +1,297 @@
+{
+ "title": "Three days in Lisbon",
+ "place": "Lisbon, Portugal",
+ "start": "2027-04-16",
+ "people": "two people",
+ "currency": "€",
+ "clock": 24,
+ "checked": "2026-12-15",
+ "note": "A made-up trip for a couple who like old streets, good food and one museum a day, and don't want to rush.",
+ "book": [
+  {
+   "what": "Belém Tower",
+   "when": "As soon as April tickets show up",
+   "why": "It reopened in May 2026 after a year of repairs, and news reports say only 900 people a day get in.",
+   "link": "https://www.museusemonumentos.pt/en/pagina/tickets"
+  },
+  {
+   "what": "Jerónimos Monastery",
+   "when": "Two to four weeks before",
+   "why": "Pick the first time slot of the day. The line is the worst part.",
+   "link": "https://www.museusemonumentos.pt/en/pagina/tickets"
+  },
+  {
+   "what": "São Jorge Castle",
+   "when": "The week before",
+   "why": "Saves one line. Not urgent.",
+   "link": "https://castelodesaojorge.pt/en/"
+  },
+  {
+   "what": "Saturday dinner",
+   "when": "Two weeks before",
+   "why": "Small places in Chiado fill up on weekends. Book on the restaurant's own page."
+  }
+ ],
+ "budget": [
+  {
+   "what": "Hotel, 3 nights",
+   "how": "€140 a night, their limit",
+   "total": 420
+  },
+  {
+   "what": "Food",
+   "how": "€45 each a day, their limit",
+   "total": 270
+  },
+  {
+   "what": "Tickets",
+   "how": "Prices not confirmed. They set this aside.",
+   "total": 120
+  },
+  {
+   "what": "Metro, trams and buses",
+   "how": "See the fares link under Getting around",
+   "total": null
+  },
+  {
+   "what": "Extra for surprises",
+   "how": "About 10%",
+   "total": 80
+  }
+ ],
+ "tips": [
+  {
+   "t": "Getting around",
+   "d": "Metro, tram and bus share one rechargeable card. This year's fares: metrolisboa.pt/en/buy"
+  },
+  {
+   "t": "Shoes",
+   "d": "The pavement is polished stone on steep hills. Wear grip, and go slow when it's wet."
+  },
+  {
+   "t": "Emergency number",
+   "d": "112, for police, fire and ambulance, anywhere in the EU."
+  },
+  {
+   "t": "Left out on purpose",
+   "d": "The National Tile Museum. Travelers posted in 2026 about it being closed. Check it yourself if you love tiles: museunacionaldoazulejo.gov.pt"
+  }
+ ],
+ "days": [
+  {
+   "title": "Castle and old streets",
+   "rain": "Do the castle's indoor part fast, skip the viewpoint, and spend the time in Lisbon Cathedral and a long lunch.",
+   "stops": [
+    {
+     "time": "09:30",
+     "mins": 105,
+     "name": "São Jorge Castle",
+     "why": "Go first, before the tour groups. The walls have the best view of the city.",
+     "area": "Alfama",
+     "lat": 38.7139,
+     "lon": -9.1335,
+     "ticket": true,
+     "link": "https://castelodesaojorge.pt/en/plan-your-visit/schedules/"
+    },
+    {
+     "time": "11:30",
+     "mins": 30,
+     "name": "Portas do Sol viewpoint",
+     "why": "Coffee with the river in front of you.",
+     "area": "Alfama",
+     "lat": 38.7121,
+     "lon": -9.13,
+     "cost": 0
+    },
+    {
+     "time": "12:15",
+     "mins": 75,
+     "name": "Lunch in Alfama",
+     "why": "Walk two streets away from the tram line. Look for a short menu written in Portuguese.",
+     "area": "Alfama",
+     "lat": 38.7116,
+     "lon": -9.129,
+     "kind": "eat",
+     "map": false
+    },
+    {
+     "time": "13:45",
+     "mins": 45,
+     "name": "Lisbon Cathedral",
+     "why": "Plain and strong from outside, older than it looks.",
+     "area": "Alfama",
+     "lat": 38.7098,
+     "lon": -9.1325,
+     "check": "visiting hours and whether there's a fee",
+     "map_name": "Sé de Lisboa"
+    },
+    {
+     "time": "15:00",
+     "mins": 60,
+     "name": "Praça do Comércio and the riverfront",
+     "why": "Flat, open, and a good place to do nothing.",
+     "area": "Baixa",
+     "lat": 38.7078,
+     "lon": -9.1366,
+     "cost": 0
+    },
+    {
+     "time": "19:30",
+     "mins": 90,
+     "name": "Dinner in Baixa or Alfama",
+     "why": "Keep it easy on the first night.",
+     "area": "Baixa",
+     "lat": 38.71,
+     "lon": -9.137,
+     "kind": "eat",
+     "map": false
+    }
+   ]
+  },
+  {
+   "title": "Belém by the river",
+   "rain": "Keep the monastery and swap the garden walk for the MAAT museum on the same riverfront. Check maat.pt first.",
+   "stops": [
+    {
+     "time": "09:30",
+     "mins": 90,
+     "name": "Jerónimos Monastery",
+     "why": "The cloister is the reason to come. Upstairs is quieter.",
+     "area": "Belém",
+     "lat": 38.6979,
+     "lon": -9.2068,
+     "ticket": true,
+     "closed": [
+      "Monday"
+     ],
+     "link": "https://www.museusemonumentos.pt/en/pagina/tickets",
+     "check": "Saturday hours and price. One 2026 guide says €18"
+    },
+    {
+     "time": "11:15",
+     "mins": 30,
+     "name": "Custard tarts in Belém",
+     "why": "Eat them warm, with cinnamon. Sitting inside often beats the takeaway line.",
+     "area": "Belém",
+     "lat": 38.6975,
+     "lon": -9.2032,
+     "kind": "eat",
+     "map_name": "Pastéis de Belém"
+    },
+    {
+     "time": "12:00",
+     "mins": 45,
+     "name": "Monument to the Discoveries, from outside",
+     "why": "Look for the stone compass on the ground in front.",
+     "area": "Belém",
+     "lat": 38.6936,
+     "lon": -9.2057,
+     "cost": 0
+    },
+    {
+     "time": "13:15",
+     "mins": 60,
+     "name": "Belém Tower",
+     "why": "Small inside, with a tight spiral stair. Worth seeing from the grass even without a ticket.",
+     "area": "Belém",
+     "lat": 38.6916,
+     "lon": -9.216,
+     "ticket": true,
+     "closed": [
+      "Monday"
+     ],
+     "link": "https://www.museusemonumentos.pt/en/pagina/tickets",
+     "check": "time slots and the daily limit"
+    },
+    {
+     "time": "14:30",
+     "mins": 75,
+     "name": "Late lunch in Belém",
+     "why": "Away from the main road it gets cheaper.",
+     "area": "Belém",
+     "lat": 38.6965,
+     "lon": -9.2085,
+     "kind": "eat",
+     "map": false
+    },
+    {
+     "time": "20:00",
+     "mins": 100,
+     "name": "Dinner in Chiado",
+     "why": "The one you booked.",
+     "area": "Chiado",
+     "lat": 38.711,
+     "lon": -9.142,
+     "kind": "eat",
+     "how": "train",
+     "map": false
+    }
+   ]
+  },
+  {
+   "title": "Art, gardens and one last view",
+   "rain": "Stay longer at the Gulbenkian, then use the covered shops in Chiado.",
+   "stops": [
+    {
+     "time": "10:00",
+     "mins": 120,
+     "name": "Calouste Gulbenkian Museum",
+     "why": "From Egypt to Monet in one calm building. It reopened in July 2026 after a big renovation.",
+     "area": "Avenidas Novas",
+     "lat": 38.7372,
+     "lon": -9.1545,
+     "ticket": true,
+     "closed": [
+      "Tuesday"
+     ],
+     "link": "https://gulbenkian.pt/en/useful-information/opening-ours",
+     "check": "Sunday hours and price"
+    },
+    {
+     "time": "12:15",
+     "mins": 60,
+     "name": "Lunch by the Gulbenkian garden",
+     "why": "Then sit by the pond for ten minutes.",
+     "area": "Avenidas Novas",
+     "lat": 38.7365,
+     "lon": -9.154,
+     "kind": "eat",
+     "map": false
+    },
+    {
+     "time": "14:00",
+     "mins": 75,
+     "name": "Chiado and Carmo square",
+     "why": "Bookshops, tiled fronts, and a ruined church open to the sky.",
+     "area": "Chiado",
+     "lat": 38.712,
+     "lon": -9.1405,
+     "how": "metro",
+     "cost": 0,
+     "map_name": "Largo do Carmo"
+    },
+    {
+     "time": "16:00",
+     "mins": 60,
+     "name": "São Pedro de Alcântara viewpoint",
+     "why": "Faces the castle from day one. Good light late in the day.",
+     "area": "Chiado",
+     "lat": 38.7152,
+     "lon": -9.1443,
+     "cost": 0
+    },
+    {
+     "time": "19:30",
+     "mins": 90,
+     "name": "Last dinner",
+     "why": "Go back to the place you liked most.",
+     "area": "Chiado",
+     "lat": 38.713,
+     "lon": -9.143,
+     "kind": "eat",
+     "map": false
+    }
+   ]
+  }
+ ]
+}

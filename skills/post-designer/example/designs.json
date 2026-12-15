@@ -1,0 +1,166 @@
+[
+ {
+  "template": "before-after",
+  "out": "made-up-before-after",
+  "brand": "brand.json",
+  "fields": {
+   "photo_before": "made-up-before.jpg",
+   "photo_after": "made-up-after.jpg",
+   "headline": "Same driveway. Same day.",
+   "detail": "Pressure washed in Maple Ridge."
+  },
+  "size": "portrait"
+ },
+ {
+  "template": "big-number",
+  "out": "made-up-offer",
+  "brand": "brand.json",
+  "fields": {
+   "over": "This week in Maple Ridge",
+   "number": "$149",
+   "what": "Gutters cleaned and flushed",
+   "terms": "One-story homes up to 150 feet.\nBook by Friday, June 12.",
+   "cta": "Text (555) 010-0142"
+  },
+  "size": "story"
+ },
+ {
+  "template": "tear-off-flyer",
+  "out": "made-up-flyer",
+  "brand": "brand.json",
+  "fields": {
+   "photo": "made-up-after.jpg",
+   "headline": "We clean the outside so you don't have to",
+   "intro": "Two people, one truck, and your house looks cared for again. Tell us the address and we'll text you a price.",
+   "services": [
+    {
+     "t": "Gutters, one story",
+     "p": "$149"
+    },
+    {
+     "t": "House wash",
+     "p": "from $280"
+    },
+    {
+     "t": "Driveway",
+     "p": "from $160"
+    },
+    {
+     "t": "Patio or deck",
+     "p": "from $120"
+    }
+   ],
+   "tab": "Ray, outside cleaning",
+   "link": "https://daltonexterior.example/quote",
+   "linktext": "Scan to ask for a price"
+  },
+  "size": "letter"
+ },
+ {
+  "template": "menu-board",
+  "size": "letter",
+  "out": "made-up-menu",
+  "brand": {
+   "name": "Alder Street Cafe",
+   "phone": "(555) 010-0177",
+   "site": "alderstreet.example",
+   "main": "#b5482a",
+   "dark": "#2a1d17",
+   "light": "#fbf6ec",
+   "fonts": "classic"
+  },
+  "fields": {
+   "title": "Alder Street Cafe",
+   "sub": "Breakfast all day. Kitchen closes at 2.",
+   "sections": [
+    {
+     "s": "Eggs",
+     "items": [
+      {
+       "t": "Two eggs your way",
+       "p": "8",
+       "d": "Sourdough, butter, potatoes"
+      },
+      {
+       "t": "Green omelet",
+       "p": "12",
+       "d": "Spinach, leek, goat cheese (milk, egg)"
+      },
+      {
+       "t": "Breakfast roll",
+       "p": "9",
+       "d": "Egg, bacon, sharp cheddar on a soft roll"
+      }
+     ]
+    },
+    {
+     "s": "Griddle",
+     "items": [
+      {
+       "t": "Buttermilk pancakes",
+       "p": "10",
+       "d": "Three, with real maple syrup"
+      },
+      {
+       "t": "French toast",
+       "p": "11",
+       "d": "Thick brioche, berries"
+      },
+      {
+       "t": "Corn cakes",
+       "p": "11",
+       "d": "Salsa, sour cream, lime"
+      }
+     ]
+    },
+    {
+     "s": "Lunch",
+     "items": [
+      {
+       "t": "Tomato soup and grilled cheese",
+       "p": "13"
+      },
+      {
+       "t": "Chicken salad sandwich",
+       "p": "12",
+       "d": "Celery, dill, toasted rye"
+      },
+      {
+       "t": "Big green salad",
+       "p": "11",
+       "d": "Seeds, radish, lemon dressing"
+      },
+      {
+       "t": "Chili bowl",
+       "p": "10",
+       "d": "Beef and bean, cornbread"
+      }
+     ]
+    },
+    {
+     "s": "Drinks",
+     "items": [
+      {
+       "t": "Drip coffee",
+       "p": "3"
+      },
+      {
+       "t": "Latte",
+       "p": "5"
+      },
+      {
+       "t": "Fresh orange juice",
+       "p": "5"
+      },
+      {
+       "t": "Iced tea",
+       "p": "3"
+      }
+     ]
+    }
+   ],
+   "note": "Tell us about any allergy before you order. We cook with nuts, milk, egg and wheat.",
+   "link": "https://alderstreet.example"
+  }
+ }
+]

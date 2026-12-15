@@ -1,0 +1,13 @@
+<!--{"use":"3 to 5 quick tips people save and share.","sizes":["square","portrait","story"],"colors":"dark","needs":{"headline":"under 9 words","tips":"a list of 3 to 5 items, each {\"t\": \"short tip\", \"d\": \"one line why\"}"},"can":{"cta":"one line at the bottom"}}-->
+<style>
+.nt{position:absolute;inset:0;padding:66px 66px 56px;display:flex;flex-direction:column}
+.story .nt{padding:268px 66px 338px}
+.nt .h{height:190px}.portrait .nt .h,.story .nt .h{height:240px}
+.nt ol{list-style:none;flex:1;min-height:0;display:flex;flex-direction:column;margin-top:34px}
+.nt li{flex:1;min-height:0;display:grid;grid-template-columns:132px 1fr;align-items:center;border-top:3px solid var(--soft)}
+.nt li i{font-style:normal;font-size:92px;color:var(--pop-text);line-height:1}
+.nt li b{display:block;font-size:42px;line-height:1.15;letter-spacing:-.015em}.nt li span{font-size:30px;line-height:1.3;color:var(--quiet);display:block;margin-top:6px}
+.nt .f{display:flex;justify-content:space-between;gap:30px;border-top:3px solid var(--soft);padding-top:28px;font-size:30px;font-weight:700}
+</style>
+<div class="nt"><div class="hd h" data-fit="50,118"><div>{{headline}}</div></div><ol>{{#tips}}<li data-box><i class="hd">{{n}}</i><div><b>{{t}}</b>{{#d}}<span>{{d}}</span>{{/d}}</div></li>{{/tips}}</ol>
+<div class="f"><span>{{{sig}}}</span><span>{{cta}}</span></div></div>

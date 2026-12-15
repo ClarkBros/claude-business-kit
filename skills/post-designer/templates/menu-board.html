@@ -1,0 +1,13 @@
+<!--{"use":"A food or drinks menu on one printed page, two columns.","sizes":["letter","a4"],"colors":"light","needs":{"title":"name on the menu","sections":"a list, each {\"s\": \"Breakfast\", \"items\": [{\"t\": \"dish\", \"p\": \"9\", \"d\": \"what's in it\"}]}"},"can":{"sub":"one line under the title","note":"allergy note and small print","link":"web address for a QR code"}}-->
+<style>
+.mb{position:absolute;inset:0;padding:84px 84px 66px;display:flex;flex-direction:column}
+.mb:before{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;background:var(--main)}
+.mb .hh{height:190px;display:flex;align-items:flex-end}.mb .sub{font-size:32px;margin-top:14px;color:var(--quiet)}
+.mb .hh{flex:none}.mb .cols{flex:1;min-height:0;columns:2;column-gap:76px;margin-top:44px;border-top:6px solid var(--ink);padding-top:38px;column-fill:balance}
+.mb section{break-inside:avoid;margin-bottom:44px}.mb h2{font-size:48px;color:var(--pop-text);margin-bottom:20px;font-weight:400}
+.f-classic .mb h2{font-style:italic}
+.mb .i{margin-bottom:19px;break-inside:avoid}.mb .i p{display:flex;justify-content:space-between;gap:20px;font-size:31px;font-weight:700;line-height:1.25}.mb .i small{display:block;font-size:25px;line-height:1.35;color:var(--quiet);margin-top:3px;padding-right:70px}
+.mb .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:50px;border-top:3px solid var(--ink);padding-top:24px;font-size:24px;line-height:1.4}.mb .ft b{font-size:28px}.mb .ft svg{width:150px;height:150px;display:block}.mb .ft>div:first-child{flex:1}
+</style>
+<div class="mb"><div class="hd hh" data-fit="70,210"><div>{{title}}</div></div>{{#sub}}<div class="sub">{{sub}}</div>{{/sub}}
+<div class="cols" data-box>{{{menu}}}</div><div class="ft"><div><b>{{name}}</b><br>{{contact}}{{#note}}<br>{{note}}{{/note}}</div>{{#link}}<div>{{{qr}}}</div>{{/link}}</div></div>

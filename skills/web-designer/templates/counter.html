@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Main service] in [Town] | [Business name]</title>
+<meta name="description" content="[What you do], [where]. [One real reason to pick you]. [What to do next].">
+<link rel="canonical" href="[https://yourdomain.com/]">
+<meta property="og:type" content="website">
+<meta property="og:title" content="[Business name]: [main service] in [Town]">
+<meta property="og:description" content="[Same promise as the headline, in one line]">
+<meta property="og:url" content="[https://yourdomain.com/]">
+<meta property="og:image" content="[https://yourdomain.com/]share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Business name], [main service] in [Town]">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "[LocalBusiness or a closer type, see references/launch.md]",
+  "name": "[Business name]",
+  "url": "[https://yourdomain.com/]",
+  "telephone": "[phone]",
+  "address": {"@type": "PostalAddress", "addressLocality": "[Town]", "addressRegion": "[State]", "addressCountry": "US"},
+  "areaServed": ["[Area 1]", "[Area 2]"]
+}
+</script>
+<style>
+/* FONTS: gabarito */
+:root{
+  --field:#ff8fb3;   /* awning pink */
+  --ink:#2a1245;     /* aubergine */
+  --paper:#ffffff;
+  --wash:#c9f0dc;    /* mint */
+  --pop:#ffe04a;     /* butter */
+  --go:#2a1245;
+  --on-go:#ffffff;
+  --display:"Gabarito","Trebuchet MS",Verdana,sans-serif;
+  --text:"Gabarito","Trebuchet MS",Verdana,sans-serif;
+}
+/* contrast: ink/field, ink/paper, ink/wash, ink/pop, on-go/go */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:450 1.18rem/1.5 var(--text)}
+a{color:inherit}h1,h2,h3,p,ul,dl,figure{margin:0}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.in{width:min(1200px,100% - 36px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:12px 28px;background:var(--go);color:var(--on-go);font-weight:700;font-size:1.2rem;border-radius:16px;text-decoration:none}
+.btn:active{transform:translateY(3px)}
+.awning{height:54px;background:repeating-linear-gradient(90deg,var(--ink) 0 46px,var(--paper) 46px 92px);-webkit-mask:radial-gradient(23px at 23px 31px,#000 98%,#0000) 0 0/46px 100%,linear-gradient(#000 0 0) 0 0/100% 31px no-repeat;mask:radial-gradient(23px at 23px 31px,#000 98%,#0000) 0 0/46px 100%,linear-gradient(#000 0 0) 0 0/100% 31px no-repeat}
+.front{background:var(--field)}
+.front .in{padding:34px 0 70px;text-align:center}
+h1{font:900 clamp(3.4rem,17vw,11.5rem)/.84 var(--display);letter-spacing:-.05em;text-wrap:balance;overflow-wrap:break-word}
+.lede{font-size:clamp(1.3rem,4vw,1.8rem);line-height:1.3;max-width:26ch;margin:26px auto 28px;font-weight:600}
+.open{display:inline-block;background:var(--pop);font-weight:700;padding:10px 20px;border-radius:99px;margin-bottom:26px;transform:rotate(-2deg)}
+h2{font:900 clamp(2.6rem,9vw,5.4rem)/.9 var(--display);letter-spacing:-.04em}
+.menu{padding:80px 0}
+.menu ul{list-style:none;padding:0;margin-top:34px;display:grid;gap:0 60px}
+.menu li{display:grid;grid-template-columns:1fr auto;gap:2px 20px;padding:18px 0;border-bottom:3px dotted var(--ink)}
+.menu li b{font-size:1.5rem;line-height:1.15}.menu li strong{font-size:1.5rem;line-height:1.15}.menu li span{grid-column:1}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photo{position:relative;min-height:220px;background:var(--wash);border-radius:26px;overflow:hidden;display:grid;place-items:center;padding:18px;text-align:center}
+.photo:first-child{grid-column:1/-1;min-height:300px;background:var(--pop)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yes{background:var(--wash);margin-top:80px;padding:80px 0}
+.yes blockquote{margin:26px 0 0;font-size:1.6rem;line-height:1.3;max-width:28ch;font-weight:600}.yes cite{display:block;font-style:normal;font-size:1.1rem;font-weight:500;margin-top:12px}
+.come{background:var(--pop);padding:80px 0}
+.come .in{display:grid;gap:40px}.come dl div{display:flex;justify-content:space-between;gap:20px;padding:8px 0;font-size:1.25rem}.come dt{font-weight:700}.come dd{margin:0}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+footer{padding:24px 0 34px}footer .in{display:flex;flex-wrap:wrap;gap:4px 30px;align-items:center}footer a{min-height:44px;display:inline-flex;align-items:center}
+.todo{background:#fff;color:#3b3000;outline:2px dashed #8a6d00;padding:0 .3em;border-radius:4px}
+@media(min-width:800px){.menu ul{grid-template-columns:1fr 1fr}.pics{grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr}.photo:first-child{grid-column:1;grid-row:1/3;min-height:520px}.come .in{grid-template-columns:1fr 1fr;gap:90px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="front">
+  <div class="awning" aria-hidden="true"></div>
+  <div class="in">
+    <p class="open" id="open">[Hours in one line]</p>
+    <h1>[Business name]</h1>
+    <p class="lede">[What you make or do, and the street or neighborhood]</p>
+    <a class="btn" href="[order or booking link]">[Order ahead]</a>
+  </div>
+</header>
+<main>
+  <section class="menu"><div class="in">
+    <h2>[What's good]</h2>
+    <ul>
+      <li><b>[Item 1]</b><strong>$[0]</strong><span>[What's in it, plainly]</span></li>
+      <li><b>[Item 2]</b><strong>$[0]</strong><span>[What's in it, plainly]</span></li>
+      <li><b>[Item 3]</b><strong>$[0]</strong><span>[What's in it, plainly]</span></li>
+      <li><b>[Item 4]</b><strong>$[0]</strong><span>[What's in it, plainly]</span></li>
+    </ul>
+  </div></section>
+  <div class="in pics">
+    <figure class="photo"><span class="todo">[Photo: your best seller, close up, daylight]</span></figure>
+    <figure class="photo"><span class="todo">[Photo: the front]</span></figure>
+    <figure class="photo"><span class="todo">[Photo: hands at work]</span></figure>
+  </div>
+  <section class="yes"><div class="in"><h2>[Regulars say]</h2><blockquote><span class="todo">[Paste a real review, word for word]</span><cite>[First name, where it is posted]</cite></blockquote></div></section>
+  <section class="come"><div class="in">
+    <div><h2>[Come by]</h2><p style="margin-top:18px">[Street address, town]</p><div class="act"><a class="btn" href="[map link]">Get directions</a><a class="btn" href="tel:[phone]">Call</a></div></div>
+    <dl id="hours">
+      <div data-d="1"><dt>Monday</dt><dd>[Closed]</dd></div><div data-d="2"><dt>Tuesday</dt><dd>[Hours]</dd></div><div data-d="3"><dt>Wednesday</dt><dd>[Hours]</dd></div><div data-d="4"><dt>Thursday</dt><dd>[Hours]</dd></div><div data-d="5"><dt>Friday</dt><dd>[Hours]</dd></div><div data-d="6"><dt>Saturday</dt><dd>[Hours]</dd></div><div data-d="0"><dt>Sunday</dt><dd>[Closed]</dd></div>
+    </dl>
+  </div></section>
+</main>
+<footer><div class="in"><span>[Business name]</span><a href="tel:[phone]">[phone]</a><a href="privacy.html">Privacy</a></div></footer>
+<script>
+/* Puts today's hours in the badge at the top. Falls back to the line written in the page. */
+var row=document.querySelector('#hours [data-d="'+new Date().getDay()+'"]');
+if(row&&row.querySelector('dd').textContent.indexOf('[')<0)document.getElementById('open').textContent="Today: "+row.querySelector('dd').textContent;
+</script>
+</body>
+</html>

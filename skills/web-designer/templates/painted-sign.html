@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Main service] in [Town] | [Business name]</title>
+<meta name="description" content="[What you do], [where]. [One real reason to pick you]. [What to do next].">
+<link rel="canonical" href="[https://yourdomain.com/]">
+<meta property="og:type" content="website">
+<meta property="og:title" content="[Business name]: [main service] in [Town]">
+<meta property="og:description" content="[Same promise as the headline, in one line]">
+<meta property="og:url" content="[https://yourdomain.com/]">
+<meta property="og:image" content="[https://yourdomain.com/]share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="[Business name], [main service] in [Town]">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "[LocalBusiness or a closer type, see references/launch.md]",
+  "name": "[Business name]",
+  "url": "[https://yourdomain.com/]",
+  "telephone": "[phone]",
+  "address": {"@type": "PostalAddress", "addressLocality": "[Town]", "addressRegion": "[State]", "addressCountry": "US"},
+  "areaServed": ["[Area 1]", "[Area 2]"]
+}
+</script>
+<style>
+/* FONTS: big-shoulders-display, hanken-grotesk */
+:root{
+  --field:#ffc21a;   /* the big painted colour */
+  --ink:#12285c;     /* lettering */
+  --paper:#ffffff;
+  --wash:#e8eef8;    /* quiet band */
+  --go:#12285c;      /* button */
+  --on-go:#ffffff;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --text:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+}
+/* contrast: ink/field, ink/paper, ink/wash, on-go/go */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.55 var(--text)}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,figure{margin:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.in{width:min(1160px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:10px 28px;background:var(--go);color:var(--on-go);font-weight:700;font-size:1.15rem;text-decoration:none;border:2px solid var(--go);border-radius:3px;cursor:pointer;font-family:inherit}
+.btn.plain{background:transparent;color:var(--ink);border-color:currentColor}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}
+
+.hero{background:var(--field);position:relative;overflow:hidden;isolation:isolate}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0}
+.name{font:800 1.55rem/1 var(--display);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.top a:last-child{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.hero-grid{display:grid;gap:40px;padding:34px 0 60px}
+h1{font:900 clamp(3.6rem,15.5vw,8.6rem)/.86 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.lede{font-size:1.28rem;line-height:1.45;max-width:31ch;margin:22px 0 28px}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+
+.board{background:var(--ink);color:#fff;padding:26px 26px 12px;align-self:end}
+.board h2{font:800 2rem/1 var(--display);margin-bottom:10px}
+.board dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:2px solid rgb(255 255 255/.22)}
+.board dt{font-weight:600}
+.board dd{margin:0;font:800 2.3rem/1 var(--display)}
+.board p{font-size:1rem;padding:12px 0 14px;border-top:2px solid rgb(255 255 255/.22)}
+
+section{padding:76px 0}
+h2{font:900 clamp(2.5rem,7.5vw,4.4rem)/.94 var(--display);text-wrap:balance}
+.pair{display:grid;gap:8px;margin-top:30px}
+.photo{position:relative;min-height:240px;background:var(--wash);display:grid;place-items:center;text-align:center;padding:20px;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font-weight:700;padding:8px 14px}
+.steps{background:var(--wash)}
+.steps ol{list-style:none;counter-reset:s;padding:0;display:grid;gap:30px;margin-top:34px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;align-items:start}
+.steps li::before{content:counter(s);font:900 3.6rem/.8 var(--display)}
+.steps h3{font-size:1.3rem;line-height:1.25;margin-bottom:4px}
+.deal{display:grid;gap:34px}
+.deal ul{padding:0;list-style:none}
+.deal li{padding:16px 0;border-bottom:2px solid var(--ink)}
+.deal li b{display:block;font-size:1.22rem}
+.say{background:var(--ink);color:#fff}
+.say blockquote{margin:30px 0 0;font-size:1.35rem;line-height:1.45;max-width:36ch}
+.say cite{display:block;font-style:normal;font-weight:700;font-size:1.05rem;margin-top:12px}
+.ask{background:var(--field)}
+.ask form{display:grid;gap:18px;margin-top:28px;max-width:620px}
+label{font-weight:700;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-weight:400;color:var(--ink);width:100%;min-height:56px;padding:13px 14px;background:#fff;border:2px solid var(--ink);border-radius:3px}
+.msg{font-weight:700;min-height:1.6em}
+footer{padding:36px 0 110px}
+footer .in{display:flex;flex-wrap:wrap;gap:4px 34px;align-items:center}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+.bar{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;background:var(--ink);z-index:5}
+.bar a{min-height:62px;display:grid;place-items:center;color:#fff;text-decoration:none;font-weight:700}
+.bar a:first-child{background:#fff;color:var(--ink);border-top:2px solid var(--ink)}
+.todo{background:#fff6b8;color:#3b3000;outline:2px dashed #8a6d00;padding:0 .3em}
+@media(min-width:820px){
+  .hero-grid{grid-template-columns:1.45fr 1fr;gap:60px;padding:40px 0 0;align-items:end}
+  .hero-copy{padding-bottom:70px}.board{padding:34px 34px 26px;margin-bottom:-1px}
+  .pair{grid-template-columns:1fr 1fr}.photo{min-height:420px}
+  .steps ol{grid-template-columns:repeat(3,1fr);gap:44px}
+  .deal{grid-template-columns:1fr 1.25fr;gap:80px}
+  .ask .in{display:grid;grid-template-columns:1fr 1.25fr;gap:80px;align-items:start}.ask form{margin-top:0;max-width:none}
+  .bar{display:none}footer{padding-bottom:40px}section{padding:108px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div class="top"><a class="name" href="#top">[Business name]</a><a href="tel:[phone]">Call [phone]</a></div>
+    <div class="hero-grid" id="top">
+      <div class="hero-copy">
+        <h1>[What you do, four to six words]</h1>
+        <p class="lede">[Who it is for, where, and the one real reason to pick you.]</p>
+        <div class="act"><a class="btn" href="#quote">[Get a free quote]</a><a class="btn plain" href="tel:[phone]">Call [first name]</a></div>
+      </div>
+      <div class="board">
+        <h2>[Prices]</h2>
+        <dl>
+          <div><dt>[Service 1]</dt><dd>$[00]</dd></div>
+          <div><dt>[Service 2]</dt><dd>$[00]</dd></div>
+          <div><dt>[Service 3]</dt><dd>$[00]</dd></div>
+        </dl>
+        <p>[What the price depends on, or how to pay.]</p>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <section><div class="in">
+    <h2>[One line about the work, not "Our work"]</h2>
+    <div class="pair">
+      <figure class="photo"><span class="todo">[Photo: before]</span><figcaption>Before</figcaption></figure>
+      <figure class="photo"><span class="todo">[Photo: after, same spot]</span><figcaption>After</figcaption></figure>
+    </div>
+  </div></section>
+  <section class="steps"><div class="in">
+    <h2>[How it goes]</h2>
+    <ol>
+      <li><div><h3>[Step they take]</h3><p>[One or two sentences.]</p></div></li>
+      <li><div><h3>[Step you take]</h3><p>[One or two sentences.]</p></div></li>
+      <li><div><h3>[How it ends]</h3><p>[One or two sentences.]</p></div></li>
+    </ol>
+  </div></section>
+  <section><div class="in deal">
+    <h2>[The promise, in your own words]</h2>
+    <ul>
+      <li><b>[Rule or promise 1]</b>[Plain detail]</li>
+      <li><b>[Rule or promise 2]</b>[Plain detail]</li>
+      <li><b>[Rule or promise 3]</b>[Plain detail]</li>
+    </ul>
+  </div></section>
+  <section class="say"><div class="in">
+    <h2>[What customers say]</h2>
+    <blockquote><span class="todo">[Paste a real review, word for word]</span><cite>[First name, town, where the review is posted]</cite></blockquote>
+  </div></section>
+  <section class="ask" id="quote"><div class="in">
+    <h2>[Tell us what you need]</h2>
+    <form id="ask" novalidate>
+      <label>Your name<input name="name" autocomplete="name"></label>
+      <label>[What needs doing?]<select name="job"><option>[Service 1]</option><option>[Service 2]</option><option>[Service 3]</option><option>Not sure</option></select></label>
+      <label>Address or town<input name="place" autocomplete="street-address"></label>
+      <label>Anything we should know?<textarea name="note" rows="3"></textarea></label>
+      <div class="act"><button class="btn" type="submit">Text this to [first name]</button><button class="btn plain" type="button" id="copy">Copy it instead</button></div>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div></section>
+</main>
+<footer><div class="in"><span>[Business name]</span><span>[Areas served]</span><a href="privacy.html">Privacy</a></div></footer>
+<nav class="bar" aria-label="Quick contact"><a href="tel:[phone]">Call</a><a href="#quote">[Get a quote]</a></nav>
+<script>
+/* The form writes a text message on the visitor's own phone. Nothing is stored and nothing is sent until they press send. */
+var PHONE="[phone]";
+var f=document.getElementById('ask'),m=document.getElementById('msg');
+function words(){var d=new FormData(f),l=["Hi, I'd like a quote.","Name: "+d.get('name'),"Job: "+d.get('job'),"Where: "+d.get('place')];if(d.get('note'))l.push("Note: "+d.get('note'));return l.join("\n")}
+function ready(){var b=[f.elements.name,f.elements.place].filter(function(x){return !x.value.trim()})[0];if(b){m.textContent=b===f.elements.name?"Add your name first.":"Add your address or town first.";b.focus();return false}return true}
+f.addEventListener('submit',function(e){e.preventDefault();if(!ready())return;var n=PHONE.replace(/[^\d+]/g,'');if(n.length<10){m.textContent="The phone number isn't on this page yet. Use Copy it instead.";return}m.textContent="Opening your text messages. Press send there.";location.href="sms:"+n+"?&body="+encodeURIComponent(words())});
+document.getElementById('copy').addEventListener('click',function(){if(!ready())return;var t=document.createElement('textarea');t.value=words();document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();m.textContent=ok?"Copied. Paste it into a text or email.":"Couldn't copy on this browser."});
+</script>
+</body>
+</html>

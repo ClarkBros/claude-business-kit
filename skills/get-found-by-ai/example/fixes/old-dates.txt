@@ -1,0 +1,7 @@
+OLD DATES TO FIX
+
+The copyright line on the homepage says 2022; /specials.html still says "Spring special ends May 31, 2023. Book a house wash and we do the...".
+
+1. Copyright line. Change the year, or ask whoever built the site to make it update itself.
+2. Old offers. Take the page down or put a current offer on it. If you take it down, send its address to your main page.
+3. On price and service pages add: Last updated [month year]. Change it only when you really change the page.

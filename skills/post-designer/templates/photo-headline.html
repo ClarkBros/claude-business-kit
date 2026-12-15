@@ -1,0 +1,14 @@
+<!--{"use":"One great photo does the work, with a headline tucked in a corner block.","sizes":["square","portrait","story","wide"],"colors":"light","needs":{"photo":"photo file, at least 1080 wide","headline":"under 10 words"},"can":{"detail":"one or two short lines","focus":"part of the photo to keep, like 50% 30%"}}-->
+<style>
+.ph{position:absolute;inset:0}
+.ph .bx{position:absolute;left:0;bottom:0;width:820px;background:var(--bg);color:var(--ink);padding:52px 60px 56px 60px}
+.ph .bx:before{content:"";position:absolute;left:0;top:-16px;width:240px;height:16px;background:var(--main)}
+.ph .hd{height:250px;display:flex;align-items:flex-end}
+.portrait .ph .hd{height:330px}.story .ph .hd{height:330px}.story .ph .bx{bottom:322px;padding-bottom:46px}
+.ph .d{font-size:34px;line-height:1.35;margin-top:24px}.ph .w{font-size:30px;font-weight:700;margin-top:24px}
+.wide .ph .bx{width:600px;top:0;display:flex;flex-direction:column;justify-content:flex-end;padding:44px 48px}.wide .ph .bx:before{top:0}
+.wide .ph .im{position:absolute;left:600px;right:0;top:0;bottom:0}.wide .ph .hd{flex:1;height:auto;min-height:0}.wide .ph .d{font-size:27px}.wide .ph .w{font-size:25px}
+.ph .im{height:100%}
+</style>
+<div class="ph"><div class="im"><img class="cover" style="object-position:{{focus}}" src="{{{photo}}}" alt=""></div>
+<div class="bx"><div class="hd" data-fit="44,150"><div>{{headline}}</div></div>{{#detail}}<div class="d">{{detail}}</div>{{/detail}}<div class="w">{{{sig}}}</div></div></div>

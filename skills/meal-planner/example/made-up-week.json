@@ -1,0 +1,503 @@
+{
+ "title": "Seven dinners",
+ "people": 4,
+ "note": "Made up for a family of four: two adults, two kids. Shop on Sunday. Weeknights 45 minutes or less.",
+ "avoid": [
+  "milk",
+  "tree nuts"
+ ],
+ "shop_day": "Sunday",
+ "max_minutes": 45,
+ "have": [
+  "Olive oil",
+  "Vegetable oil",
+  "Cumin"
+ ],
+ "buy_as": {
+  "Boneless chicken thighs": "3 lb pack",
+  "Green cabbage": "2 small heads",
+  "Carrots": "1 small bag",
+  "Chili powder": "1 jar",
+  "Smoked paprika": "1 jar",
+  "Soy sauce": "1 bottle",
+  "White rice": "2 lb bag",
+  "Eggs": "1 dozen",
+  "Garlic": "1 head",
+  "Spinach": "1 bag, 5 oz",
+  "Corn tortillas": "1 pack"
+ },
+ "prep": [
+  {
+   "when": "Sunday, after shopping",
+   "minutes": 10,
+   "do": "Put the sausage in the freezer. Chicken and turkey stay in the fridge on the bottom shelf."
+  },
+  {
+   "when": "Monday night",
+   "minutes": 10,
+   "do": "Chop all the onions and peppers for Tuesday while the oven runs."
+  },
+  {
+   "when": "Tuesday night",
+   "minutes": 5,
+   "do": "Make extra rice and chili. Chill both in shallow dishes."
+  },
+  {
+   "when": "Friday morning",
+   "minutes": 1,
+   "do": "Move the sausage to the fridge to thaw."
+  }
+ ],
+ "days": [
+  {
+   "day": "Monday",
+   "dish": "Sheet-pan chicken, sweet potato and cabbage",
+   "minutes": 45,
+   "leftovers": "Cook all the chicken. Half goes in the fridge for Wednesday.",
+   "ingredients": [
+    {
+     "item": "Boneless chicken thighs",
+     "qty": 3,
+     "unit": "lb",
+     "section": "Meat and fish"
+    },
+    {
+     "item": "Sweet potatoes",
+     "qty": 3,
+     "unit": "",
+     "section": "Produce",
+     "prep": "cut in 1 inch pieces"
+    },
+    {
+     "item": "Green cabbage",
+     "qty": 0.5,
+     "unit": "head",
+     "section": "Produce",
+     "prep": "cut in wedges",
+     "fresh": true
+    },
+    {
+     "item": "Olive oil",
+     "qty": 3,
+     "unit": "tbsp",
+     "section": "Spices and oils"
+    },
+    {
+     "item": "Smoked paprika",
+     "qty": 2,
+     "unit": "tsp",
+     "section": "Spices and oils"
+    },
+    {
+     "item": "Limes",
+     "qty": 1,
+     "unit": "",
+     "section": "Produce",
+     "fresh": true
+    }
+   ],
+   "steps": [
+    "Heat the oven to 425 F. Toss sweet potato and cabbage with 2 tablespoons oil and some salt on one big pan.",
+    "Rub the chicken with the rest of the oil, the paprika and salt. Put it on a second pan.",
+    "Roast both 25 to 30 minutes, until the thickest piece of chicken reads 165 F.",
+    "Squeeze the lime over everything. Cool half the chicken, slice it and put it in the fridge within 2 hours."
+   ]
+  },
+  {
+   "day": "Tuesday",
+   "dish": "Turkey and black bean chili over rice",
+   "minutes": 40,
+   "leftovers": "Makes double. Save 4 cups of chili for Thursday and 4 cups of rice for Wednesday.",
+   "ingredients": [
+    {
+     "item": "Ground turkey",
+     "qty": 2,
+     "unit": "lb",
+     "section": "Meat and fish"
+    },
+    {
+     "item": "Onions",
+     "qty": 2,
+     "unit": "",
+     "section": "Produce",
+     "prep": "chopped"
+    },
+    {
+     "item": "Garlic",
+     "qty": 4,
+     "unit": "cloves",
+     "section": "Produce",
+     "prep": "chopped"
+    },
+    {
+     "item": "Red bell peppers",
+     "qty": 2,
+     "unit": "",
+     "section": "Produce",
+     "prep": "chopped",
+     "fresh": true
+    },
+    {
+     "item": "Black beans",
+     "qty": 2,
+     "unit": "cans",
+     "section": "Cans and jars",
+     "prep": "rinsed"
+    },
+    {
+     "item": "Diced tomatoes",
+     "qty": 2,
+     "unit": "cans",
+     "section": "Cans and jars"
+    },
+    {
+     "item": "Chili powder",
+     "qty": 3,
+     "unit": "tbsp",
+     "section": "Spices and oils"
+    },
+    {
+     "item": "Cumin",
+     "qty": 2,
+     "unit": "tsp",
+     "section": "Spices and oils"
+    },
+    {
+     "item": "White rice",
+     "qty": 3,
+     "unit": "cups",
+     "section": "Rice, pasta, beans"
+    },
+    {
+     "item": "Olive oil",
+     "qty": 1,
+     "unit": "tbsp",
+     "section": "Spices and oils"
+    }
+   ],
+   "steps": [
+    "Start the rice. 3 cups dry makes about 9 cups cooked.",
+    "Brown the turkey in the oil until no pink is left. Add onion, garlic and peppers. Cook 5 minutes.",
+    "Stir in chili powder and cumin for 1 minute. Add tomatoes, beans and 1 cup water. Simmer 20 minutes.",
+    "Spread the extra rice on a plate so it cools fast, then put it in the fridge within the hour."
+   ]
+  },
+  {
+   "day": "Wednesday",
+   "dish": "Chicken fried rice",
+   "minutes": 20,
+   "from": "Monday",
+   "leftovers": "Uses Monday's chicken and Tuesday's cold rice. Cold rice fries better than fresh.",
+   "ingredients": [
+    {
+     "item": "Eggs",
+     "qty": 4,
+     "unit": "",
+     "section": "Dairy and eggs"
+    },
+    {
+     "item": "Green cabbage",
+     "qty": 0.25,
+     "unit": "head",
+     "section": "Produce",
+     "prep": "shredded",
+     "fresh": true
+    },
+    {
+     "item": "Carrots",
+     "qty": 3,
+     "unit": "",
+     "section": "Produce",
+     "prep": "cut small",
+     "fresh": true
+    },
+    {
+     "item": "Green onions",
+     "qty": 1,
+     "unit": "bunch",
+     "section": "Produce",
+     "prep": "sliced",
+     "fresh": true
+    },
+    {
+     "item": "Garlic",
+     "qty": 3,
+     "unit": "cloves",
+     "section": "Produce",
+     "prep": "chopped"
+    },
+    {
+     "item": "Soy sauce",
+     "qty": 0.25,
+     "unit": "cup",
+     "section": "Cans and jars"
+    },
+    {
+     "item": "Vegetable oil",
+     "qty": 3,
+     "unit": "tbsp",
+     "section": "Spices and oils"
+    }
+   ],
+   "steps": [
+    "Scramble the eggs in 1 tablespoon oil. Take them out.",
+    "Add the rest of the oil. Fry carrots and cabbage on high for 4 minutes, then garlic for 30 seconds.",
+    "Add cold rice. Press it flat and leave it alone for 2 minutes so it browns.",
+    "Stir in chicken, soy sauce and eggs until steaming hot all through. Green onions on top."
+   ]
+  },
+  {
+   "day": "Thursday",
+   "dish": "Chili-stuffed potatoes with lime slaw",
+   "minutes": 20,
+   "from": "Tuesday",
+   "leftovers": "",
+   "ingredients": [
+    {
+     "item": "Potatoes",
+     "qty": 4,
+     "unit": "",
+     "section": "Produce",
+     "prep": "large, for baking"
+    },
+    {
+     "item": "Green cabbage",
+     "qty": 0.25,
+     "unit": "head",
+     "section": "Produce",
+     "prep": "shredded thin",
+     "fresh": true
+    },
+    {
+     "item": "Carrots",
+     "qty": 1,
+     "unit": "",
+     "section": "Produce",
+     "prep": "grated",
+     "fresh": true
+    },
+    {
+     "item": "Limes",
+     "qty": 2,
+     "unit": "",
+     "section": "Produce",
+     "fresh": true
+    },
+    {
+     "item": "Cilantro",
+     "qty": 0.5,
+     "unit": "bunch",
+     "section": "Produce",
+     "fresh": true
+    },
+    {
+     "item": "Olive oil",
+     "qty": 1,
+     "unit": "tbsp",
+     "section": "Spices and oils"
+    }
+   ],
+   "steps": [
+    "Prick the potatoes and microwave 12 to 15 minutes, turning once, until soft.",
+    "Toss cabbage, carrot, half the cilantro, lime juice, oil and a pinch of salt.",
+    "Heat the chili until it bubbles all through. Split the potatoes and fill them."
+   ]
+  },
+  {
+   "day": "Friday",
+   "dish": "Crispy black bean tacos",
+   "minutes": 25,
+   "leftovers": "",
+   "ingredients": [
+    {
+     "item": "Black beans",
+     "qty": 2,
+     "unit": "cans",
+     "section": "Cans and jars",
+     "prep": "rinsed"
+    },
+    {
+     "item": "Corn tortillas",
+     "qty": 12,
+     "unit": "",
+     "section": "Bread"
+    },
+    {
+     "item": "Cumin",
+     "qty": 1,
+     "unit": "tsp",
+     "section": "Spices and oils"
+    },
+    {
+     "item": "Green cabbage",
+     "qty": 0.25,
+     "unit": "head",
+     "section": "Produce",
+     "prep": "shredded",
+     "fresh": true
+    },
+    {
+     "item": "Cilantro",
+     "qty": 0.5,
+     "unit": "bunch",
+     "section": "Produce",
+     "fresh": true
+    },
+    {
+     "item": "Limes",
+     "qty": 2,
+     "unit": "",
+     "section": "Produce",
+     "fresh": true
+    },
+    {
+     "item": "Onions",
+     "qty": 1,
+     "unit": "",
+     "section": "Produce",
+     "prep": "chopped small"
+    },
+    {
+     "item": "Salsa",
+     "qty": 1,
+     "unit": "jar",
+     "section": "Cans and jars"
+    },
+    {
+     "item": "Vegetable oil",
+     "qty": 3,
+     "unit": "tbsp",
+     "section": "Spices and oils"
+    }
+   ],
+   "steps": [
+    "Mash the beans with cumin, half the onion and some salt.",
+    "Warm the tortillas so they bend. Spread beans on one half and fold.",
+    "Fry in oil 2 to 3 minutes a side until crisp.",
+    "Open them up and stuff with cabbage, cilantro, the rest of the onion, salsa and lime."
+   ]
+  },
+  {
+   "day": "Saturday",
+   "dish": "Sausage, pepper and tomato pasta",
+   "minutes": 30,
+   "leftovers": "",
+   "ingredients": [
+    {
+     "item": "Italian sausage",
+     "qty": 1,
+     "unit": "lb",
+     "section": "Meat and fish",
+     "frozen": true
+    },
+    {
+     "item": "Penne",
+     "qty": 1,
+     "unit": "lb",
+     "section": "Rice, pasta, beans"
+    },
+    {
+     "item": "Red bell peppers",
+     "qty": 2,
+     "unit": "",
+     "section": "Produce",
+     "prep": "sliced",
+     "fresh": true
+    },
+    {
+     "item": "Onions",
+     "qty": 1,
+     "unit": "",
+     "section": "Produce",
+     "prep": "sliced"
+    },
+    {
+     "item": "Garlic",
+     "qty": 3,
+     "unit": "cloves",
+     "section": "Produce",
+     "prep": "sliced"
+    },
+    {
+     "item": "Crushed tomatoes",
+     "qty": 1,
+     "unit": "can",
+     "section": "Cans and jars"
+    },
+    {
+     "item": "Spinach",
+     "qty": 0.5,
+     "unit": "bag",
+     "section": "Produce",
+     "prep": "5 oz",
+     "fresh": true
+    },
+    {
+     "item": "Olive oil",
+     "qty": 1,
+     "unit": "tbsp",
+     "section": "Spices and oils"
+    }
+   ],
+   "steps": [
+    "Boil the pasta in salted water. Save a mug of the water.",
+    "Brown the thawed sausage in the oil, breaking it up, until no pink is left. Add peppers and onion for 8 minutes.",
+    "Add garlic and tomatoes. Simmer 10 minutes.",
+    "Stir in half the spinach, the pasta and a splash of pasta water."
+   ]
+  },
+  {
+   "day": "Sunday",
+   "dish": "Clean-out-the-fridge hash with eggs",
+   "minutes": 30,
+   "leftovers": "Whatever is left goes in: peppers, cabbage, carrots, green onions.",
+   "ingredients": [
+    {
+     "item": "Eggs",
+     "qty": 8,
+     "unit": "",
+     "section": "Dairy and eggs"
+    },
+    {
+     "item": "Potatoes",
+     "qty": 4,
+     "unit": "",
+     "section": "Produce",
+     "prep": "cut small"
+    },
+    {
+     "item": "Onions",
+     "qty": 1,
+     "unit": "",
+     "section": "Produce",
+     "prep": "chopped"
+    },
+    {
+     "item": "Spinach",
+     "qty": 0.5,
+     "unit": "bag",
+     "section": "Produce",
+     "prep": "the rest of it",
+     "fresh": true
+    },
+    {
+     "item": "Vegetable oil",
+     "qty": 2,
+     "unit": "tbsp",
+     "section": "Spices and oils"
+    },
+    {
+     "item": "Smoked paprika",
+     "qty": 1,
+     "unit": "tsp",
+     "section": "Spices and oils"
+    }
+   ],
+   "steps": [
+    "Fry the potatoes in oil with the lid on for 12 minutes, stirring twice. Lid off, 5 more minutes to crisp.",
+    "Add onion, paprika and any leftover vegetables for 5 minutes. Stir in the spinach.",
+    "Make 8 dents, crack in the eggs, lid on, 5 minutes until the whites are set."
+   ]
+  }
+ ]
+}

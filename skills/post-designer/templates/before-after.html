@@ -1,0 +1,20 @@
+<!--{"use":"Two photos of the same spot. The strongest post a hands-on business has.","sizes":["square","portrait","story"],"colors":"dark","needs":{"photo_before":"photo file","photo_after":"photo file, same angle","headline":"what changed, under 9 words"},"can":{"detail":"one true line: where, how long it took","focus_before":"part of the photo to keep, like 50% 80%","focus_after":"same"}}-->
+<style>
+.ba{position:absolute;inset:0;display:flex;flex-direction:column}
+.ba .pics{flex:1;min-height:0;position:relative}
+.ba .p{position:absolute;inset:0}
+.ba .p2{clip-path:polygon(57% 0,100% 0,100% 100%,43% 100%)}
+.ba .ln{position:absolute;inset:0;background:var(--light);clip-path:polygon(56.4% 0,57.6% 0,43.6% 100%,42.4% 100%)}
+.story .ba .p2{clip-path:polygon(0 54%,100% 46%,100% 100%,0 100%)}
+.story .ba .ln{clip-path:polygon(0 53.6%,100% 45.6%,100% 46.4%,0 54.4%)}
+.ba .t{position:absolute;background:var(--light);color:var(--dark);font-size:40px;padding:10px 26px 14px}
+.ba .t1{left:0;top:56px}.ba .t2{right:0;bottom:56px;background:var(--main);color:var(--on-main)}
+.story .ba .t1{top:270px}
+.ba .cap{background:var(--bg);color:var(--ink);padding:44px 60px 48px;display:grid;grid-template-columns:1fr auto;gap:10px 50px;align-items:end}
+.story .ba .cap{padding:50px 60px 350px}
+.ba .cap .hd{height:150px;grid-column:1/-1}
+.ba .d{font-size:30px;line-height:1.35}.ba .w{font-size:30px;font-weight:700;text-align:right}
+</style>
+<div class="ba"><div class="pics"><div class="p"><img class="cover" style="object-position:{{focus_before}}" src="{{{photo_before}}}" alt="Before"></div><div class="p p2"><img class="cover" style="object-position:{{focus_after}}" src="{{{photo_after}}}" alt="After"></div><div class="ln"></div>
+<div class="t t1 hd">Before</div><div class="t t2 hd">After</div></div>
+<div class="cap"><div class="hd" data-fit="40,104"><div>{{headline}}</div></div><div class="d">{{detail}}</div><div class="w">{{{sig}}}</div></div></div>

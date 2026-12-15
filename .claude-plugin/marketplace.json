@@ -1,0 +1,77 @@
+{
+ "name": "claude-business-kit",
+ "owner": {
+  "name": "Clark Bros Media",
+  "url": "https://clarkbrosmedia.com"
+ },
+ "metadata": {
+  "description": "AI employees, app replacements and tools for running a business with Claude.",
+  "version": "1.0.0"
+ },
+ "plugins": [
+  {
+   "name": "ai-employees",
+   "description": "20 AI employees for your business.",
+   "source": "./",
+   "strict": false,
+   "skills": [
+    "./skills/inbox-assistant",
+    "./skills/receptionist",
+    "./skills/bookkeeper",
+    "./skills/bill-collector",
+    "./skills/proposal-writer",
+    "./skills/follow-up-rep",
+    "./skills/sales-coach",
+    "./skills/ad-writer",
+    "./skills/copywriter",
+    "./skills/web-designer",
+    "./skills/seo-manager",
+    "./skills/social-media-manager",
+    "./skills/video-scriptwriter",
+    "./skills/email-marketer",
+    "./skills/recruiter",
+    "./skills/contract-reviewer",
+    "./skills/researcher",
+    "./skills/slide-designer",
+    "./skills/data-analyst",
+    "./skills/chief-of-staff"
+   ]
+  },
+  {
+   "name": "app-replacements",
+   "description": "10 skills that do the job of 10 apps.",
+   "source": "./",
+   "strict": false,
+   "skills": [
+    "./skills/language-tutor",
+    "./skills/writing-fixer",
+    "./skills/translator",
+    "./skills/post-designer",
+    "./skills/slide-designer",
+    "./skills/trip-planner",
+    "./skills/meal-planner",
+    "./skills/resume-builder",
+    "./skills/budget-builder",
+    "./skills/day-planner"
+   ]
+  },
+  {
+   "name": "money-finder",
+   "description": "Checks a bank statement 15 ways.",
+   "source": "./",
+   "strict": false,
+   "skills": [
+    "./skills/money-finder"
+   ]
+  },
+  {
+   "name": "get-found-by-ai",
+   "description": "Grades a website on 15 things so AI can find the business.",
+   "source": "./",
+   "strict": false,
+   "skills": [
+    "./skills/get-found-by-ai"
+   ]
+  }
+ ]
+}

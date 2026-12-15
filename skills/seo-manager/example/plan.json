@@ -1,0 +1,373 @@
+{
+ "business": "Dalton Exterior Cleaning",
+ "made_up": true,
+ "first": "get the Google Business Profile right, then put the site up with a phone number on it.",
+ "fixes": [
+  {
+   "fix": "The site isn't live and has no phone number",
+   "change_to": "Fill in [phone], [web address] and the photos on the page the web designer made. Put it online.",
+   "why": "Nothing below works until this does. Right now every call button goes nowhere.",
+   "time": "1 hour",
+   "who": "Ray"
+  },
+  {
+   "fix": "Google Business Profile",
+   "change_to": "[Do you have one?] If yes, get into it. If no, make one. Set service areas to Dallas County and Tarrant County. Take your home address off.",
+   "why": "This is what shows in the map. For \"near me\" searches it usually sits above any website.",
+   "time": "45 min",
+   "who": "Ray"
+  },
+  {
+   "fix": "Services on the profile",
+   "change_to": "Add each one with its price. Roof wash $650, pressure washing $420, gutters $180, holiday lights $900. Pick the main category closest to roof and pressure washing.",
+   "why": "People compare without clicking. A price there answers the first thing they ask.",
+   "time": "20 min",
+   "who": "Jess"
+  },
+  {
+   "fix": "No reviews in anything you gave me",
+   "change_to": "Ask everyone from the last 60 days, happy or not. Send them the review link from your profile.",
+   "why": "You did jobs all year and I can't find one review. People read these before they call.",
+   "time": "30 min",
+   "who": "Jess"
+  },
+  {
+   "fix": "One page is trying to be about five services",
+   "change_to": "Give roof washing, driveways and gutters their own pages. Plans are in page-plans.html.",
+   "why": "Your home page title says roof, gutter and window cleaning. Google has to guess what it's about.",
+   "time": "2 hours each",
+   "who": "Ray and me"
+  },
+  {
+   "fix": "Your best-paying service is the hardest to find",
+   "change_to": "Make the roof page first. Put it first in the menu.",
+   "why": "A roof leaves about $102 an hour after materials. Windows leave $35. You did 71 windows and 17 roofs.",
+   "time": "in the 2 hours above",
+   "who": "me"
+  },
+  {
+   "fix": "Home page doesn't link to anything but the privacy page",
+   "change_to": "Turn each line of the price board into a link to that service's page.",
+   "why": "It's the easiest way for Google and people to find the new pages.",
+   "time": "15 min",
+   "who": "me"
+  },
+  {
+   "fix": "Nothing tells you which searches work",
+   "change_to": "Set up Google Search Console. Send it the list of pages (sitemap).",
+   "why": "In 2 or 3 months it shows what you almost rank for. That's the next plan.",
+   "time": "20 min",
+   "who": "Ray"
+  },
+  {
+   "fix": "No real job photos",
+   "change_to": "One before and one after on every roof and driveway, same spot. Write down the town.",
+   "why": "It's the one thing on these pages nobody can copy.",
+   "time": "2 min a job",
+   "who": "Marco"
+  },
+  {
+   "fix": "Window price isn't settled",
+   "change_to": "Decide if $260 is going up before the window page gets written.",
+   "why": "You and Jess talked about raising it. A page with the wrong price brings arguments.",
+   "time": "your call",
+   "who": "Ray"
+  }
+ ],
+ "pages": [
+  {
+   "page": "Roof washing",
+   "address": "/roof-washing/",
+   "types": "roof washing dallas, roof cleaning near me, soft wash roof",
+   "money": 3,
+   "ready": 3,
+   "asked": 3,
+   "why": "Pays the most per hour. Two of the people waiting on you right now want a roof.",
+   "when": "This week"
+  },
+  {
+   "page": "Driveway washing",
+   "address": "/driveway-washing/",
+   "types": "pressure washing dallas, driveway cleaning near me",
+   "money": 3,
+   "ready": 3,
+   "asked": 2,
+   "why": "$90 an hour after materials. Hank wanted his done before a party.",
+   "when": "This week"
+  },
+  {
+   "page": "Gutter cleaning",
+   "address": "/gutter-cleaning/",
+   "types": "gutter cleaning fort worth, gutter cleaning cost 2 story house",
+   "money": 2,
+   "ready": 3,
+   "asked": 3,
+   "why": "46 jobs. Pat asked for a price twice. Easy first job that leads to a roof.",
+   "when": "Before January 1"
+  },
+  {
+   "page": "What it costs",
+   "address": "/prices/",
+   "types": "how much does roof cleaning cost, pressure washing prices dallas",
+   "money": 2,
+   "ready": 2,
+   "asked": 3,
+   "why": "Pat, Priya and Hank all asked \"how much\". One page you can send instead of typing it again.",
+   "when": "January"
+  },
+  {
+   "page": "HOA letter about your roof",
+   "address": "/hoa-roof-letter/",
+   "types": "hoa letter roof cleaning, hoa says clean my roof",
+   "money": 3,
+   "ready": 3,
+   "asked": 1,
+   "why": "One customer had to answer by noon. Few people search this, but they need it done.",
+   "when": "January"
+  },
+  {
+   "page": "Is it safe for pets?",
+   "address": "/safe-for-pets/",
+   "types": "is roof cleaning safe for dogs, does pressure washing use bleach",
+   "money": 3,
+   "ready": 1,
+   "asked": 2,
+   "why": "Jo asked it word for word. Needs your real answer first.",
+   "when": "After you answer it"
+  },
+  {
+   "page": "Black streaks on a roof",
+   "address": "/black-streaks-on-roof/",
+   "types": "black streaks on roof, what is the black stuff on my roof",
+   "money": 3,
+   "ready": 1,
+   "asked": 0,
+   "why": "They have the problem and don't know your service exists. Brings people in early.",
+   "when": "February"
+  },
+  {
+   "page": "Christmas lights",
+   "address": "/christmas-lights/",
+   "types": "christmas light installation dallas",
+   "money": 1,
+   "ready": 3,
+   "asked": 1,
+   "why": "12 customers, but $520 of the $900 is materials. Only worth it before the season.",
+   "when": "Up by September 1"
+  },
+  {
+   "page": "Window washing",
+   "address": "/window-washing/",
+   "types": "window washing dallas, window cleaning near me",
+   "money": 1,
+   "ready": 3,
+   "asked": 0,
+   "why": "You already sell too many. $35 an hour. Wait until the price is decided.",
+   "when": "After the price"
+  }
+ ],
+ "titles": [
+  {
+   "page": "Home",
+   "title": "Roof, gutter and window cleaning in Dallas | Dalton",
+   "description": "We wash roofs, gutters, windows and concrete in Dallas and Tarrant counties. Free quotes, insured, and one free redo if you're not happy."
+  },
+  {
+   "page": "Roof washing",
+   "title": "Roof washing in Dallas and Fort Worth, $650 | Dalton",
+   "description": "Black streaks on your roof? A roof wash is $650, about 5 hours of work. Insured. Send a photo and we'll tell you if you need it."
+  },
+  {
+   "page": "Driveway washing",
+   "title": "Driveway pressure washing in Dallas, $420 | Dalton",
+   "description": "Your driveway washed for $420, about 4 hours of work. Dallas and Tarrant counties. Free quote, insured, and you pay the day we do it."
+  },
+  {
+   "page": "Gutter cleaning",
+   "title": "Gutter cleaning in Dallas and Fort Worth, $180",
+   "description": "Gutters cleaned for $180 in about 2 hours. Dallas and Tarrant counties. Miss a spot? Tell us within 7 days and we come back once for free."
+  },
+  {
+   "page": "What it costs",
+   "title": "What roof, gutter and driveway cleaning costs in Dallas",
+   "description": "Our real prices: gutters $180, driveway $420, roof $650. What's in each one, what isn't, and when you don't need it."
+  },
+  {
+   "page": "HOA letter about your roof",
+   "title": "HOA letter about your roof? What to send back",
+   "description": "Your HOA wants the roof cleaned and an answer by a date. Here's what to write back, what it costs, and how to get a date to give them."
+  },
+  {
+   "page": "Is it safe for pets?",
+   "title": "Is roof and driveway washing safe for dogs and plants?",
+   "description": "A customer asked if we use bleach with her dog in the yard. Here's what we use, where your pets should be, and what to tell us first."
+  },
+  {
+   "page": "Black streaks on a roof",
+   "title": "Black streaks on your roof: what they are, what to do",
+   "description": "They usually aren't dirt. They're algae. How to tell from your driveway, what a wash does, and when you need a roofer instead."
+  },
+  {
+   "page": "Christmas lights",
+   "title": "Christmas light installation in Dallas, $900 | Dalton",
+   "description": "We put your lights up and take them down the first week of January. $900. Dallas and Tarrant counties. Book before the season fills."
+  },
+  {
+   "page": "Window washing",
+   "title": "Window washing in Dallas and Fort Worth | Dalton",
+   "description": "House windows washed in Dallas and Tarrant counties. Free quote, insured, and if we miss one we come back once for free."
+  }
+ ],
+ "links": [
+  {
+   "from": "Home",
+   "to": "Roof washing",
+   "words": "Roof wash, $650",
+   "where": "Price board"
+  },
+  {
+   "from": "Home",
+   "to": "Driveway washing",
+   "words": "Driveway, $420",
+   "where": "Price board"
+  },
+  {
+   "from": "Home",
+   "to": "Gutter cleaning",
+   "words": "Gutters, $180",
+   "where": "Price board"
+  },
+  {
+   "from": "Home",
+   "to": "What it costs",
+   "words": "What's in each price",
+   "where": "Under the price board"
+  },
+  {
+   "from": "Home",
+   "to": "Window washing",
+   "words": "Window washing",
+   "where": "Price board"
+  },
+  {
+   "from": "Home",
+   "to": "Christmas lights",
+   "words": "Christmas lights",
+   "where": "Price board, September to December"
+  },
+  {
+   "from": "Black streaks on a roof",
+   "to": "Roof washing",
+   "words": "what a roof wash costs and how it goes",
+   "where": "After you explain what the streaks are"
+  },
+  {
+   "from": "Roof washing",
+   "to": "Black streaks on a roof",
+   "words": "how to tell if it's algae",
+   "where": "First section"
+  },
+  {
+   "from": "HOA letter about your roof",
+   "to": "Roof washing",
+   "words": "our $650 roof wash",
+   "where": "Where you say what it costs"
+  },
+  {
+   "from": "Roof washing",
+   "to": "HOA letter about your roof",
+   "words": "got a letter from your HOA?",
+   "where": "Right under the first button"
+  },
+  {
+   "from": "Roof washing",
+   "to": "Is it safe for pets?",
+   "words": "what we use, and what to do with your dog",
+   "where": "Questions"
+  },
+  {
+   "from": "Driveway washing",
+   "to": "Is it safe for pets?",
+   "words": "is it safe for pets and plants?",
+   "where": "Questions"
+  },
+  {
+   "from": "Gutter cleaning",
+   "to": "Roof washing",
+   "words": "roof looks bad too? Here's what that costs",
+   "where": "End of the page"
+  },
+  {
+   "from": "Roof washing",
+   "to": "Gutter cleaning",
+   "words": "add the gutters for $180",
+   "where": "Next to the price"
+  },
+  {
+   "from": "What it costs",
+   "to": "Roof washing",
+   "words": "what you get in a roof wash",
+   "where": "Roof row"
+  },
+  {
+   "from": "What it costs",
+   "to": "Driveway washing",
+   "words": "what you get in a driveway wash",
+   "where": "Driveway row"
+  },
+  {
+   "from": "What it costs",
+   "to": "Gutter cleaning",
+   "words": "what you get in a gutter cleaning",
+   "where": "Gutter row"
+  },
+  {
+   "from": "What it costs",
+   "to": "HOA letter about your roof",
+   "words": "need a price to send your HOA?",
+   "where": "Under the roof row"
+  },
+  {
+   "from": "Roof washing",
+   "to": "What it costs",
+   "words": "all our prices",
+   "where": "Under the price"
+  },
+  {
+   "from": "What it costs",
+   "to": "Window washing",
+   "words": "window washing",
+   "where": "Window row"
+  },
+  {
+   "from": "What it costs",
+   "to": "Christmas lights",
+   "words": "Christmas light installation",
+   "where": "Lights row"
+  },
+  {
+   "from": "HOA letter about your roof",
+   "to": "Black streaks on a roof",
+   "words": "what the black streaks are",
+   "where": "First section"
+  }
+ ],
+ "not_making": [
+  {
+   "page": "A page for every town",
+   "why": "Same words with the name swapped. Google can drop those. Make a town page when you have 3 jobs and photos from there."
+  },
+  {
+   "page": "Washing a driveway before a party",
+   "why": "Same search as the driveway page. It's a paragraph there, not its own page."
+  },
+  {
+   "page": "How to pressure wash your own driveway",
+   "why": "Brings people who want to do it themselves. Maybe later."
+  },
+  {
+   "page": "Window screens",
+   "why": "Pat asked if you do them. I don't know. If yes, it's a line on the window page."
+  }
+ ]
+}

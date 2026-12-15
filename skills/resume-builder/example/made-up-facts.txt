@@ -1,0 +1,13 @@
+Made-up person, for the example.
+
+Marcus Hill. Shift lead, Target, 2021-now: run a team of 8, cut truck unload from 4 hours to 3, train new hires. Cashier, Kroger 2018-2021. Skills: scheduling, inventory, Excel. GED 2017.
+
+Answers to questions (made up):
+- Phone (555) 010-0163, marcus.hill@example.com, Columbus, OH
+- "I write the schedule for the 8 people every week in Excel."
+- "To cut the unload time I had two people sort by aisle on the dock while the rest pulled, so pallets went straight to the floor."
+- "I've trained about 12 new hires since I became lead."
+- "I do the safety walk before every truck. We check the dock plate, the straps and the pallet jacks."
+- "I use a pallet jack every day. I'm not forklift certified."
+- "At Kroger I ran a register and counted my own drawer."
+- "I do the weekly cycle counts for the back room."

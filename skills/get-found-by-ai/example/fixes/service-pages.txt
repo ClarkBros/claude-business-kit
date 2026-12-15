@@ -1,0 +1,50 @@
+ONE PAGE FOR EACH SERVICE
+
+Make a new page for each one below. Fill the [blanks] with true things only.
+Don't copy one page and swap the name. Each page needs its own details.
+
+============================================================
+Page address:  /roof-cleaning
+Title:         Roof cleaning in Dalton, GA | Dalton Exterior Cleaning
+Headline:      Roof cleaning in Dalton, GA
+
+First line:
+  Dalton Exterior Cleaning does roof cleaning in Dalton, GA from [price]. Most jobs take [time].
+
+What you get:
+  1. [first thing you do when you arrive]
+  2. [the main job, and what you use]
+  3. [how you finish and what you check]
+
+Good fit if: [the problem people have when they call]
+Not a fit if: [jobs you turn down]
+
+Question: How much is roof cleaning?
+Answer:   Roof cleaning starts at [price] for [normal size]. [What makes it more.]
+
+One real job: [town], [what was wrong], [what you did], [how it turned out]. Add a photo you took.
+
+Link to this page from your homepage and your services list.
+
+============================================================
+Page address:  /gutter-cleaning
+Title:         Gutter cleaning in Dalton, GA | Dalton Exterior Cleaning
+Headline:      Gutter cleaning in Dalton, GA
+
+First line:
+  Dalton Exterior Cleaning does gutter cleaning in Dalton, GA from [price]. Most jobs take [time].
+
+What you get:
+  1. [first thing you do when you arrive]
+  2. [the main job, and what you use]
+  3. [how you finish and what you check]
+
+Good fit if: [the problem people have when they call]
+Not a fit if: [jobs you turn down]
+
+Question: How much is gutter cleaning?
+Answer:   Gutter cleaning starts at [price] for [normal size]. [What makes it more.]
+
+One real job: [town], [what was wrong], [what you did], [how it turned out]. Add a photo you took.
+
+Link to this page from your homepage and your services list.

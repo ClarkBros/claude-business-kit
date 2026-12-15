@@ -1,0 +1,167 @@
+{
+ "date": "2026-12-16",
+ "start": "07:30",
+ "end": "17:30",
+ "dump": [
+  "send Diaz the invoice, he finished Friday",
+  "call the insurance back, they need the form by Thursday",
+  "quote for the Alder St house",
+  "order filters for the washer",
+  "Beck wants to know if we do windows",
+  "clean out the truck",
+  "look into a new logo",
+  "pick up the cake, Maya's birthday is tonight, shop closes at 5",
+  "text the Ortiz lady that we're coming at 9",
+  "fix the website photo",
+  "Luis asked about Friday off",
+  "gas for the truck",
+  "read that book about pricing",
+  "renew the business license, it runs out on the 31st"
+ ],
+ "calendar": [
+  {
+   "start": "09:00",
+   "end": "11:00",
+   "what": "Job, Ortiz",
+   "travel": 20
+  },
+  {
+   "start": "12:00",
+   "end": "13:00",
+   "what": "Lunch",
+   "note": "Leave at 12:40. Beck is 20 minutes away."
+  },
+  {
+   "start": "13:00",
+   "end": "15:30",
+   "what": "Job, Beck",
+   "note": "Tell him about windows while you're there.",
+   "travel": 20,
+   "n": [
+    5
+   ]
+  }
+ ],
+ "three": [
+  {
+   "what": "Send Diaz the invoice",
+   "why": "Money you already earned. Ten minutes.",
+   "n": [
+    1
+   ]
+  },
+  {
+   "what": "Get the form to the insurance",
+   "why": "They need it by Thursday, and Thursday is the roof job all day.",
+   "n": [
+    2
+   ]
+  },
+  {
+   "what": "Pick up Maya's cake",
+   "why": "The shop closes at 5. This one can't move.",
+   "n": [
+    8
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "start": "07:30",
+   "end": "08:15",
+   "what": "Invoice Diaz, then the insurance form",
+   "note": "Invoice first. Call them when they open if the form isn't clear.",
+   "n": [
+    1,
+    2
+   ]
+  },
+  {
+   "start": "08:20",
+   "end": "08:35",
+   "what": "Gas, on the way to Ortiz",
+   "n": [
+    12
+   ]
+  },
+  {
+   "start": "11:20",
+   "end": "11:50",
+   "what": "Quote for the Alder St house",
+   "note": "Park somewhere shady and do it on the phone.",
+   "n": [
+    3
+   ]
+  },
+  {
+   "start": "15:55",
+   "end": "16:40",
+   "what": "Cake",
+   "note": "Straight from Beck. Leaves 20 minutes to spare.",
+   "n": [
+    8
+   ]
+  }
+ ],
+ "quick": [
+  {
+   "what": "Text Mrs. Ortiz: we're coming at 9",
+   "note": "Before 8.",
+   "n": [
+    9
+   ]
+  },
+  {
+   "what": "Tell Luis yes or no on Friday",
+   "note": "You have three things on Friday, two of them jobs.",
+   "n": [
+    11
+   ]
+  },
+  {
+   "what": "Order washer filters",
+   "n": [
+    4
+   ]
+  }
+ ],
+ "later": [
+  {
+   "what": "Renew the business license",
+   "when": "Monday Dec 21, after the job",
+   "n": [
+    14
+   ]
+  },
+  {
+   "what": "Clean out the truck",
+   "when": "Friday Dec 18, between jobs",
+   "n": [
+    6
+   ]
+  },
+  {
+   "what": "Fix the website photo",
+   "when": "Monday Dec 21",
+   "n": [
+    10
+   ]
+  }
+ ],
+ "drop": [
+  {
+   "what": "Look into a new logo",
+   "why": "Nobody is waiting for it and it won't bring in a job this month.",
+   "n": [
+    7
+   ]
+  },
+  {
+   "what": "Read the pricing book",
+   "why": "Not a task. Keep it by the bed.",
+   "n": [
+    13
+   ]
+  }
+ ]
+}

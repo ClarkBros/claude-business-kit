@@ -1,0 +1,10 @@
+Invoice,Customer,Invoice date,Due date,Amount,Paid,Email,Phone,Notes
+1041,Martin Property Group,2026-11-01,2026-11-15,1908.25,,office@example.com,555-0101,
+1052,Rosa Delgado,2026-11-17,2026-12-01,420.00,,rosa@example.com,555-0102,Driveway
+1038,Bluebonnet Dental,2026-10-26,2026-11-09,1248.05,,front@example.com,555-0103,Windows both floors
+1047,Kessler Law Office,2026-11-06,2026-11-20,650.00,,kessler@example.com,555-0104,Roof wash
+1022,Oak Hollow HOA,2026-09-26,2026-10-10,2700.00,,board@example.com,555-0105,Three buildings
+1033,Reyes Auto,2026-10-22,2026-11-05,900.00,450.00,reyes@example.com,555-0106,Paid half at the job
+1009,Tina Walsh,2026-08-22,2026-09-05,180.00,,tina@example.com,555-0107,Gutters. No answer to two texts
+1055,Cindy Barr,2026-11-24,2026-12-08,260.00,,cindy@example.com,555-0108,Says we missed two windows
+1058,Beck Realty,2026-12-10,2026-12-24,1300.00,,beck@example.com,555-0109,

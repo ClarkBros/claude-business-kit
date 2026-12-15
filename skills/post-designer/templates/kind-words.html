@@ -1,0 +1,14 @@
+<!--{"use":"A real customer review, set like a text message. Copy it word for word and get their okay.","sizes":["square","portrait","story"],"colors":"main","needs":{"quote":"their exact words, up to 45 words","who":"first name, and town if they said yes"},"can":{"stars":"1 to 5, only if they really gave that many","where":"where the review was left"}}-->
+<style>
+.kw{position:absolute;inset:0;padding:80px 72px 70px;display:flex;flex-direction:column}
+.story .kw{padding:280px 72px 350px}
+.kw .b{flex:1;min-height:0;background:var(--light);color:var(--dark);border-radius:64px;position:relative;padding:64px 64px 56px;display:flex;flex-direction:column}
+.kw .b:after{content:"";position:absolute;left:84px;bottom:-58px;border:solid transparent;border-width:60px 74px 0 0;border-top-color:var(--light)}
+.kw .s{display:flex;gap:10px;margin-bottom:30px}.kw .s svg{width:56px;height:56px;fill:var(--main)}
+.kw .q{flex:1;min-height:0;display:flex;align-items:center;letter-spacing:-.02em;font-weight:500;line-height:1.22}
+.kw .q em{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--main) 34%,transparent) 58%)}
+.kw .f{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:92px;font-size:36px}
+.kw .f b{display:block;font-size:46px;line-height:1.15}.kw .f .r{text-align:right;font-weight:700}
+</style>
+<div class="kw"><div class="b">{{#stars}}<div class="s">{{{starsvg}}}</div>{{/stars}}<div class="q" data-fit="36,104"><div>{{quote}}</div></div></div>
+<div class="f"><div><b>{{who}}</b>{{where}}</div><div class="r">{{{sig}}}</div></div></div>

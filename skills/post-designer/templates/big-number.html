@@ -1,0 +1,22 @@
+<!--{"use":"A price, a discount or a number people should remember. Looks like a ticket.","sizes":["square","portrait","story"],"colors":"light","needs":{"number":"like $149 or 20% off, 8 characters or fewer","what":"what they get, under 8 words"},"can":{"over":"a few words above the number","terms":"the honest details: what it covers, end date, limits","cta":"how to get it, like Text (555) 010-0142"}}-->
+<style>
+.bn{position:absolute;inset:0;background:var(--main);color:var(--on-main);padding:60px}
+.story .bn{padding:262px 60px 332px}
+.bn .tk{height:100%;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;position:relative;border-radius:10px}
+.bn .up{flex:1;min-height:0;padding:56px 60px 34px;display:flex;flex-direction:column}
+.bn .ov{font-size:40px;font-weight:700}
+.bn .num{flex:1;min-height:0;display:flex;align-items:center;white-space:nowrap;color:var(--pop-text);margin:6px -10px}
+.bn .num>div{line-height:1.12}
+.bn .what{height:148px}
+.portrait .bn .what{height:190px}.story .bn .what{height:200px}
+.bn .dn{border-top:6px dashed var(--main);padding:38px 60px 44px;position:relative;display:flex;gap:40px;align-items:flex-end;justify-content:space-between}
+.bn .dn:before,.bn .dn:after{content:"";position:absolute;top:-35px;width:64px;height:64px;border-radius:50%;background:var(--main)}
+.bn .dn:before{left:-32px}.bn .dn:after{right:-32px}
+.bn .tm{font-size:28px;line-height:1.35;flex:1}
+.bn .ct{text-align:right;font-size:36px;line-height:1.2;font-weight:800;max-width:470px}
+.bn .ct span{display:block;font-size:28px;font-weight:500;margin-bottom:6px}
+.story .bn .tm{font-size:32px}.story .bn .ct{font-size:42px}.story .bn .ct span{font-size:31px}
+</style>
+<div class="bn"><div class="tk"><div class="up" data-box>{{#over}}<div class="ov">{{over}}</div>{{/over}}
+<div class="num hd" data-fit="120,620"><div>{{number}}</div></div><div class="what hd" data-fit="40,84"><div>{{what}}</div></div></div>
+<div class="dn"><div class="tm">{{terms}}</div><div class="ct"><span>{{{sig}}}</span>{{cta}}</div></div></div></div>

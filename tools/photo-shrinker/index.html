@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-tool="photo-shrinker">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo Shrinker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23d4181f'/%3E%3Cpath d='M6 6l8 8M14 7v7H7M26 26l-8-8M18 25v-7h7' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>:root{--ink:#111;--paper:#fff;--soft:#f5f4f2;--line:#d8d6d2;--mute:#5c5954;--red:#d4181f;--redd:#a90f15;--ok:#0b6b3a;--field:#fff;--r:6px;color-scheme:light}
+.dark{--ink:#f6f4f1;--paper:#0e0e0f;--soft:#1a1a1c;--line:#38383c;--mute:#aeaab0;--ok:#57d08f;--field:#151517;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+html.dark,.dark body{background:var(--paper)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,5vw,44px);line-height:1;letter-spacing:-.035em;font-weight:850}
+h2{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:800}
+h3{font-size:17px;font-weight:750}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:22px clamp(16px,3vw,36px) 16px;border-bottom:3px solid var(--ink);position:relative}
+.top::after{content:"";position:absolute;left:clamp(16px,3vw,36px);bottom:-3px;width:74px;height:3px;background:var(--red)}
+.top p{color:var(--mute);margin-top:7px;max-width:60ch}
+.topbtns{display:flex;gap:8px;flex:none;position:relative}
+main{flex:1;width:100%}
+button,.btn{font:inherit;font-weight:700;color:var(--ink);background:var(--field);border:1.5px solid var(--ink);border-radius:var(--r);min-height:46px;padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;line-height:1.15;touch-action:manipulation}
+button:hover,.btn:hover{background:var(--soft)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.red{background:var(--red);border-color:var(--red);color:#fff}
+.red:hover{background:var(--redd);border-color:var(--redd)}
+.quiet{border-color:var(--line);font-weight:600}
+.big{min-height:58px;font-size:19px;padding:12px 24px}
+.ico{width:46px;padding:0;flex:none}
+.ico svg,button svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--field);border:1.5px solid #96928c;border-radius:var(--r);width:100%;min-height:46px;padding:9px 12px}
+textarea{resize:vertical;min-height:76px}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--red);outline-offset:0;border-color:var(--red)}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:0;accent-color:var(--red);flex:none;margin:0}
+input[type=range]{border:0;padding:0;accent-color:var(--red);background:none;min-height:44px;outline-offset:2px}
+input[type=color]{padding:4px;width:58px;flex:none;cursor:pointer}
+::placeholder{color:#8a867f;opacity:1}
+label.f{display:block;font-weight:700;font-size:15px}
+label.f>input,label.f>textarea,label.f>select{margin-top:5px;font-weight:400;font-size:17px}
+.chk{display:flex;align-items:center;gap:11px;min-height:44px;cursor:pointer;font-weight:600}
+.hint{color:var(--mute);font-size:15px}
+.bad{color:var(--red);font-size:15px;font-weight:600}
+.dark .bad{color:#ff7b80}
+.stack{display:grid;gap:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.seg button{border:0;border-radius:0;flex:1;border-right:1.5px solid var(--ink);padding:8px 10px;min-width:0}
+.seg button:last-child{border-right:0}
+.seg button:focus-visible{outline-offset:-4px}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.menu{position:absolute;right:0;top:calc(100% + 6px);background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);z-index:60;width:min(300px,88vw);padding:6px;box-shadow:0 14px 34px #0003}
+.menu button{width:100%;justify-content:flex-start;border:0;text-align:left;font-weight:600;background:none}
+.menu button:hover{background:var(--soft)}
+.menu p{padding:6px 14px 8px;font-size:14px;color:var(--mute)}
+dialog{border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);padding:22px;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#000a}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;border:1.5px solid #fff;border-radius:8px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;z-index:99;width:max-content;max-width:calc(100vw - 24px);font-weight:600;min-height:52px;box-shadow:0 10px 30px #0005}
+#toast span{padding-right:10px}
+#toast button{background:#fff;color:#111;border:0;min-height:44px}
+.foot{padding:22px clamp(16px,3vw,36px);border-top:1.5px solid var(--line);color:var(--mute);font-size:15px;display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;margin-top:34px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:640px){.top{align-items:flex-start;padding-top:18px}.top p{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .12s}}
+
+#empty{margin:34px auto;max-width:860px;padding:0 20px;display:grid;gap:26px}
+.drop{border:2.5px dashed #77747d;border-radius:12px;padding:64px 22px;text-align:center;display:grid;gap:16px;justify-items:center}
+body.over .drop,body.over #list{outline:3px solid var(--red);outline-offset:4px}
+.drop h2{font-size:30px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;max-width:1280px;margin:0 auto;padding:22px clamp(14px,3vw,36px)}
+.total{grid-column:1/-1;display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap}
+.total b{font-size:clamp(38px,7.2vw,70px);line-height:.95;letter-spacing:-.045em;font-weight:850}
+.total p{font-size:18px;color:var(--mute)}
+.total .grow{min-width:220px}
+#cmp{position:relative;background:#000;border-radius:10px;overflow:hidden;height:min(62vh,600px);min-height:300px;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+#cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#cmp.close img{object-fit:none}
+#cmp .bar{position:absolute;top:0;bottom:0;width:3px;background:#fff;margin-left:-1.5px;pointer-events:none}
+#cmp .bar::after{content:"\2194";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--red);color:#fff;border:3px solid #fff;display:grid;place-items:center;font-size:23px;font-weight:800;line-height:1}
+#cmp .tag{position:absolute;bottom:12px;background:#000c;color:#fff;padding:7px 12px;border-radius:6px;font-weight:750;font-size:16px;pointer-events:none}
+#tb{left:12px}#ta{right:12px}
+#sl{position:absolute;inset:0;opacity:0;width:100%;height:100%;pointer-events:none}
+#cmp:has(#sl:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+#list{display:grid;gap:0;margin-top:14px}
+.ph{display:grid;grid-template-columns:76px minmax(0,1fr) auto auto;gap:12px;align-items:center;border-top:1.5px solid var(--line);padding:9px 0}
+.ph .th{width:76px;height:60px;padding:0;overflow:hidden;border-color:var(--line);background:#000}
+.ph .th img{width:100%;height:100%;object-fit:cover}.ph.on .th{outline:3px solid var(--red);outline-offset:1px}
+.ph .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph .sz{font-size:15.5px;color:var(--mute)}.ph .sz b{color:var(--ink)}.ph .sz em{font-style:normal;color:var(--ok);font-weight:700}
+.side{display:grid;gap:22px;align-content:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid3 button{padding:6px 4px}
+[aria-pressed=true]{background:var(--ink);color:var(--paper)}[aria-pressed=true]:hover{background:var(--ink)}
+.side h3{margin-bottom:9px}.side .q{display:flex;justify-content:space-between}
+@media(max-width:880px){.wrap{grid-template-columns:minmax(0,1fr)}#cmp{height:min(52vh,520px)}}
+@media(max-width:520px){.ph{grid-template-columns:60px minmax(0,1fr) 46px 46px;gap:8px}.ph .th{width:60px}.total .row{width:100%}.total .row button{flex:1}}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>Photo Shrinker</h1><p>Make photos small enough for your website, email and forms. They never leave this device.</p></div>
+<div class="topbtns"><button class="quiet" data-menu aria-expanded="false">Settings</button><div class="menu" hidden><button id="bSave">Save my settings to a file</button><button id="bOpen">Open a settings file</button><button id="bNew">Back to the starting settings</button><p>Your settings and photos stay in this browser until you clear them.</p></div></div></header>
+<main>
+<div id="empty"><div class="drop"><h2>Drop your photos here</h2><button class="red big" data-add>Choose photos</button><p class="hint">As many as you want. JPG, PNG or WebP.</p></div>
+<p class="hint">Phone photos often carry the exact spot where they were taken. This takes that out, along with the camera details and the date.</p></div>
+<div class="wrap" id="work" hidden>
+ <div class="total"><b id="pct" role="status"></b><p class="grow" id="sum"></p><div class="row"><button data-add>Add photos</button><button class="red" id="all">Download all</button></div></div>
+ <div><div id="cmp"><img id="im2" alt="After"><img id="im1" alt="Before"><span class="tag" id="tb"></span><span class="tag" id="ta"></span><div class="bar"></div><input type="range" id="sl" min="0" max="100" value="50" step="1" aria-label="Slide between before and after"></div>
+  <div class="row" style="margin-top:10px"><button id="near" aria-pressed="false">Look up close</button><span class="hint grow">Drag across the photo to compare.</span></div><div id="list"></div><button class="quiet" id="clear" style="margin-top:16px">Clear all photos</button></div>
+ <div class="side"><div><h3>Longest side</h3><div class="grid3" id="dims"></div><label class="f" id="cuW" hidden style="margin-top:10px">Pixels<input type="number" id="cu" min="16" max="12000" inputmode="numeric"></label><p class="hint" id="dimH" style="margin-top:8px"></p></div>
+ <div id="qW"><h3 class="q"><label for="ql">Quality</label><span id="qv"></span></h3><input type="range" id="ql" min="30" max="95"><p class="hint">Around 75 to 80, most people can't see a difference.</p></div>
+ <div><h3>Save as</h3><div class="grid3" id="fmt"><button data-v="jpeg">JPEG</button><button data-v="webp">WebP</button><button data-v="png">PNG</button></div><p class="hint" id="fmH" style="margin-top:8px"></p></div>
+ <div id="capW"><label class="chk"><input type="checkbox" id="capOn"> Keep each one under a limit</label><label class="f" id="capF" hidden>Limit in KB<input type="number" id="cap" min="10" max="20000" inputmode="numeric"></label></div></div>
+</div></main>
+<footer class="foot"><span>Built with Claude by Clark Bros Media</span><span>No upload. iPhone HEIC photos open in Safari only. GIFs aren't supported.</span></footer>
+<script>"use strict";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+let _tt;
+function toast(msg,act,fn,ms){
+  clearTimeout(_tt);let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.append(t)}
+  // An open dialog sits above everything, so the message has to live inside it.
+  (document.querySelector("dialog[open]")||document.body).append(t);
+  t.hidden=false;t.innerHTML="<span></span>";t.firstChild.textContent=msg;
+  if(act){const b=document.createElement("button");b.textContent=act;b.onclick=()=>{t.hidden=true;fn()};t.append(b)}
+  _tt=setTimeout(()=>t.hidden=true,ms||(act?8000:3800));
+}
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+// Bigger things (photos, PDFs, videos) go in the browser's own database. Every call is safe to fail.
+const DB={_p:null,open(){return this._p||(this._p=new Promise((ok,no)=>{try{const r=indexedDB.open("cbm-tool-"+document.documentElement.dataset.tool,1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}))},
+  async run(mode,f){try{const db=await this.open();return await new Promise((ok,no)=>{const tx=db.transaction("kv",mode),q=f(tx.objectStore("kv"));tx.oncomplete=()=>ok(q&&q.result);tx.onerror=tx.onabort=()=>no(tx.error)})}catch(e){return undefined}},
+  get(k){return this.run("readonly",s=>s.get(k))},async set(k,v){return(await this.run("readwrite",s=>s.put(v,k)))!==undefined},del(k){return this.run("readwrite",s=>s.delete(k))},clear(){return this.run("readwrite",s=>s.clear())},keys(){return this.run("readonly",s=>s.getAllKeys())}};
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+const saveJSON=(o,name)=>download(new Blob([JSON.stringify(o)],{type:"application/json"}),name);
+function pick(accept,multiple){return new Promise(ok=>{const i=document.createElement("input");i.type="file";i.accept=accept;i.multiple=!!multiple;i.style.display="none";document.body.append(i);i.onchange=()=>{ok([...i.files]);i.remove()};i.oncancel=()=>{ok([]);i.remove()};i.click()})}
+const readURL=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(f)});
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("image"));i.src=src});
+const size=n=>n<1e3?n+" B":n<1e6?(n/1e3).toFixed(n<1e4?1:0)+" KB":n<1e9?(n/1e6).toFixed(1)+" MB":(n/1e9).toFixed(2)+" GB";
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function ask(title,text,yes){return new Promise(ok=>{const d=document.createElement("dialog");d.innerHTML=`<div class="stack"><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row"><button class="red" value="y">${esc(yes)}</button><button value="n">Cancel</button></div></div>`;document.body.append(d);let r=false;d.onclick=e=>{const b=e.target.closest("button");if(b){r=b.value==="y";d.close()}};d.onclose=()=>{d.remove();ok(r)};d.showModal()})}
+// Backup menu: the button with data-menu opens the next .menu
+document.addEventListener("click",e=>{const b=e.target.closest("[data-menu]");$$(".menu").forEach(m=>{const own=b&&b.nextElementSibling===m;const show=own&&m.hidden;m.hidden=!show;m.previousElementSibling.setAttribute("aria-expanded",show);if(show)m.querySelector("button").focus()})});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$$(".menu").forEach(m=>{if(!m.hidden){m.hidden=true;m.previousElementSibling.focus();m.previousElementSibling.setAttribute("aria-expanded",false)}})});
+
+const DEF={dim:1600,cu:1000,q:78,f:"jpeg",capOn:false,cap:500},KEY="cbm-photo-shrinker";let C={...DEF,...LS.get(KEY,{})},L=[],cur=null,canWebp=true;
+const DIM=[[0,"Keep size"],[2400,"2400"],[1600,"1600"],[1200,"1200"],[800,"800"],[-1,"Other"]],DH={0:"Same size in pixels. Only the file gets lighter.",2400:"Big and sharp. Full-screen photos on a website.",1600:"Good for most websites and email.",1200:"Posts, listings and blog photos.",800:"Small pictures and quick email.","-1":"Photos smaller than this are never stretched."};
+const FH={jpeg:"Opens everywhere. See-through areas turn white.",webp:"Usually smaller than JPEG. Great for websites. Some older programs can't open it.",png:"For logos and see-through pictures. Files stay large, and quality doesn't apply."};
+function settings(){$("#dims").innerHTML=DIM.map(([v,t])=>`<button data-v="${v}" aria-pressed="${C.dim===v}">${t}</button>`).join("");$("#cuW").hidden=C.dim!==-1;$("#cu").value=C.cu;$("#dimH").textContent=DH[C.dim];$("#ql").value=C.q;$("#qv").textContent=C.q;$$("#fmt button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===C.f);if(b.dataset.v==="webp")b.disabled=!canWebp});$("#fmH").textContent=FH[C.f]+(canWebp?"":" This browser can't save WebP. Chrome, Edge and Firefox can.");$("#qW").hidden=$("#capW").hidden=C.f==="png";$("#capOn").checked=C.capOn;$("#capF").hidden=!C.capOn;$("#cap").value=C.cap}
+let deb;function changed(){LS.set(KEY,C);settings();clearTimeout(deb);deb=setTimeout(()=>{L.forEach(p=>p.done=false);go()},220)}
+$("#dims").onclick=e=>{const b=e.target.closest("button");if(b){C.dim=+b.dataset.v;changed();$(`#dims [data-v="${C.dim}"]`).focus()}};
+$("#cu").onchange=e=>{C.cu=Math.min(12000,Math.max(16,Math.round(+e.target.value)||1000));changed()};
+$("#ql").oninput=e=>{C.q=+e.target.value;changed()};$("#fmt").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled){C.f=b.dataset.v;changed()}};
+$("#capOn").onchange=e=>{C.capOn=e.target.checked;changed()};$("#cap").onchange=e=>{C.cap=Math.min(20000,Math.max(10,Math.round(+e.target.value)||500));changed()};
+
+// ---- hidden info inside the photo file
+const str=(b,o,n)=>String.fromCharCode(...b.subarray(o,o+n));
+function tiff(b){const r={gps:false,cam:false,o:1};try{const v=new DataView(b.buffer,b.byteOffset,b.length),le=v.getUint16(0)===0x4949,i=v.getUint32(4,le),n=v.getUint16(i,le);for(let k=0;k<n;k++){const e=i+2+k*12,t=v.getUint16(e,le);if(t===0x8825)r.gps=v.getUint16(v.getUint32(e+8,le),le)>0;if(t===0x10f||t===0x110||t===0x132)r.cam=true;if(t===0x112)r.o=v.getUint16(e+8,le)}}catch(e){}return r}
+// Returns what's hidden, plus a copy of the same picture with the hidden parts cut out (no quality change).
+function inspect(b){const out={gps:false,cam:false,o:1,clean:null},add=t=>{const r=tiff(t);out.gps=out.gps||r.gps;out.cam=out.cam||r.cam;out.o=r.o},xmp=s=>{if(/GPSLatitude/i.test(s))out.gps=true};
+ try{if(b[0]===0xff&&b[1]===0xd8){const keep=[b.subarray(0,2)];let p=2;while(p<b.length){if(b[p]!==0xff)throw 0;const m=b[p+1];if(m===0xff){p++;continue}if(m===0xda){
+    // copy the picture data, and stop at the true end so nothing tacked on after it comes along
+    let q=p+2+(b[p+2]<<8|b[p+3]);for(;q<b.length-1;q++)if(b[q]===0xff&&b[q+1]!==0&&!(b[q+1]>=0xd0&&b[q+1]<=0xd7)){if(b[q+1]===0xd9){q+=2;break}if(b[q+1]===0xff)continue;q+=1+(b[q+2]<<8|b[q+3])}keep.push(b.subarray(p,q));break}
+   const n=b[p+2]<<8|b[p+3],s=b.subarray(p+4,p+2+n);let k=true;if(m===0xe1){k=false;str(s,0,4)==="Exif"?add(s.subarray(6)):xmp(new TextDecoder("latin1").decode(s))}else if(m===0xe2)k=str(s,0,11)==="ICC_PROFILE";else if(m===0xfe||(m>0xe2&&m<0xee)||m===0xef)k=false;if(k)keep.push(b.subarray(p,p+2+n));p+=2+n}out.clean=new Blob(keep,{type:"image/jpeg"})}
+ else if(str(b,1,3)==="PNG"){const keep=[b.subarray(0,8)],v=new DataView(b.buffer,b.byteOffset);let p=8;while(p<b.length){const n=v.getUint32(p),t=str(b,p+4,4),s=b.subarray(p+8,p+8+n);if(t==="eXIf")add(s);else if(/^[tiz]+T?Xt$|^(tEXt|iTXt|zTXt)$/.test(t)){xmp(new TextDecoder("latin1").decode(s))}if(!/^(eXIf|tEXt|iTXt|zTXt|tIME)$/.test(t))keep.push(b.subarray(p,p+12+n));p+=12+n;if(t==="IEND")break}out.clean=new Blob(keep,{type:"image/png"})}
+ else if(str(b,0,4)==="RIFF"&&str(b,8,4)==="WEBP"){const v=new DataView(b.buffer,b.byteOffset);let p=12;while(p+8<=b.length){const n=v.getUint32(p+4,true),t=str(b,p,4),s=b.subarray(p+8,p+8+n);if(t==="EXIF")add(str(s,0,4)==="Exif"?s.subarray(6):s);if(t==="XMP ")xmp(new TextDecoder("latin1").decode(s));p+=8+n+(n&1)}}}catch(e){out.clean=null}return out}
+
+const enc=(c,t,q)=>new Promise(r=>c.toBlob(r,"image/"+t,q));
+function shrink(src,w,h,white){let s=src,sw=src.width,sh=src.height;const mk=(W,H)=>{const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.imageSmoothingQuality="high";if(white){x.fillStyle="#fff";x.fillRect(0,0,W,H)}x.drawImage(s,0,0,sw,sh,0,0,W,H);if(s!==src)s.width=s.height=0;return c};
+ while(sw>w*2&&sh>h*2){const W=Math.ceil(sw/2),H=Math.ceil(sh/2),c=mk(W,H);s=c;sw=W;sh=H}return mk(w,h)}
+async function one(p){const o=p.file;p.err="";let bm=null;try{if(/gif$/i.test(o.type))throw"gif";bm=await createImageBitmap(o).catch(()=>null);if(!bm)bm=await loadImg(p.u1||(p.u1=URL.createObjectURL(o)));if(!bm.width)throw 0;
+  if(!p.info)p.info=inspect(new Uint8Array(await o.arrayBuffer()));const W=bm.width,H=bm.height,lim=C.dim===-1?C.cu:C.dim;let k=lim?Math.min(1,lim/Math.max(W,H)):1;k=Math.min(k,Math.sqrt(50e6/(W*H)));
+  let w=Math.max(1,Math.round(W*k)),h=Math.max(1,Math.round(H*k)),white=C.f==="jpeg",c=shrink(bm,w,h,white),q=C.q/100,b=await enc(c,C.f,q);if(!b)throw 0;const cap=C.capOn&&C.f!=="png"?C.cap*1000:0;p.miss=false;
+  const same=o.type==="image/"+C.f,cl=p.info.clean;p.note="";
+  if(cap&&b.size>cap){let lo=.3,hi=q,best=null;for(;;){for(let i=0;i<6;i++){const m=(lo+hi)/2,t=await enc(c,C.f,m);if(t.size<=cap){best=t;lo=m}else hi=m}if(best||Math.max(w,h)<120)break;w=Math.round(w*.8);h=Math.round(h*.8);c=shrink(bm,w,h,white);lo=.3;hi=q;const t=await enc(c,C.f,q);if(t.size<=cap){best=t;break}}if(best)b=best;else p.miss=true;p.note=best?"Fits under your limit":"Couldn't get it under the limit"}
+  else if(k===1&&same&&cl&&p.info.o===1&&cl.size<=b.size&&cl.size<=o.size){b=cl;p.note="Already small. Picture unchanged."}
+  if(!p.note&&k===1&&b.size>o.size)p.note=`Bigger as ${C.f.toUpperCase()}. Try ${C.f==="jpeg"?"PNG or WebP":C.f==="png"?"JPEG or WebP":"JPEG"}`;
+  if(bm.close)bm.close();c.width=c.height=0;p.out=b;p.w=w;p.h=h;p.ow=W;p.oh=H;if(p.u2)URL.revokeObjectURL(p.u2);p.u2=URL.createObjectURL(b);if(!p.u1)p.u1=URL.createObjectURL(o)
+ }catch(e){p.err=e==="gif"?"GIFs aren't supported. Moving pictures would stop moving.":/hei[cf]/i.test(o.type+o.name)?"This browser can't open HEIC photos. Use Safari, or save it as JPG first.":"This file isn't a photo this browser can open.";p.out=null}p.done=true}
+let working=false;async function go(){ui();if(working)return;working=true;try{for(;;){const p=L.find(x=>!x.done);if(!p)break;const k=setKey();await one(p);if(!p.err&&k!==setKey())p.done=false;ui()}}finally{working=false;ui()}}
+const setKey=()=>JSON.stringify(C);
+const outName=p=>(p.file.name.replace(/\.[^.]+$/,"")||"photo")+"-small."+{jpeg:"jpg",webp:"webp",png:"png"}[C.f];
+function ui(){const has=L.length>0;$("#empty").hidden=has;$("#work").hidden=!has;if(!has){cur=null;return}if(!L.includes(cur)||cur.err)cur=L.find(p=>p.out)||L[0];
+ const ok=L.filter(p=>p.out&&!p.err),left=L.filter(p=>!p.done).length,a=ok.reduce((s,p)=>s+p.file.size,0),b=ok.reduce((s,p)=>s+p.out.size,0),pc=a?Math.round((1-b/a)*100):0,loc=ok.filter(p=>p.info.gps).length;
+ $("#pct").textContent=left?`Working, ${L.length-left} of ${L.length}`:!ok.length?"No photos to save":pc>0?pc+"% smaller":pc===0?"About the same size":"Bigger than before";
+ $("#sum").textContent=ok.length&&!left?`${ok.length} ${ok.length===1?"photo":"photos"}. ${size(a)} is now ${size(b)}. ${pc<0?"Try JPEG or a smaller size. ":""}${loc?`Location removed from ${loc}.`:"Hidden info removed."}`:"";
+ $("#all").disabled=!!left||!ok.length;$("#all").textContent=ok.length>1?"Download all (zip)":"Download photo";
+ const box=$("#list");L.forEach((p,i)=>{let e=p.el;if(!e){e=p.el=document.createElement("div");e.className="ph";e.innerHTML=`<button class="th"><img alt=""></button><div style="min-width:0"><div class="nm"></div><div class="sz"></div></div><button class="ico quiet" data-d><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></button><button class="ico quiet" data-x><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>`;const n=p.file.name;$(".nm",e).textContent=n;$(".nm",e).title=n;$(".th",e).setAttribute("aria-label","Compare "+n);$("[data-d]",e).setAttribute("aria-label","Download "+n);$("[data-x]",e).setAttribute("aria-label","Remove "+n);
+  $(".th",e).onclick=()=>{if(p.out){cur=p;ui();show()}};$("[data-d]",e).onclick=()=>download(p.out,outName(p));$("[data-x]",e).onclick=()=>{const at=L.indexOf(p);L.splice(at,1);e.remove();store();go();toast("Photo removed","Undo",()=>{L.splice(at,0,p);store();go()})}}
+  if(box.children[i]!==e)box.insertBefore(e,box.children[i]||null);e.classList.toggle("on",p===cur&&L.length>1);$("[data-d]",e).disabled=!p.out||!p.done;
+  const s=$(".sz",e);if(p.err){s.innerHTML='<span class="bad"></span>';s.firstChild.textContent=p.err}else if(!p.done)s.textContent="Working...";else{const d=Math.round((1-p.out.size/p.file.size)*100);s.innerHTML=`${size(p.file.size)} to <b>${size(p.out.size)}</b> ${d>0?`<em>${d}% smaller</em>`:d<0?`${-d}% bigger`:""}<br>${p.w} x ${p.h}${p.info.gps?" &middot; location removed":""}${p.note?" &middot; "+esc(p.note):""}`;const im=$("img",e);if(im.dataset.u!==p.u2){im.dataset.u=p.u2;im.src=p.u2}}});
+ show()}
+let shown="";function show(){const p=cur;$("#cmp").hidden=!p||!p.out;if(!p||!p.out||!p.done)return;const k=p.u1+p.u2;if(k===shown)return;shown=k;$("#im1").src=p.u1;$("#im2").src=p.u2;$("#tb").textContent="Before "+size(p.file.size);$("#ta").textContent="After "+size(p.out.size);near()}
+let close_=false;function near(){const b=$("#cmp"),i1=$("#im1"),i2=$("#im2");b.classList.remove("close");$("#near").setAttribute("aria-pressed",close_);[i1,i2].forEach(i=>i.style.cssText="");if(close_&&cur){// one photo pixel is one screen pixel of the new photo, centered
+  const w=cur.w/(devicePixelRatio>1?1.5:1),h=w*cur.h/cur.w;[i1,i2].forEach(i=>{Object.assign(i.style,{inset:"auto",left:"50%",top:"50%",width:w+"px",height:h+"px",marginLeft:-w/2+"px",marginTop:-h/2+"px",objectFit:"fill"})})}slide()}
+function slide(){const v=+$("#sl").value,b=$("#cmp"),W=b.clientWidth;$(".bar",b).style.left=v+"%";const i=$("#im1"),off=close_?i.offsetLeft:0,w=close_?i.offsetWidth:W;i.style.clipPath=`inset(0 ${Math.max(0,w-(W*v/100-off))}px 0 0)`;$("#tb").style.opacity=v<14?0:1;$("#ta").style.opacity=v>86?0:1}
+$("#sl").oninput=slide;addEventListener("resize",()=>{if(cur)near()});$("#near").onclick=()=>{close_=!close_;near()};
+$("#cmp").onpointerdown=e=>{const b=$("#cmp"),mv=m=>{const r=b.getBoundingClientRect();$("#sl").value=Math.min(100,Math.max(0,(m.clientX-r.left)/r.width*100));slide()};b.setPointerCapture(e.pointerId);mv(e);b.onpointermove=mv;b.onpointerup=b.onpointercancel=()=>b.onpointermove=null};
+// The flag makes Clear stick even if the page is closed before the browser finishes deleting.
+const store=()=>{L.length?LS.del(KEY+"-empty"):LS.set(KEY+"-empty",1);return DB.set("photos",L.map(p=>p.file))};
+function addFiles(fs){const ok=fs.filter(f=>/^image\//.test(f.type)||/\.(jpe?g|png|webp|hei[cf]|avif|bmp)$/i.test(f.name));if(fs.length&&!ok.length)return toast("Those aren't photos");ok.forEach(f=>L.push({file:f,done:false}));if(ok.length){store();go()}}
+$$("[data-add]").forEach(b=>b.onclick=async()=>addFiles(await pick("image/*,.heic,.heif",true)));
+addEventListener("dragover",e=>{e.preventDefault();document.body.classList.add("over")});addEventListener("dragleave",e=>{if(!e.relatedTarget)document.body.classList.remove("over")});addEventListener("drop",e=>{e.preventDefault();document.body.classList.remove("over");addFiles([...e.dataTransfer.files])});addEventListener("paste",e=>{const f=[...(e.clipboardData||{}).files||[]];if(f.length)addFiles(f)});
+$("#clear").onclick=()=>{const o=L;L=[];o.forEach(p=>p.el&&p.el.remove());store();ui();toast("Cleared","Undo",()=>{L=o;store();go()})};
+// ---- zip writer. Photos are already squeezed, so they're stored as they are.
+const CT=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?c>>>1^0xedb88320:c>>>1;t[i]=c}return t})();
+const crc=b=>{let c=~0;for(let i=0;i<b.length;i++)c=CT[(c^b[i])&255]^c>>>8;return~c>>>0};
+async function zip(fs){const parts=[],cd=[],te=new TextEncoder(),d=new Date(),tm=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1,dt=d.getFullYear()-1980<<9|d.getMonth()+1<<5|d.getDate();let off=0;for(const[n,bl]of fs){const b=new Uint8Array(await bl.arrayBuffer()),nm=te.encode(n),c=crc(b),H=(sig,pre)=>{const v=new DataView(new ArrayBuffer(sig===0x04034b50?30:46));let o=0;const a=x=>{v.setUint16(o,x,true);o+=2},l=x=>{v.setUint32(o,x,true);o+=4};l(sig);if(pre)a(20);a(20);a(0x800);a(0);a(tm);a(dt);l(c);l(b.length);l(b.length);a(nm.length);a(0);if(pre){a(0);a(0);a(0);l(0);l(off)}return v};const h=H(0x04034b50);cd.push(H(0x02014b50,true),nm);parts.push(h,nm,bl);off+=30+nm.length+b.length}
+ const cs=cd.reduce((s,x)=>s+x.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,fs.length,true);e.setUint16(10,fs.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);return new Blob([...parts,...cd,e],{type:"application/zip"})}
+$("#all").onclick=async()=>{const ok=L.filter(p=>p.out&&!p.err);if(ok.length===1)return download(ok[0].out,outName(ok[0]));const used={},fs=ok.map(p=>{let n=outName(p),k=n.toLowerCase();if(used[k]){const m=++used[k];n=n.replace(/(\.\w+)$/,"-"+m+"$1");used[n.toLowerCase()]=1}else used[k]=1;return[n,p.out]});$("#all").disabled=true;try{download(await zip(fs),"photos-small-"+today()+".zip");toast(fs.length+" photos in one zip file")}finally{$("#all").disabled=false}};
+const num=(v,a,b,d)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):d;
+$("#bSave").onclick=()=>saveJSON({tool:"photo-shrinker",...C},"photo-shrinker-settings.json");
+$("#bOpen").onclick=async()=>{const f=(await pick(".json,application/json"))[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.tool!=="photo-shrinker")throw 0;C={dim:DIM.some(d=>d[0]===o.dim)?o.dim:1600,cu:num(o.cu,16,12000,1000),q:num(o.q,30,95,78),f:FH[o.f]&&(o.f!=="webp"||canWebp)?o.f:"jpeg",capOn:!!o.capOn,cap:num(o.cap,10,20000,500)};changed();toast("Settings opened")}catch(e){toast("That isn't a Photo Shrinker settings file")}};
+$("#bNew").onclick=()=>{const o=C;C={...DEF};changed();toast("Settings reset","Undo",()=>{C=o;changed()})};
+(async()=>{const c=document.createElement("canvas");c.width=c.height=1;const b=await enc(c,"webp",.8);canWebp=!!b&&b.type==="image/webp";if(!canWebp&&C.f==="webp")C.f="jpeg";settings();if(LS.get(KEY+"-empty"))await DB.del("photos");const fs=await DB.get("photos");if(fs&&fs.length&&!L.length){fs.forEach(f=>L.push({file:f,done:false}));go()}})();
+</script>
+</body></html>

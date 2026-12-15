@@ -1,0 +1,33 @@
+{
+ "business": {"name": "Dalton Exterior Cleaning (made-up example)", "owner": "Ray Dalton", "phone": "[your phone]", "email": "[your email]", "license_or_insurance": "Insured"},
+ "customer": "Karen Ortiz and the HOA board", "job_title": "Getting three roofs clean before spring", "address": "[property address]",
+ "date": "December 15, 2026", "good_until": "[January 15, 2027]",
+ "what_you_told_me": [
+  "All three roofs have black streaks, and owners bring it up at the meetings.",
+  "Two owners are selling in the spring.",
+  "You want the place to stop looking embarrassing."],
+ "options": [
+  {"name": "Good", "best_for": "Takes care of the streaks", "time": "1 day", "items": [{"what": "Roof wash, per building", "qty": 3, "each": 625}], "price": 1875},
+  {"name": "Better", "best_for": "Roofs and packed gutters in one visit", "time": "1 and a half days", "items": [{"what": "Roof wash, per building", "qty": 3, "each": 625}, {"what": "Gutter cleaning, per building", "qty": 3, "each": 180}], "price": 2415},
+  {"name": "Best", "best_for": "The whole front ready for buyers", "time": "[days]", "items": [{"what": "Roof wash, per building", "qty": 3, "each": 625}, {"what": "Gutter cleaning, per building", "qty": 3, "each": 180}, {"what": "Window washing, per building", "qty": 3, "each": 260}, {"what": "Pressure wash the front walkway", "qty": 1, "each": 420}], "price": 3615}],
+ "compare": [
+  {"what": "All three roofs washed", "values": ["yes", "yes", "yes"]},
+  {"what": "Gutters cleaned out, all three", "values": ["no", "yes", "yes"]},
+  {"what": "Windows washed, all three", "values": ["no", "no", "yes"]},
+  {"what": "Green walkway out front washed", "values": ["no", "no", "yes"]},
+  {"what": "One free return visit within 7 days", "values": ["yes", "yes", "yes"]}],
+ "my_pick": "Better",
+ "why_my_pick": "Your gutters are packed right now. We're already up there for the roofs, so it's one visit and one day of moving cars. The windows and the walkway can wait until closer to the sales if the board wants to spread it out.",
+ "how_the_work_goes": ["We confirm the date with you, and you let owners know which cars to move.", "We wash the roofs, one building at a time. All three take a day if it stays dry.", "We do the rest of the option you picked.", "You walk it with us before we leave."],
+ "not_included": ["Fixing or replacing shingles. I saw a few loose ones on building two and took a picture for you. A roofer should look at those.", "Gutter repair or new gutters.", "Moving cars. The lot needs to be clear before we start."],
+ "timeline": [
+  {"when": "January 5 [confirm date]", "what": "The board meets. I can send a short note you can read out loud if that helps."},
+  {"when": "Week of January 11", "what": "First open week. The week of January 4 is full. I'll hold a day once you say yes."},
+  {"when": "If it rains", "what": "We move to the next dry day."}],
+ "need_from_you": ["Which option the board picked.", "Cars moved from around the buildings on the day.", "One person we can call while we're there."],
+ "payment": "Nothing up front. You pay by card or check the day the work is done.",
+ "deposit_percent": 0, "sales_tax_note": "[Sales tax: say if it is added or included]",
+ "promise": "If you're not happy, tell me within 7 days and we come back once for free. No refunds after the free visit.",
+ "changes": "If we find something that changes the price, I show you and you say yes before we do it.",
+ "next_step": "Reply with Good, Better or Best after the board meets, and I'll send you a date that week."
+}

@@ -1,0 +1,69 @@
+START HERE
+
+Save a copy of what you have now before you change anything.
+Do them in this order:
+
+ 1. robots.txt                     Replace the file at yoursite.com/robots.txt. Many website builders have a box for it under SEO settings.
+ 2. first-lines.txt                Top of your homepage.
+ 3. contact-block.html             The bottom of every page.
+ 4. service-pages.txt              One new page each.
+ 5. prices.html                    Your prices page or homepage.
+ 6. questions.html                 Your questions page.
+ 7. titles-and-descriptions.html   Each page's SEO title and description boxes.
+ 8. reviews.html                   Your homepage.
+ 9. old-dates.txt                  Follow it line by line.
+10. sitemap.xml                    Upload to yoursite.com/sitemap.xml. If your website builder makes its own, turn on the missing pages there instead.
+11. schema.html                    The head of your homepage. Last of all, once the words on the page are right.
+12. ai-test.csv                    Opens in any spreadsheet. Fill it in today, then once a month.
+
+FACTS ONLY YOU KNOW
+These are still in [brackets]. Don't publish a page with a bracket in it.
+
+Get these first. Each one goes in more than one file:
+  [ ] pick one phone: (706) 555-0142 or (706) 555-0187   (first-lines.txt, titles-and-descriptions.html, schema.html, contact-block.html)
+  [ ] who it is for, like homeowners   (first-lines.txt, titles-and-descriptions.html, schema.html)
+  [ ] price   (prices.html, service-pages.txt, questions.html)
+  [ ] month year   (prices.html, reviews.html, old-dates.txt)
+  [ ] lowest price   (first-lines.txt, titles-and-descriptions.html)
+  [ ] nearby towns you really go to   (first-lines.txt, questions.html)
+  [ ] time   (service-pages.txt, questions.html)
+  [ ] normal size   (service-pages.txt, questions.html)
+  [ ] What makes it more.   (service-pages.txt, questions.html)
+  [ ] town   (service-pages.txt, reviews.html)
+
+Then these:
+  [ ] one true thing that is different about you   (first-lines.txt)
+  [ ] what that covers, and how long it takes   (prices.html)
+  [ ] size, condition, distance   (prices.html)
+  [ ] When you tell people the full price.   (prices.html)
+  [ ] first thing you do when you arrive   (service-pages.txt)
+  [ ] the main job, and what you use   (service-pages.txt)
+  [ ] how you finish and what you check   (service-pages.txt)
+  [ ] the problem people have when they call   (service-pages.txt)
+  [ ] jobs you turn down   (service-pages.txt)
+  [ ] what was wrong   (service-pages.txt)
+  [ ] what you did   (service-pages.txt)
+  [ ] how it turned out   (service-pages.txt)
+  [ ] low   (questions.html)
+  [ ] high   (questions.html)
+  [ ] What makes it longer.   (questions.html)
+  [ ] number   (questions.html)
+  [ ] How to get a faster spot.   (questions.html)
+  [ ] What you really do about it, in one sentence.   (questions.html)
+  [ ] How long they have to tell you.   (questions.html)
+  [ ] Paste a real review that names the job, like the driveway or the fence   (reviews.html)
+  [ ] First name and last initial   (reviews.html)
+  [ ] Paste a real review that names how it turned out   (reviews.html)
+  [ ] Paste a real review that names you or your crew   (reviews.html)
+  [ ] link to your full review page   (reviews.html)
+  [ ] another town you really serve   (schema.html)
+  [ ] hours, written like Mo-Sa 08:00-18:00   (schema.html)
+  [ ] link to your Google, Facebook or Instagram page   (schema.html)
+  [ ] same number, digits only   (contact-block.html)
+  [ ] hours, like Monday to Saturday, 8am to 6pm   (contact-block.html)
+
+WHAT THIS CAN'T DO
+These fixes make your site easier to find, read and trust. Nobody can promise that an AI
+will name you, or where you will show up.
+
+There is no llms.txt here on purpose. Google says its Search does not use that file.

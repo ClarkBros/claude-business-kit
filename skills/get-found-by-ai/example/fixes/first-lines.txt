@@ -1,0 +1,21 @@
+FIRST LINES FOR YOUR HOMEPAGE
+
+Your page opens with this now:
+  Welcome to our website! Quality you can trust. Service with a smile. We go above and beyond every single time.
+
+Pick one. Put it at the very top, as normal text and not inside a picture.
+
+1. Plain
+  Headline: Driveway cleaning and house washing in Dalton, GA
+  First line: Dalton Exterior Cleaning does driveway cleaning, house washing, roof cleaning and gutter cleaning for [who it is for, like homeowners] in Dalton, GA.
+
+2. With a price
+  Headline: Driveway cleaning in Dalton, GA, from [lowest price]
+  First line: Driveway cleaning from [lowest price] for [who it is for, like homeowners] in Dalton, GA. Call or text [pick one phone: (706) 555-0142 or (706) 555-0187].
+
+3. With a person
+  Headline: Driveway cleaning by Ray in Dalton, GA
+  First line: I'm Ray. I do driveway cleaning, house washing, roof cleaning and gutter cleaning for [who it is for, like homeowners] in Dalton, GA, and [one true thing that is different about you].
+
+Also add this to the bottom of every page:
+  Dalton Exterior Cleaning. Serving Dalton, GA and [nearby towns you really go to].

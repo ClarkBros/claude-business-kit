@@ -1,0 +1,266 @@
+{
+ "title": "Japan phrase sheet",
+ "lang": "ja-JP",
+ "note": "Made up for a traveler with a peanut allergy. Polite forms, right for strangers, shops and hotels.",
+ "cards": [
+  {
+   "title": "Show this before you order",
+   "local": "私は重いピーナッツアレルギーがあります。ピーナッツ、ピーナッツバター、ピーナッツ油が少しでも入っている料理は食べられません。命にかかわります。この料理は大丈夫ですか？",
+   "back": "I have a severe peanut allergy. I can't eat dishes with even a little peanut, peanut butter or peanut oil in them. It's life-threatening. Is this dish okay?"
+  }
+ ],
+ "sections": [
+  {
+   "name": "Everyday",
+   "phrases": [
+    {
+     "en": "Excuse me / sorry",
+     "local": "すみません",
+     "say": "soo-mee-mah-sen",
+     "note": "The most useful word. Gets a waiter, says sorry, gets you through a crowd."
+    },
+    {
+     "en": "Thank you",
+     "local": "ありがとうございます",
+     "say": "ah-ree-gah-toh goh-zah-ee-mahss"
+    },
+    {
+     "en": "Good morning",
+     "local": "おはようございます",
+     "say": "oh-hah-yoh goh-zah-ee-mahss"
+    },
+    {
+     "en": "Hello (daytime)",
+     "local": "こんにちは",
+     "say": "kohn-nee-chee-wah"
+    },
+    {
+     "en": "Does anyone here speak English?",
+     "local": "英語が話せる人はいますか？",
+     "say": "ay-goh gah hah-nah-seh-roo hee-toh wah ee-mahss-kah"
+    },
+    {
+     "en": "One more time, slowly, please",
+     "local": "もう一度ゆっくりお願いします",
+     "say": "moh ee-chee-doh yook-koo-ree oh-neh-guy-shee-mahss"
+    }
+   ]
+  },
+  {
+   "name": "Eating",
+   "phrases": [
+    {
+     "en": "Two people",
+     "local": "二人です",
+     "say": "foo-tah-ree dess",
+     "note": "One person: hee-toh-ree dess. Three: sahn-neen dess."
+    },
+    {
+     "en": "This one, please",
+     "local": "これをお願いします",
+     "say": "koh-reh oh oh-neh-guy-shee-mahss",
+     "note": "Point at the menu or the plastic food in the window."
+    },
+    {
+     "en": "Does this have peanuts in it?",
+     "local": "これにピーナッツは入っていますか？",
+     "say": "koh-reh nee pee-naht-tsoo wah hight-teh ee-mahss-kah"
+    },
+    {
+     "en": "What do you recommend?",
+     "local": "おすすめは何ですか？",
+     "say": "oh-soo-soo-meh wah nahn dess-kah"
+    },
+    {
+     "en": "That was delicious",
+     "local": "ごちそうさまでした",
+     "say": "goh-chee-soh-sah-mah desh-tah",
+     "note": "Say it to the staff as you leave."
+    },
+    {
+     "en": "The check, please",
+     "local": "お会計お願いします",
+     "say": "oh-kai-kay oh-neh-guy-shee-mahss"
+    }
+   ]
+  },
+  {
+   "name": "Getting around",
+   "phrases": [
+    {
+     "en": "Does this train go to Kyoto?",
+     "local": "この電車は京都に行きますか？",
+     "say": "koh-noh den-shah wah kyoh-toh nee ee-kee-mahss-kah"
+    },
+    {
+     "en": "Where is the bathroom?",
+     "local": "トイレはどこですか？",
+     "say": "toy-reh wah doh-koh dess-kah"
+    },
+    {
+     "en": "I'm lost",
+     "local": "道に迷いました",
+     "say": "mee-chee nee mah-yoy-mah-shtah"
+    },
+    {
+     "en": "To this address, please",
+     "local": "この住所までお願いします",
+     "say": "koh-noh joo-shoh mah-deh oh-neh-guy-shee-mahss",
+     "note": "Show the taxi driver the address in Japanese."
+    }
+   ]
+  },
+  {
+   "name": "Shops and hotels",
+   "phrases": [
+    {
+     "en": "How much is it?",
+     "local": "いくらですか？",
+     "say": "ee-koo-rah dess-kah"
+    },
+    {
+     "en": "Can I pay by card?",
+     "local": "カードは使えますか？",
+     "say": "kah-doh wah tsoo-kah-eh-mahss-kah"
+    },
+    {
+     "en": "I have a reservation",
+     "local": "予約しています",
+     "say": "yoh-yah-koo shteh ee-mahss"
+    },
+    {
+     "en": "Could you hold my bags?",
+     "local": "荷物を預かってもらえますか？",
+     "say": "nee-moh-tsoo oh ah-zoo-kaht-teh moh-rah-eh-mahss-kah"
+    }
+   ]
+  },
+  {
+   "name": "Emergency",
+   "phrases": [
+    {
+     "en": "Help!",
+     "local": "助けて！",
+     "say": "tahss-keh-teh"
+    },
+    {
+     "en": "Please call an ambulance",
+     "local": "救急車を呼んでください",
+     "say": "kyoo-kyoo-shah oh yohn-deh koo-dah-sigh",
+     "note": "Ambulance and fire: 119. Police: 110."
+    },
+    {
+     "en": "I need a hospital",
+     "local": "病院に行きたいです",
+     "say": "byoh-een nee ee-kee-tie dess"
+    }
+   ]
+  }
+ ],
+ "numbers": [
+  {
+   "n": 1,
+   "say": "ee-chee"
+  },
+  {
+   "n": 2,
+   "say": "nee"
+  },
+  {
+   "n": 3,
+   "say": "sahn"
+  },
+  {
+   "n": 4,
+   "say": "yohn"
+  },
+  {
+   "n": 5,
+   "say": "goh"
+  },
+  {
+   "n": 6,
+   "say": "roh-koo"
+  },
+  {
+   "n": 7,
+   "say": "nah-nah"
+  },
+  {
+   "n": 8,
+   "say": "hah-chee"
+  },
+  {
+   "n": 9,
+   "say": "kyoo"
+  },
+  {
+   "n": 10,
+   "say": "joo"
+  },
+  {
+   "n": 100,
+   "say": "hyah-koo"
+  },
+  {
+   "n": 1000,
+   "say": "sen"
+  }
+ ],
+ "signs": [
+  {
+   "local": "入口",
+   "en": "Entrance"
+  },
+  {
+   "local": "出口",
+   "en": "Exit"
+  },
+  {
+   "local": "男 / 女",
+   "en": "Men / Women"
+  },
+  {
+   "local": "押 / 引",
+   "en": "Push / Pull"
+  },
+  {
+   "local": "営業中",
+   "en": "Open"
+  },
+  {
+   "local": "準備中",
+   "en": "Not open yet"
+  },
+  {
+   "local": "本日休業",
+   "en": "Closed today"
+  },
+  {
+   "local": "禁煙",
+   "en": "No smoking"
+  },
+  {
+   "local": "撮影禁止",
+   "en": "No photos"
+  },
+  {
+   "local": "危険",
+   "en": "Danger"
+  },
+  {
+   "local": "落花生",
+   "en": "Peanuts, on a food label"
+  },
+  {
+   "local": "無料",
+   "en": "Free"
+  }
+ ],
+ "manners": [
+  "Put money on the little tray, not in their hand.",
+  "Don't tip. They may run after you to give it back.",
+  "Talk quietly on trains and don't take calls.",
+  "Shoes off when the floor steps up or you see a shoe shelf."
+ ]
+}

@@ -1,0 +1,285 @@
+{
+ "business": "Dalton Exterior Cleaning",
+ "made_up": true,
+ "check": [
+  "Dec 20: fix the two windows before this goes up.",
+  "Dec 28 and Jan 5: is $650 the price for any size of roof?",
+  "Dec 31: the count stops at November 27. Add December if you can.",
+  "Window prices aren't in any post, because you might raise them.",
+  "Jan 1: are you closed New Year's Day?",
+  "Jan 7: wait until that HOA job is done.",
+  "Jan 14: look at your calendar first. Only post it if days are open."
+ ],
+ "posts": [
+  {
+   "date": "2026-12-16",
+   "where": "Facebook, Instagram",
+   "kind": "question",
+   "text": "\"How much to clean my gutters?\"\n\n$180.\n\nThat's it. That's the post. I'd want to know too.",
+   "picture": "A phone screen with a blank message open, held up in front of a gutter",
+   "shoot": "Wed Dec 16, between jobs",
+   "from": "Pat's question on Monday, name left out. Your price on all 46 gutter jobs"
+  },
+  {
+   "date": "2026-12-17",
+   "where": "Facebook, Instagram",
+   "kind": "job",
+   "text": "On a roof from 8 to 4 today.\n\nIf you text me and I don't answer, that's why. I'll write back tonight.",
+   "picture": "The ladder against the house, shot from the ground. No house number",
+   "shoot": "Thu Dec 17, at the roof job",
+   "from": "Your calendar, Thu Dec 17: 8-4 roof job"
+  },
+  {
+   "date": "2026-12-18",
+   "where": "Facebook, Instagram",
+   "kind": "how-to",
+   "text": "Those black streaks on your roof usually aren't dirt.\n\nThey're algae. Rain won't take it off.\n\nStand in your driveway and look at the top third of the roof. That's where you'll see it first.",
+   "picture": "Yesterday's roof: one streak, zoomed in from the ground",
+   "shoot": "Thu Dec 17, at the roof job",
+   "from": "General knowledge. Check it against what you see"
+  },
+  {
+   "date": "2026-12-19",
+   "where": "Facebook, Instagram",
+   "kind": "price",
+   "text": "A roof wash is $650.\n\nNobody likes asking, so there it is.\n\nIt's about 5 hours of work, and you pay the day we do it.",
+   "picture": "Thursday's roof, before and after, same spot",
+   "shoot": "Thu Dec 17, at the roof job",
+   "from": "Your price on all 17 roof jobs this year"
+  },
+  {
+   "date": "2026-12-20",
+   "where": "Facebook, Instagram",
+   "kind": "story",
+   "text": "We missed two windows on a job.\n\nShe told us the next day. That's what the 7 days are for. You tell us, we come back once, it's free.\n\nI'd rather hear it from you than not hear it.",
+   "picture": "Close-up of a clean window with your reflection in it",
+   "shoot": "Fri Dec 18, at a job",
+   "from": "A customer's message. Post this after you've fixed it"
+  },
+  {
+   "date": "2026-12-21",
+   "where": "Facebook, Instagram",
+   "kind": "how-to",
+   "text": "Before your family shows up this week, do one thing outside.\n\nSweep the front step and wipe down the door. 5 minutes.\n\nNobody's going to look at your roof in the dark.",
+   "picture": "Your own front door, wiped down, light on",
+   "shoot": "Any time, at your own house",
+   "from": "The week on the calendar"
+  },
+  {
+   "date": "2026-12-22",
+   "where": "Facebook, Instagram",
+   "kind": "job",
+   "text": "On a job 9 to 4 today.\n\nLast one on my calendar before Christmas. If you texted me, I owe you an answer tonight.",
+   "picture": "Hoses coiled up in the truck at the end of the day",
+   "shoot": "Tue Dec 22, at the job",
+   "from": "Your calendar, Tue Dec 22: 9-4 job"
+  },
+  {
+   "date": "2026-12-23",
+   "where": "Facebook, Instagram",
+   "kind": "question",
+   "text": "\"Are you guys insured?\"\n\nYes.\n\nAsk everybody that before they get on your roof. If they change the subject, that's your answer.",
+   "picture": "You, arms crossed, next to the truck. Let it be a little serious",
+   "shoot": "Any time, in the truck",
+   "from": "A customer's message, and your policies"
+  },
+  {
+   "date": "2026-12-24",
+   "where": "Facebook, Instagram",
+   "kind": "people",
+   "text": "Lights are up at 12 houses this year. Drive around tonight and look at them.\n\nMerry Christmas from all of us.",
+   "picture": "One of the houses you lit, at dusk, from across the street. Ask first",
+   "shoot": "Any night before Dec 24, at a light job",
+   "from": "Jess has 12 light customers to call"
+  },
+  {
+   "date": "2026-12-25",
+   "where": "Facebook, Instagram",
+   "kind": "job",
+   "text": "Nothing to sell you today.\n\nMerry Christmas.",
+   "picture": "The truck with a wreath on the front",
+   "shoot": "Any time before Dec 25",
+   "from": "Christmas Day"
+  },
+  {
+   "date": "2026-12-26",
+   "where": "Facebook, Instagram",
+   "kind": "how-to",
+   "text": "It's the day after Christmas and you're home. Go look at your gutters.\n\nIf there's a plant growing up there, you're late.\n\nIf you see water marks down the front, you're late on that one spot.",
+   "picture": "A gutter with leaves in it, shot from the ground looking up",
+   "shoot": "Any time, at your own house",
+   "from": "General knowledge"
+  },
+  {
+   "date": "2026-12-27",
+   "where": "Facebook, Instagram",
+   "kind": "number",
+   "text": "We cleaned gutters 46 times from January to November.\n\n10 of those were in September. Everybody remembers at the same time.\n\nJanuary's a lot easier to get.",
+   "picture": "A handful of what comes out of a gutter, in a glove",
+   "shoot": "Fri Dec 18, at a job",
+   "from": "Sales file: 46 gutter jobs, 10 in September"
+  },
+  {
+   "date": "2026-12-28",
+   "where": "Facebook, Instagram",
+   "kind": "ask",
+   "text": "I've got room in January for roofs and driveways.\n\nRoof is $650. Driveway is $420. The quote's free.\n\nSend me a photo from the street and tell me your town. I'll write back with a price and a day.",
+   "picture": "The truck, clean, parked in front of a finished job",
+   "shoot": "Tue Dec 22, at the job",
+   "from": "Your January goal: $6,200 booked of $15,000"
+  },
+  {
+   "date": "2026-12-29",
+   "where": "Facebook, Instagram",
+   "kind": "opinion",
+   "text": "You don't need to clean everything on your house every year.\n\nI clean houses for a living and I'm telling you that.\n\nDo the part that's bugging you. Leave the rest alone.",
+   "picture": "You, on the tailgate, talking. Video, 15 seconds",
+   "shoot": "Any time, in the truck",
+   "from": "From your prices: people can buy one service at a time"
+  },
+  {
+   "date": "2026-12-30",
+   "where": "Facebook, Instagram",
+   "kind": "question",
+   "text": "\"You gave me a price a few weeks ago. Is it still good?\"\n\n[Yes or no, and how long your quotes last.]\n\nIf I gave you one this fall and you never wrote back, go find it. You can still say yes.",
+   "picture": "You writing a number on a notepad",
+   "shoot": "Any time, in the truck",
+   "from": "A customer asked this on Sunday. Name left out"
+  },
+  {
+   "date": "2026-12-31",
+   "where": "Facebook, Instagram",
+   "kind": "number",
+   "text": "184 jobs from January to November.\n\n71 of them were windows. 17 were roofs.\n\nThank you. Really.",
+   "picture": "A photo of the crew at the truck",
+   "shoot": "Tue Dec 22, at the job",
+   "from": "Sales file, counted"
+  },
+  {
+   "date": "2027-01-01",
+   "where": "Facebook, Instagram",
+   "kind": "people",
+   "text": "Closed today.\n\nMy ladder needed a day off too.",
+   "picture": "The ladder leaning on the garage wall, by itself",
+   "shoot": "Any time, at your own house",
+   "from": "New Year's Day. The meeting notes say the ladder needs fixing"
+  },
+  {
+   "date": "2027-01-02",
+   "where": "Facebook, Instagram",
+   "kind": "how-to",
+   "text": "Taking your own lights down this weekend? Three things.\n\n1. Unplug them first.\n2. Somebody holds the ladder.\n3. Wrap them around a piece of cardboard. You'll thank yourself in November.",
+   "picture": "A string of lights wrapped around cardboard",
+   "shoot": "Any time, at your own house",
+   "from": "General knowledge, and your light jobs"
+  },
+  {
+   "date": "2027-01-03",
+   "where": "Facebook, Instagram",
+   "kind": "ask",
+   "text": "Priced out a new roof yet? Send me a photo first.\n\nIf a wash will fix it, that's $650.\n\nIf it won't, I'll tell you that, and you keep your money.",
+   "picture": "Half a roof clean, half not, from the ground",
+   "shoot": "Thu Dec 17, at the roof job",
+   "from": "Your price. General knowledge on streaks"
+  },
+  {
+   "date": "2027-01-04",
+   "where": "Facebook, Instagram",
+   "kind": "job",
+   "text": "Lights come down this week. All 12 houses.\n\nIf we put yours up, Jess has called you or she's about to.\n\nDidn't hear from her? Message me here.",
+   "picture": "A big tangle of lights in the truck bed",
+   "shoot": "Week of Jan 4, taking down lights",
+   "from": "Meeting notes: take-downs the week of January 4"
+  },
+  {
+   "date": "2027-01-05",
+   "where": "Facebook, Instagram",
+   "kind": "price",
+   "text": "What it costs to have us out:\n\nGutters $180\nDriveway $420\nRoof $650\n\nCard or check. Same day we do the work. That's the whole thing.",
+   "picture": "Those three lines in fat marker on cardboard, held up at a job",
+   "shoot": "Week of Jan 4, taking down lights",
+   "from": "Your price list and policies"
+  },
+  {
+   "date": "2027-01-06",
+   "where": "Facebook, Instagram",
+   "kind": "question",
+   "text": "\"Do you use bleach? My dog's in the yard.\"\n\n[What you use, and where the dog should be that day.]\n\nGot a dog, a pool or a garden? Tell me before we come.",
+   "picture": "Your hand closing a gate. Better if there's a dog behind it and the owner says OK",
+   "shoot": "Week of Jan 4, taking down lights",
+   "from": "A customer's message, word for word"
+  },
+  {
+   "date": "2027-01-07",
+   "where": "Facebook, Instagram",
+   "kind": "story",
+   "text": "A customer needed to tell her HOA when the roof would get done. By noon. That day.\n\nIf you get one of those letters, send it to me. I'll give you a price and a date you can write back with.",
+   "picture": "You in the truck, looking at your phone",
+   "shoot": "Any time, in the truck",
+   "from": "A customer's email. I left out who and where"
+  },
+  {
+   "date": "2027-01-08",
+   "where": "Facebook, Instagram",
+   "kind": "how-to",
+   "text": "How to take a photo I can price from:\n\nStand across the street.\nGet the whole house in.\nThen one close-up of the bad part.\n\nTwo photos. That's all I need.",
+   "picture": "Show it: a wide shot of a house, then the close-up, side by side",
+   "shoot": "Week of Jan 4, taking down lights",
+   "from": "How your quotes start"
+  },
+  {
+   "date": "2027-01-09",
+   "where": "Facebook, Instagram",
+   "kind": "ask",
+   "text": "Saturday's a good day to look at your driveway.\n\nIf you can see the line where the car always parks, that comes off. $420.\n\nSend a photo. I'll tell you which day I've got.",
+   "picture": "One clean stripe across a dirty driveway, shot straight down",
+   "shoot": "Next concrete job",
+   "from": "Your price: $420 on all 38 pressure washing jobs"
+  },
+  {
+   "date": "2027-01-10",
+   "where": "Facebook, Instagram",
+   "kind": "question",
+   "text": "\"What if I have to cancel?\"\n\nTell me 24 hours before. No charge.\n\nLess than that, it's $50. Somebody else wanted that spot.",
+   "picture": "Your calendar on the truck dash, names covered",
+   "shoot": "Any time, in the truck",
+   "from": "A customer's message, and your policies"
+  },
+  {
+   "date": "2027-01-11",
+   "where": "Facebook, Instagram",
+   "kind": "how-to",
+   "text": "Want to know if your gutters work?\n\nNext time it rains, stand outside for one minute. Water should come out the bottom, not over the side.\n\nThat's the whole test.",
+   "picture": "Video: water coming out the bottom of a downspout",
+   "shoot": "Next rain, at home",
+   "from": "General knowledge"
+  },
+  {
+   "date": "2027-01-12",
+   "where": "Facebook, Instagram",
+   "kind": "opinion",
+   "text": "The cheapest guy might be fine.\n\nAsk him two things. Are you insured? And do you come back if you miss a spot?\n\nIf it's yes and yes, hire him.",
+   "picture": "You, looking right at the phone. Video, 12 seconds",
+   "shoot": "Any time, in the truck",
+   "from": "Your policies: insured, one free redo in 7 days"
+  },
+  {
+   "date": "2027-01-13",
+   "where": "Facebook, Instagram",
+   "kind": "question",
+   "text": "\"Do you do screens too?\"\n\n[Yes or no, and what it costs.]\n\nIf you want it with the windows, say so when you message. It's easier all at once.",
+   "picture": "A window screen leaning on a wall, half rinsed",
+   "shoot": "Fri Dec 18, at a job",
+   "from": "A customer asked this Monday. Your files don't have the answer"
+  },
+  {
+   "date": "2027-01-14",
+   "where": "Facebook, Instagram",
+   "kind": "ask",
+   "text": "Still have a few days open this month.\n\nGutters are $180 and take about 2 hours. If it's been a year, it's time.\n\nMessage me your address.",
+   "picture": "You on the ground holding a bag of wet leaves",
+   "shoot": "Fri Dec 18, at a job",
+   "from": "Your price. Check the calendar that morning"
+  }
+ ]
+}

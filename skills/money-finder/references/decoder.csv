@@ -1,0 +1,129 @@
+pattern,name,one_company,what_it_is,category,side,kind,job,hides_the_product,how_to_cancel
+FOREIGN TRANS|FOREIGN TXN|NON.STERLING|INTL TRANS\w* FEE|INTERNATIONAL TRANS\w* FEE|CROSS.BORDER,Foreign transaction fee,y,Added when the seller is billed from another country,Bank fees,either,fee,,,
+OVERDRAFT|\bNSF\b|INSUFFICIENT FUNDS|RETURNED ITEM FEE|RETURNED CHECK FEE|\bOD FEE|UNAVAILABLE FUNDS,Overdraft or bounced payment fee,y,Charged when a payment went through without enough money in the account,Bank fees,either,fee,,,
+ATM.*\bFEE|ATM.*SURCHARGE|\bFEE\b.*\bATM\b,ATM fee,y,Charged for using a machine that is not your bank's,Bank fees,either,fee,,,
+MONTHLY (SERVICE|MAINTENANCE|MAINT|ACCOUNT)\s*(FEE|CHARGE|CHG)|ACCOUNT (MAINTENANCE|SERVICE) (FEE|CHARGE)|MAINTENANCE FEE|^SERVICE (FEE|CHARGE),Monthly account fee,y,What the bank charges to keep the account open. Often waived above a set balance,Bank fees,either,fee,,,
+WIRE (TRANSFER )?FEE|PAPER STATEMENT FEE|STOP PAYMENT FEE|CASH ADVANCE FEE|BALANCE TRANSFER FEE|EXCESS\w* (TRANSACTION|ACTIVITY) FEE|CARD REPLACEMENT FEE,Other bank fee,y,A one-off charge from the bank,Bank fees,either,fee,,,
+ANNUAL (MEMBERSHIP )?FEE$|^ANNUAL FEE,Card annual fee,y,The yearly price of the card itself,Bank fees,either,fee,,,
+LATE (PAYMENT )?(FEE|CHARGE|CHG)|PAST DUE FEE|LATE PMT,Late fee,y,A payment arrived after its due date,Interest and late fees,either,interest,,,
+INTEREST CHARGE|PURCHASE INTEREST|FINANCE CHARGE|INTEREST ON|CASH ADVANCE INTEREST|DEBIT INTEREST|^INTEREST\b(?!.*(PAID|PAYMENT|EARNED)),Interest charged,y,The cost of carrying a balance,Interest and late fees,either,interest,,,
+"PAYMENT.{0,4}THANK YOU|AUTOPAY PAYMENT|ONLINE PAYMENT.*THANK|PAYMENT RECEIVED|CARDMEMBER SERV|CREDIT CRD AUTOPAY|CREDIT CARD PAYMENT|CAPITAL ONE (MOBILE|ONLINE|AUTOPAY|CRCARD)|CHASE CREDIT CRD|AMEX EPAYMENT|AMERICAN EXPRESS ACH|DISCOVER E.PAYMENT|CITI CARD ONLINE|BARCLAYCARD US",Credit card payment,y,Paying a card bill,Moved between accounts,either,cardpay,,,
+TRANSFER (TO|FROM) (SAV|CHK|CHECKING|SAVINGS|MMA|XX|\.\.\.)|ONLINE TRANSFER|INTERNAL TRANSFER|MOBILE TRANSFER|ONLINE BANKING TRANSFER|BOOK TRANSFER|^TRANSFER (TO|FROM)|TFR (TO|FROM),Transfer between accounts,y,Your own money moving,Moved between accounts,either,transfer,,,
+ROBINHOOD|COINBASE|VANGUARD|FIDELITY INV|SCHWAB|ACORNS INVEST|BETTERMENT,Investing,,Money moved into an investment account,Moved between accounts,personal,transfer,,,
+ATM (WITHDR|CASH)|WITHDRAW.*\bATM\b|\bATM\b.*WITHDR|^ATM\b|CASH WITHDRAWAL,Cash from an ATM,y,Cash out,Cash taken out,either,atm,,,
+^CHECK\s*#?\s*\d+|^CHECK PAID|^CHEQUE,Check you wrote,,The statement does not say who it went to,People you pay,either,check,,,
+ZELLE.* TO |VENMO (PAYMENT|CASHOUT)|^VENMO|CASH APP\*|^CASHAPP|ZELLE TO,Paid to a person,,,People you pay,either,person,,,
+GUSTO|ADP (PAYROLL|WAGE|TAX)|PAYCHEX|ONPAY|SUREPAYROLL|INTUIT.*PAYROLL|\bPAYROLL\b,Payroll,y,Wages and payroll taxes,People you pay,business,bill,,,
+IRS\s|USATAXPYMT|FRANCHISE TAX|DEPT OF REV|STATE TAX|COMPTROLLER|HMRC|TAX PYMT|SALES TAX,Taxes,y,Paid to the government,Taxes and licenses,either,tax,,,
+INTUIT \*?TURBOTAX|TURBOTAX|H&R BLOCK|HRBLOCK|TAXACT|FREETAXUSA,Tax prep software,,,Taxes and licenses,either,shop,,,
+APPLE\.COM/BILL|APPLE COM BILL|APL\*\s*ITUNES|ITUNES\.COM,Apple subscription,y,"Something bought through Apple: an app, iCloud storage, music or TV. Apple never says which one here",Fun and streaming,personal,sub,,y,"On iPhone: Settings, tap your name, Subscriptions. Find the one at this price."
+GOOGLE \*?\s*GSUITE|GOOGLE \*?\s*WORKSPACE|GOOGLE.*GSUITE,Google Workspace,y,Business email and Drive,Software and tools,business,sub,business email,,"admin.google.com, Billing, Subscriptions."
+GOOGLE \*?\s*(GOOGLE )?STORAGE|GOOGLE \*?\s*(GOOGLE )?ONE,Google One,y,Extra Google storage,Software and tools,either,sub,cloud storage,y,"Open play.google.com/store/account/subscriptions, or payments.google.com for the full list."
+GOOGLE \*?\s*YOUTUBE ?TV|YOUTUBE ?TV,YouTube TV,y,Live TV,Fun and streaming,personal,sub,live tv,,"Open play.google.com/store/account/subscriptions, or payments.google.com for the full list."
+GOOGLE \*?\s*YOUTUBE|YOUTUBEPREM|YOUTUBE PREMIUM,YouTube Premium,y,"YouTube without ads, with music",Fun and streaming,personal,sub,music,,"Open play.google.com/store/account/subscriptions, or payments.google.com for the full list."
+GOOGLE \*?\s*ADS|GOOGLE ?ADS|ADWORDS,Google Ads,y,Ad spend,Marketing,business,bill,,,
+GOOGLE \*,Google purchase,,An app or service bought through Google. The word after the star is the maker,Software and tools,either,sub,,y,"Open play.google.com/store/account/subscriptions, or payments.google.com for the full list."
+MSBILL\.INFO|MICROSOFT\s*\*?|MSFT \*|MICROSOFT 365|OFFICE 365,Microsoft subscription,y,"Usually Microsoft 365, OneDrive, Azure or Xbox",Software and tools,either,sub,,y,"account.microsoft.com/services, or the Microsoft 365 admin center for a business plan."
+AMAZON PRIME|AMZN ?PRIME|PRIME MEMBER,Amazon Prime,y,Shipping and video membership,Shopping,personal,sub,,,"Amazon: Account, Prime membership, Manage, End membership."
+PRIME VIDEO|AMZN DIGITAL|AMAZON DIGITAL|KINDLE,Amazon digital,y,"A movie, channel add-on, ebook or Kindle plan",Fun and streaming,personal,sub,,y,"Amazon: Account, Memberships and subscriptions."
+AUDIBLE,Audible,y,Audiobook membership,Fun and streaming,personal,sub,audiobooks,,"audible.com on a computer, Account details, Cancel membership."
+AMAZON WEB SERV|AWS\.AMAZON|\bAWS\b,Amazon Web Services,y,Website or app hosting. The bill moves with use,Software and tools,business,bill,,,
+AMZN MKTP|AMAZON\.COM|AMAZON MKTPL|AMAZON MARK|AMAZON RETAIL|^AMAZON,Amazon order,y,Could be business or personal. The order page says which,Shopping,either,shop,,,
+ABC\*|ABC FITNESS|ABC FINANCIAL,Gym membership,,ABC is the billing company many gyms use. The gym name follows the star,Health and fitness,personal,sub,gym,y,"Ask the gym, in writing. Many want notice before the next bill date."
+PLANET FIT|PLNT FIT|ANYTIME FIT|GOLDS GYM|GOLD S GYM|LA FITNESS|CRUNCH FIT|ORANGETHEORY|YMCA|EQUINOX|24 HOUR FIT|LIFE ?TIME FIT|SNAP FITNESS|PUREGYM|\bGYM\b|\w+GYM\b,Gym membership,,,Health and fitness,personal,sub,gym,,"Ask the gym, in writing. Many want notice before the next bill date."
+PELOTON,Peloton,y,Workout classes,Health and fitness,personal,sub,gym,,"Peloton account, Subscriptions."
+MINDBODY|CLASSPASS|STRAVA|MYFITNESSPAL|NOOM|WW INTERNATIONAL|WEIGHT ?WATCHERS|BEACHBODY|HEADSPACE|CALM\.COM,Fitness or wellness app,,,Health and fitness,personal,sub,,,"Sign in, open billing or plan settings, cancel there."
+DRI\*\s*NORTON|NORTON|LIFELOCK|NRTN,Norton,y,Antivirus or identity protection. Usually renews yearly,Software and tools,either,sub,security,y,"my.norton.com, then turn off automatic renewal."
+MCAFEE,McAfee,y,Antivirus. Usually renews yearly,Software and tools,either,sub,security,,"McAfee account, Auto-renewal settings."
+MALWAREBYTES|AVAST|\bAVG\b|BITDEFENDER|KASPERSKY|WEBROOT,Antivirus software,,,Software and tools,either,sub,security,,"Sign in, open billing or plan settings, cancel there."
+SQSP|SQUARESPACE,Squarespace,y,Website builder,Software and tools,business,sub,website,y,"Squarespace: Settings, Billing."
+DNH\*|GODADDY,GoDaddy,y,"Web address, website or email",Software and tools,business,sub,domains,y,"godaddy.com, Account, Renewals and billing."
+NAMECHEAP|NAME-CHEAP|PORKBUN|GOOGLE DOMAINS|HOVER\.COM|NAME\.COM|NETWORK ?SOLUTIONS|WEB\*NETWORK,Web address renewal,,A domain name registrar,Software and tools,business,sub,domains,,Sign in to the registrar and turn off auto-renew. Keep the address your website uses.
+WIX\.COM|\bWIX\b,Wix,y,Website builder,Software and tools,business,sub,website,,Wix: Premium subscriptions.
+WEEBLY|WEBFLOW|WORDPRESS|WPENGINE|WP ENGINE|BLUEHOST|HOSTGATOR|SITEGROUND|DREAMHOST|HOSTINGER|KINSTA,Website hosting,,,Software and tools,business,sub,website,,"Sign in, open billing or plan settings, cancel there."
+SHOPIFY\s*\*|SHOPIFY\.COM|SHOPIFY INC,Shopify,y,Online store plan and app charges,Software and tools,business,sub,online store,,"Shopify admin: Settings, Plan. App charges sit on the same bill."
+IN \*,Small business billing through QuickBooks,,IN followed by a star is a company that invoiced you with QuickBooks. It is not QuickBooks itself,Supplies and materials,either,shop,,y,
+INTUIT.*Q(UICK)?BOOKS|QUICKBOOKS|INTUIT \*?QB|INTUIT,QuickBooks,y,Bookkeeping,Software and tools,business,sub,bookkeeping,,"QuickBooks: Settings, Subscriptions and billing."
+XERO,Xero,y,Bookkeeping,Software and tools,business,sub,bookkeeping,,"Sign in, open billing or plan settings, cancel there."
+FRESHBOOKS,FreshBooks,y,Bookkeeping and invoices,Software and tools,business,sub,bookkeeping,,"Sign in, open billing or plan settings, cancel there."
+WAVE\s?(APPS|FINANCIAL)|BENCH ACCOUNTING|ZOHO,Bookkeeping or office software,,,Software and tools,business,sub,,,"Sign in, open billing or plan settings, cancel there."
+WLY\*|WHCS|MBI\*|EPOCH\.COM|CCBILL|SEGPAY|PROBILLER|VEND-?O\b,Name we cannot decode,,The billing name does not say what it is. Look up the phone number on the line before you pay it again,Not sorted yet,either,sub,,y,"Call the number on the charge. If nobody can tell you what it is, dispute it with your bank."
+JOBBER,Jobber,y,"Quotes, jobs and scheduling for service businesses",Software and tools,business,sub,job scheduling,,"Sign in, open billing or plan settings, cancel there."
+HOUSECALL ?PRO,Housecall Pro,y,"Quotes, jobs and scheduling for service businesses",Software and tools,business,sub,job scheduling,,"Sign in, open billing or plan settings, cancel there."
+SERVICETITAN|WORKIZ|SERVICE ?FUSION|GORILLADESK|SERVICEM8|YARDBOOK|FIELDPULSE|RESPONSIBID,Field service software,,"Quotes, jobs and scheduling",Software and tools,business,sub,job scheduling,,"Sign in, open billing or plan settings, cancel there."
+CALENDLY,Calendly,y,Booking page,Software and tools,business,sub,booking page,,"Sign in, open billing or plan settings, cancel there."
+ACUITY|SAVVYCAL|SETMORE|YOUCANBOOK|DOODLE|SQUARE APPOINT|BOOKSY|VAGARO|GLOSSGENIUS|FRESHA,Booking software,,Lets customers pick a time,Software and tools,business,sub,booking page,,"Sign in, open billing or plan settings, cancel there."
+MAILCHIMP|INTUIT.*MAILCHIMP,Mailchimp,y,Email newsletters. The price climbs with the size of your list,Software and tools,business,sub,email marketing,,"Sign in, open billing or plan settings, cancel there."
+KLAVIYO,Klaviyo,y,Email and text marketing. The price climbs with your list,Software and tools,business,sub,email marketing,,"Sign in, open billing or plan settings, cancel there."
+CONSTANT ?CONTACT|CONVERTKIT|KIT\.COM|ACTIVECAMPAIGN|AWEBER|MAILERLITE|FLODESK|BEEHIIV|GETRESPONSE|BREVO|SENDINBLUE|CAMPAIGN MONITOR,Email marketing software,,Newsletters,Software and tools,business,sub,email marketing,,"Sign in, open billing or plan settings, cancel there."
+LOOMLY,Loomly,y,Plans and posts social media,Software and tools,business,sub,social posting,,"Sign in, open billing or plan settings, cancel there."
+HOOTSUITE|BUFFER|LATER\.COM|SPROUT ?SOCIAL|METRICOOL|PLANOLY|TAILWIND,Social posting software,,Plans and posts social media,Software and tools,business,sub,social posting,,"Sign in, open billing or plan settings, cancel there."
+CANVA,Canva,y,Design templates,Software and tools,business,sub,design,,"Sign in, open billing or plan settings, cancel there."
+ADOBE.*(ACRO|PDF)|ACROPRO,Adobe Acrobat,y,PDF editing,Software and tools,business,sub,pdf tools,,"Sign in, open billing or plan settings, cancel there."
+ADOBE,Adobe Creative Cloud,y,Photoshop and other design apps. Yearly plans billed monthly can carry a cancellation fee,Software and tools,business,sub,design,,"Sign in, open billing or plan settings, cancel there."
+FIGMA,Figma,y,Design,Software and tools,business,sub,design,,"Sign in, open billing or plan settings, cancel there."
+DROPBOX.*SIGN|HELLOSIGN|DOCUSIGN,Signing software,,Contracts and signatures,Software and tools,business,sub,e-signatures,,"Sign in, open billing or plan settings, cancel there."
+PANDADOC|SIGNNOW|SIGNWELL|JOTFORM SIGN,PandaDoc or similar,,Contracts and signatures,Software and tools,business,sub,e-signatures,,"Sign in, open billing or plan settings, cancel there."
+DROPBOX,Dropbox,y,File storage,Software and tools,business,sub,cloud storage,,"Sign in, open billing or plan settings, cancel there."
+BOX\.COM|BOX INC|PCLOUD|SYNC\.COM|IDRIVE|BACKBLAZE|CARBONITE,Cloud storage or backup,,File storage,Software and tools,business,sub,cloud storage,,"Sign in, open billing or plan settings, cancel there."
+ZOOM\.US|ZOOM COMMUNICATIONS|ZOOM VIDEO,Zoom,y,Video calls,Software and tools,business,sub,video calls,,"Sign in, open billing or plan settings, cancel there."
+GOTOMEETING|WEBEX|LOGMEIN,Video call software,,Video calls,Software and tools,business,sub,video calls,,"Sign in, open billing or plan settings, cancel there."
+SLACK,Slack,y,Team chat,Software and tools,business,sub,team chat,,"Sign in, open billing or plan settings, cancel there."
+ASANA|TRELLO|ATLASSIAN|MONDAY\.COM|CLICKUP|BASECAMP|AIRTABLE|NOTION|TODOIST|SMARTSHEET,Project planning software,,To-do lists and projects,Software and tools,business,sub,project planning,,"Sign in, open billing or plan settings, cancel there."
+OPENAI|CHATGPT,ChatGPT,y,AI assistant,Software and tools,business,sub,AI assistant,,"Sign in, open billing or plan settings, cancel there."
+CLAUDE\.AI|ANTHROPIC,Claude,y,AI assistant,Software and tools,business,sub,AI assistant,,"Sign in, open billing or plan settings, cancel there."
+PERPLEXITY|JASPER\.?AI|COPY\.AI|GEMINI|POE\.COM|MIDJOURNEY|X\.AI|GROK,AI tool,,AI assistant or image maker,Software and tools,business,sub,AI assistant,,"Sign in, open billing or plan settings, cancel there."
+GRAMMARLY,Grammarly,y,Writing checker,Software and tools,business,sub,writing,,"Sign in, open billing or plan settings, cancel there."
+1PASSWORD|LASTPASS|DASHLANE|BITWARDEN|KEEPER SEC,Password manager,,,Software and tools,business,sub,passwords,,"Sign in, open billing or plan settings, cancel there."
+NORDVPN|NORD\*|EXPRESSVPN|SURFSHARK|PRIVATE INTERNET|PROTON,VPN,,Private browsing,Software and tools,business,sub,vpn,,"Sign in, open billing or plan settings, cancel there."
+HUBSPOT|SALESFORCE|PIPEDRIVE|KEAP|INFUSIONSOFT|HIGHLEVEL|GOHIGHLEVEL|HONEYBOOK|DUBSADO|17HATS,Customer list software,,Keeps track of leads and customers,Software and tools,business,sub,customer list,,"Sign in, open billing or plan settings, cancel there."
+OPENPHONE|QUO\.COM|GRASSHOPPER|RINGCENTRAL|DIALPAD|GOOGLE VOICE|NEXTIVA|SKYPE,Business phone line,,,Software and tools,business,sub,phone line,,"Sign in, open billing or plan settings, cancel there."
+PODIUM|BIRDEYE|NICEJOB|BROADLY,Review request software,,Asks customers for reviews,Software and tools,business,sub,review requests,,"Sign in, open billing or plan settings, cancel there."
+ZAPIER|MAKE\.COM|IFTTT,Automation software,,Connects your apps,Software and tools,business,sub,automation,,"Sign in, open billing or plan settings, cancel there."
+SURVEYMONKEY|TYPEFORM|JOTFORM,Form builder,,Forms and surveys,Software and tools,business,sub,forms,,"Sign in, open billing or plan settings, cancel there."
+SEMRUSH|AHREFS|\bMOZ\b|BRIGHTLOCAL|UBERSUGGEST,SEO software,,Search ranking reports,Software and tools,business,sub,seo,,"Sign in, open billing or plan settings, cancel there."
+GITHUB|VERCEL|NETLIFY|HEROKU|DIGITALOCEAN|CLOUDFLARE|TWILIO|SENDGRID,Developer or hosting service,,The bill can move with use,Software and tools,business,sub,,,"Sign in, open billing or plan settings, cancel there."
+LINKEDIN,LinkedIn Premium,y,Often starts as a free month,Software and tools,business,sub,,,"Sign in, open billing or plan settings, cancel there."
+PATREON|SUBSTACK|GUMROAD|MEDIUM\.COM,Paid creator or newsletter,,,Software and tools,either,sub,,,"Sign in, open billing or plan settings, cancel there."
+NETFLIX,Netflix,y,,Fun and streaming,personal,sub,video streaming,,"Account settings on the website, not just deleting the app."
+HULU|HLU\*,Hulu,y,,Fun and streaming,personal,sub,video streaming,,"Account settings on the website, not just deleting the app."
+DISNEY ?PLUS|DISNEY\+|DISNEYPLUS,Disney+,y,,Fun and streaming,personal,sub,video streaming,,"Account settings on the website, not just deleting the app."
+\bHBO\b|MAX\.COM|HBOMAX,HBO Max,y,,Fun and streaming,personal,sub,video streaming,,"Account settings on the website, not just deleting the app."
+PARAMOUNT|CBS ALL,Paramount+,y,,Fun and streaming,personal,sub,video streaming,,"Account settings on the website, not just deleting the app."
+PEACOCK,Peacock,y,,Fun and streaming,personal,sub,video streaming,,"Account settings on the website, not just deleting the app."
+ESPN|FUBO|SLING|PHILO|CRUNCHYROLL|STARZ|BRITBOX|DISCOVERY\+,TV streaming,,,Fun and streaming,personal,sub,video streaming,,"Account settings on the website, not just deleting the app."
+SPOTIFY,Spotify,y,,Fun and streaming,personal,sub,music,,"Account settings on the website, not just deleting the app."
+PANDORA|TIDAL|DEEZER|SIRIUS|SXM\*,Music or radio,,,Fun and streaming,personal,sub,music,,"Account settings on the website, not just deleting the app."
+XBOX|PLAYSTATION|NINTENDO|STEAM ?(GAMES|POWERED)|ROBLOX|EPIC GAMES|TWITCH|DISCORD,Games,,,Fun and streaming,personal,shop,,,"Account settings on the website, not just deleting the app."
+TINDER|BUMBLE|HINGE|MATCH\.COM|EHARMONY,Dating app,,,Fun and streaming,personal,sub,dating,,Cancel in the app store you bought it from.
+NYTIMES|NEW YORK TIMES|WSJ|WASHINGTON ?POST|ECONOMIST|THE ATHLETIC|D J\*,News subscription,,,Fun and streaming,personal,sub,news,,Often needs a chat or a call to cancel.
+HELLOFRESH|BLUE APRON|FACTOR75|CHEWY|BARKBOX|IPSY|FABFITFUN|STITCH FIX|DOLLAR SHAVE|HIMS|BUTCHERBOX,Box or refill subscription,,,Shopping,personal,sub,,,"Sign in, open billing or plan settings, cancel there."
+DOORDASH.*DASHPASS|DASHPASS|UBER \*?ONE|INSTACART\+|WALMART\+|WMT PLUS|GRUBHUB\+,Delivery membership,,,Eating out,personal,sub,delivery membership,,"Sign in, open billing or plan settings, cancel there."
+EXPERIAN|CREDIT ?KARMA|TRANSUNION|EQUIFAX|MYFICO|IDENTITYGUARD|AURA\b,Credit monitoring,,,Software and tools,personal,sub,credit monitoring,,Often needs a phone call. Free weekly reports are at annualcreditreport.com.
+ANCESTRY|23ANDME|DUOLINGO|MASTERCLASS|SKILLSHARE|COURSERA|UDEMY,Learning or hobby subscription,,,Fun and streaming,personal,sub,,,"Sign in, open billing or plan settings, cancel there."
+RING YEARLY|RING PLAN|RING\.COM|NEST AWARE|SIMPLISAFE|ADT SEC|VIVINT|ARLO,Home or shop security,,,Utilities,either,sub,security cameras,,"Sign in, open billing or plan settings, cancel there."
+COSTCO.*(MEMBER|ANNUAL|RENEW)|SAMS? ?CLUB.*(MEMBER|RENEW)|BJS.*MEMBER|AAA\b.*(MEMBER|DUES)|\bAAA (MEMBERSHIP|MIDATL|NE)\b,Warehouse or auto club membership,,Yearly,Shopping,either,sub,,,"Sign in, open billing or plan settings, cancel there."
+VERIZON|VZWRLSS|AT&T|ATT\*|T-?MOBILE|TMOBILE|CRICKET WIRE|MINT MOBILE|VISIBLE|US CELLULAR|GOOGLE FI|VODAFONE|\bEE LTD,Phone bill,,,Phone and internet,either,bill,mobile phone,,
+SPECTRUM|COMCAST|XFINITY|COX COMM|CENTURYLINK|FRONTIER COMM|WINDSTREAM|STARLINK|OPTIMUM|MEDIACOM|VIRGIN MEDIA,Internet bill,,,Phone and internet,either,bill,internet,,
+UTILIT|ELECTRIC|ENERGY|POWER CO|DUKE|WATER (DEPT|BILL|CO)|\bWATER\b|SEWER|GAS CO|NATURAL GAS|WASTE M|REPUBLIC SERV|EDISON|PG&E|TRASH,Utility bill,,Moves with use and weather,Utilities,either,variable,,,
+INSURANCE|\bINSUR|\bINS\b|GEICO|PROGRESSIVE|STATE FARM|ALLSTATE|LIBERTY MUTUAL|NATIONWIDE|HISCOX|HARTFORD|THIMBLE|BLUE CROSS|AETNA|CIGNA|UNITEDHEALTH|USAA P,Insurance,,,Insurance,either,bill,,,
+(SECURITY|DAMAGE|HOLD|RENTAL|HIRE|REFUNDABLE)\s*DEP(OSIT)?\b|DEPOSIT HOLD|\w*HIRE DEPOSIT,Deposit you should get back,,Money someone is holding for you,Deposits held,either,deposit,,,
+\bRENT\b|PROPERTY M|PROPERTY|REALTY|LETTINGS|APARTMENTS|LEASING OFFICE|LANDLORD|MORTGAGE|STORAGE UNIT|PUBLIC STORAGE|EXTRA SPACE|U-?HAUL STORAGE|CUBESMART,Rent or space,,,Rent and space,either,bill,,,
+MOTOR CREDIT|AUTO LOAN|AUTO FIN|AUTO PAY LOAN|LOAN|\bLEASE\b|LENDING|KABBAGE|ONDECK|BLUEVINE|SBA|NAVIENT|NELNET|SALLIE MAE|AFFIRM|KLARNA|AFTERPAY|TOYOTA FIN|HONDA FIN|ALLY ,Loan or lease payment,,,Loans and leases,either,bill,,,
+SHELL|EXXON|CHEVRON|\bBP\b|\bQT\b|QUIKTRIP|RACETRAC|WAWA|SPEEDWAY|CIRCLE K|MARATHON|SUNOCO|VALERO|CITGO|PHILLIPS 66|CONOCO|ARCO|MURPHY|BUC-?EE|PILOT|LOVE.?S TRAVEL|SHEETZ|CASEYS|7-ELEVEN|FUEL|GAS STATION|KUM & GO,Fuel,,,Fuel,either,habit,,,
+STARBUCKS|DUNKIN|COFFEE|CAFE|ESPRESSO|DUTCH BROS|PEETS|COSTA COFFEE|GREGGS|DONUT|BAKERY,Coffee and snacks,,,Eating out,personal,habit,,,
+CHICK-?FIL|MCDONALD|WENDY|TACO|CHIPOTLE|SUBWAY|BURGER|PIZZA|DOMINO|PANERA|SONIC|WHATABURGER|ARBY|POPEYES|KFC|GRILL|RESTAURANT|DINER|\bBBQ\b|WAFFLE|DENNY|IHOP|OLIVE GARDEN|CHILI|APPLEBEE|DOORDASH|GRUBHUB|UBER ?\*? ?EATS|TST\*|SUSHI|KITCHEN|\bBAR\b|TAVERN|BREW,Eating out,,,Eating out,personal,habit,,,
+PARKING|PARKMOBILE|SUNPASS|E-?ZPASS|EZPASS|TOLL|TXTAG|FASTRAK|PEACHPASS|METRO|TRANSIT|TRAINLINE|LYFT|UBER|TAXI|VENDING|CAR ?WASH,"Parking, tolls and rides",,,Vehicle,either,habit,,,
+DELTA AIR|AMERICAN AIR|UNITED AIR|SOUTHWES|JETBLUE|SPIRIT AIR|FRONTIER AIR|AIRLINE|AIRBNB|VRBO|MARRIOTT|HILTON|HAMPTON INN|HOLIDAY INN|BEST WESTERN|EXPEDIA|BOOKING\.COM|HERTZ|ENTERPRISE RENT|AVIS|HOTEL|MOTEL,Travel,,,Travel,either,ticket,,,
+AMC\b|REGAL|CINEMARK|FANDANGO|TICKETMASTER|STUBHUB|EVENTBRITE|THEAT|CINEMA,Movies and tickets,,,Fun and streaming,personal,ticket,,,
+USPS|\bUPS\b|FEDEX|STAMPS\.COM|PIRATE ?SHIP|SHIPPO|SHIPSTATION|ROYAL MAIL|DHL,Shipping and postage,,,Shipping and postage,business,habit,,,
+KROGER|PUBLIX|ALDI|TRADER JOE|WHOLE ?F(OO)?DS|SAFEWAY|H-E-B|\bHEB\b|WEGMANS|FOOD LION|INGLES|WINN|MEIJER|ALBERTSON|SPROUTS|INSTACART|SAINSBURY|TESCO|ASDA|GROCER|SUPERMARKET|PIGGLY,Groceries,,,Groceries,personal,shop,,,
+WALMART|WAL-?MART|WM SUPERCENTER|TARGET|COSTCO|SAMS ?CLUB|BJS WHOLE|DOLLAR (GENERAL|TREE)|FAMILY DOLLAR,Big box store,,Could be business or personal,Shopping,personal,shop,,,
+HOME DEPOT|LOWES|LOWE.S|MENARDS|ACE HARDWARE|HARBOR FREIGHT|SHERWIN|BENJAMIN MOORE|TRUE VALUE|GRAINGER|FASTENAL|FERGUSON|TRACTOR SUPPLY|ULINE|NORTHERN TOOL|SCREWFIX|TOOLSTATION|TRAVIS PERKINS|SUPPLY|SUPPLIES|LUMBER|TIMBER|SUNBELT|UNITED RENTALS|PARTS|TOOL|JOANN|MICHAELS|HOBBY LOBBY,Supplies and materials,,,Supplies and materials,business,shop,,,
+STAPLES|OFFICE ?DEPOT|OFFICEMAX|VISTAPRINT|VISTA PRINT|MOO\.COM|4IMPRINT|UPRINTING|STICKER ?MULE,Office and printing,,,Marketing,business,shop,,,
+FACEBK|FACEBOOK|META ADS|METAPAY|TIKTOK ADS|BING ADS|YELP|ANGI|HOMEADVISOR|THUMBTACK|NEXTDOOR|BARK\.COM,Ads or paid leads,,Ad spend moves with what you run,Marketing,business,variable,,,
+AUTOZONE|O.?REILLY|ADVANCE AUTO|NAPA|JIFFY|VALVOLINE|DISCOUNT TIRE|FIRESTONE|GOODYEAR|PEP BOYS|MIDAS|\bDMV\b|\bTIRE,Vehicle upkeep,,,Vehicle,either,shop,,,
+CVS|WALGREEN|RITE AID|PHARMACY|DENTAL|DENTIST|CLINIC|MEDICAL|HOSPITAL|DOCTOR|OPTICAL|LABCORP|QUEST DIAG|THERAPY,Health and pharmacy,,,Health and fitness,personal,shop,,,
+DANCE|DAYCARE|CHILD|PRESCHOOL|KINDERCARE|TUTOR|KUMON|LITTLE LEAGUE|GYMNAST|SCHOOL|ACADEMY|SUMMER CAMP|TOYS?\b|CARTERS,Kids and family,,,Kids and family,personal,bill,,,
+PETSMART|PETCO|\bVET\b|VETERIN|ANIMAL HOSP|GROOMING,Pets,,,Kids and family,personal,shop,,,
+OLD NAVY|GAP US|KOHL|MACY|TJ ?MAXX|ROSS STORE|MARSHALLS|NORDSTROM|NIKE|SEPHORA|ULTA|BATH & BODY|BEST BUY|ETSY|EBAY|WAYFAIR|IKEA|SHEIN|TEMU|ZARA|H&M|HAIR|SALON|BARBER|NAIL,Shopping and personal care,,,Shopping,personal,shop,,,

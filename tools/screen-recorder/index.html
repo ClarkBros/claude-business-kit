@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-tool="screen-recorder">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screen Recorder</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23111'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23d4181f'/%3E%3C/svg%3E">
+<style>:root{--ink:#111;--paper:#fff;--soft:#f5f4f2;--line:#d8d6d2;--mute:#5c5954;--red:#d4181f;--redd:#a90f15;--ok:#0b6b3a;--field:#fff;--r:6px;color-scheme:light}
+.dark{--ink:#f6f4f1;--paper:#0e0e0f;--soft:#1a1a1c;--line:#38383c;--mute:#aeaab0;--ok:#57d08f;--field:#151517;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+html.dark,.dark body{background:var(--paper)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,5vw,44px);line-height:1;letter-spacing:-.035em;font-weight:850}
+h2{font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:800}
+h3{font-size:17px;font-weight:750}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:22px clamp(16px,3vw,36px) 16px;border-bottom:3px solid var(--ink);position:relative}
+.top::after{content:"";position:absolute;left:clamp(16px,3vw,36px);bottom:-3px;width:74px;height:3px;background:var(--red)}
+.top p{color:var(--mute);margin-top:7px;max-width:60ch}
+.topbtns{display:flex;gap:8px;flex:none;position:relative}
+main{flex:1;width:100%}
+button,.btn{font:inherit;font-weight:700;color:var(--ink);background:var(--field);border:1.5px solid var(--ink);border-radius:var(--r);min-height:46px;padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;line-height:1.15;touch-action:manipulation}
+button:hover,.btn:hover{background:var(--soft)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.red{background:var(--red);border-color:var(--red);color:#fff}
+.red:hover{background:var(--redd);border-color:var(--redd)}
+.quiet{border-color:var(--line);font-weight:600}
+.big{min-height:58px;font-size:19px;padding:12px 24px}
+.ico{width:46px;padding:0;flex:none}
+.ico svg,button svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--field);border:1.5px solid #96928c;border-radius:var(--r);width:100%;min-height:46px;padding:9px 12px}
+textarea{resize:vertical;min-height:76px}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--red);outline-offset:0;border-color:var(--red)}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;min-height:0;accent-color:var(--red);flex:none;margin:0}
+input[type=range]{border:0;padding:0;accent-color:var(--red);background:none;min-height:44px;outline-offset:2px}
+input[type=color]{padding:4px;width:58px;flex:none;cursor:pointer}
+::placeholder{color:#8a867f;opacity:1}
+label.f{display:block;font-weight:700;font-size:15px}
+label.f>input,label.f>textarea,label.f>select{margin-top:5px;font-weight:400;font-size:17px}
+.chk{display:flex;align-items:center;gap:11px;min-height:44px;cursor:pointer;font-weight:600}
+.hint{color:var(--mute);font-size:15px}
+.bad{color:var(--red);font-size:15px;font-weight:600}
+.dark .bad{color:#ff7b80}
+.stack{display:grid;gap:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.seg button{border:0;border-radius:0;flex:1;border-right:1.5px solid var(--ink);padding:8px 10px;min-width:0}
+.seg button:last-child{border-right:0}
+.seg button:focus-visible{outline-offset:-4px}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.menu{position:absolute;right:0;top:calc(100% + 6px);background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);z-index:60;width:min(300px,88vw);padding:6px;box-shadow:0 14px 34px #0003}
+.menu button{width:100%;justify-content:flex-start;border:0;text-align:left;font-weight:600;background:none}
+.menu button:hover{background:var(--soft)}
+.menu p{padding:6px 14px 8px;font-size:14px;color:var(--mute)}
+dialog{border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);padding:22px;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#000a}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;border:1.5px solid #fff;border-radius:8px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;z-index:99;width:max-content;max-width:calc(100vw - 24px);font-weight:600;min-height:52px;box-shadow:0 10px 30px #0005}
+#toast span{padding-right:10px}
+#toast button{background:#fff;color:#111;border:0;min-height:44px}
+.foot{padding:22px clamp(16px,3vw,36px);border-top:1.5px solid var(--line);color:var(--mute);font-size:15px;display:flex;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;margin-top:34px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:640px){.top{align-items:flex-start;padding-top:18px}.top p{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .12s}}
+
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;max-width:1280px;margin:0 auto;padding:22px clamp(14px,3vw,36px)}
+#stage{position:relative;background:#000;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center}
+#stage canvas,#stage video{width:100%;height:100%;object-fit:contain;display:block;position:absolute;inset:0}
+#stage.cam canvas{cursor:grab;touch-action:none}
+#stage .msg{padding:24px;text-align:center;max-width:460px;color:var(--mute);font-size:18px}
+#count{position:absolute;inset:0;display:grid;place-items:center;background:#000b;font-size:min(42vw,230px);font-weight:850;letter-spacing:-.06em;z-index:3}
+#live{position:absolute;left:14px;top:14px;background:#000d;border-radius:8px;padding:8px 14px;font-weight:800;font-size:21px;display:flex;gap:10px;align-items:center;z-index:2;font-variant-numeric:tabular-nums;color:#fff}
+#live::before{content:"";width:15px;height:15px;border-radius:50%;background:var(--red)}
+#live.p::before{border-radius:2px;background:#fff}
+.ctl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.ctl .big{min-height:66px;font-size:21px}
+.side{display:grid;gap:22px;align-content:start}.side h3{margin-bottom:9px}
+.side select{margin-top:2px}#mode button{padding:8px 4px;font-size:16px;white-space:nowrap}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 2px}.meter i{display:block;height:100%;width:0;background:var(--ok);border-radius:6px}
+.trim{position:relative;height:56px;margin-top:14px;touch-action:none}
+.trim .tr{position:absolute;left:0;right:0;top:18px;height:20px;background:var(--line);border-radius:5px}
+.trim .in{position:absolute;top:18px;height:20px;background:var(--red)}
+.trim .ph{position:absolute;top:10px;width:3px;height:36px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.trim button{position:absolute;top:3px;width:30px;min-height:50px;height:50px;padding:0;margin-left:-15px;background:#fff;border:3px solid var(--red);border-radius:7px;cursor:ew-resize;touch-action:none}
+.trim button::after{content:"";width:3px;height:20px;background:var(--red)}
+.times{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-weight:700}
+#recs{display:grid}.rc{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;border-top:1.5px solid var(--line);padding:10px 0}.rc b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.no{border:1.5px solid var(--red);border-radius:8px;padding:14px 16px}
+.lib{max-width:1280px;margin:0 auto;padding:6px clamp(14px,3vw,36px)}.lib h2{margin-bottom:10px}
+@media(max-width:880px){.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ctl .big{width:100%}.rc{grid-template-columns:minmax(0,1fr) auto auto}.rc>div{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>Screen Recorder</h1><p>Record your screen with your face and voice. No watermark, no account, no upload.</p></div>
+<div class="topbtns"><button class="quiet" data-menu aria-expanded="false">More</button><div class="menu" hidden><button id="bVid">Open a video to trim</button><button id="bSave">Save my settings to a file</button><button id="bOpen">Open a settings file</button><p>Recordings stay in this browser until you delete them. Download the ones you want to keep.</p></div></div></header>
+<main><div class="wrap">
+<div><div id="stage"><p class="msg" id="msg"></p><canvas id="cv" width="1280" height="720" hidden></canvas><video id="pv" playsinline hidden></video><div id="live" hidden></div><div id="count" hidden role="status"></div></div>
+ <div class="ctl" id="cIdle"><button class="red big" id="go">Start recording</button></div>
+ <div class="ctl" id="cRec" hidden><button class="red big" id="stop">Stop and save</button><button class="big" id="pause">Pause</button><button id="float" hidden>Floating buttons</button><button class="quiet" id="toss">Throw away</button><p class="hint" id="recH" style="flex-basis:100%"></p></div>
+ <div id="cDone" hidden><div class="trim" id="trim"><div class="tr"></div><div class="in"></div><div class="ph"></div><button id="hA" role="slider" aria-label="Start of the video"></button><button id="hB" role="slider" aria-label="End of the video"></button></div><div class="times"><span id="tA"></span><span id="tL"></span><span id="tB"></span></div>
+  <div class="ctl"><button class="big" id="play">Play</button><button id="setA">Start here</button><button id="setB">End here</button><button class="red big" id="dl">Download video</button><button class="quiet" id="again">Record another</button></div><p class="hint" id="trH" style="margin-top:10px">Drag the two handles to cut off the start and the end. The original stays in your list.</p></div></div>
+<div class="side" id="side"><div class="no" id="nope" hidden><h3>This device can't record its screen here</h3><p id="nopeT"></p></div>
+ <div><h3>Record</h3><div class="seg" id="mode"><button data-v="screen">Screen</button><button data-v="both">Screen + me</button><button data-v="cam">Just me</button></div></div>
+ <div id="camW"><label class="f">Camera<select id="camS"></select></label><label class="f" id="bubW" style="margin-top:12px">Bubble size<input type="range" id="bub" min="12" max="45"></label><label class="chk"><input type="checkbox" id="mir"> Mirror my camera</label></div>
+ <div><label class="chk"><input type="checkbox" id="mic"> Record my voice</label><div id="micW"><select id="micS" aria-label="Microphone"></select><div class="meter" aria-hidden="true"><i id="lvl"></i></div><p class="hint" id="micH">Say something. The bar should move.</p></div><label class="chk" id="sysW"><input type="checkbox" id="sys"> Record the computer's sound</label><p class="hint" id="sysH">Tick the share sound box when your browser asks what to share. On a Mac, that usually works for browser tabs only.</p></div>
+ <div class="row" style="flex-wrap:nowrap;align-items:flex-end"><label class="f grow">Countdown<select id="cd"><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="0">None</option></select></label><label class="f grow">Picture<select id="ql"><option value="1080">Sharp 1080p</option><option value="720">Light 720p</option></select></label></div>
+ <label class="f">File type<select id="fmt"></select></label></div>
+</div>
+<section class="lib"><h2>Your recordings</h2><div id="recs"></div></section></main>
+<footer class="foot"><span>Built with Claude by Clark Bros Media</span><span>Screen recording needs a computer, with Chrome or Edge best. iPhones, iPads and Android phones don't let a web page record the screen. On a phone, use the screen recorder that came with it.</span></footer>
+<script>"use strict";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+let _tt;
+function toast(msg,act,fn,ms){
+  clearTimeout(_tt);let t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.append(t)}
+  // An open dialog sits above everything, so the message has to live inside it.
+  (document.querySelector("dialog[open]")||document.body).append(t);
+  t.hidden=false;t.innerHTML="<span></span>";t.firstChild.textContent=msg;
+  if(act){const b=document.createElement("button");b.textContent=act;b.onclick=()=>{t.hidden=true;fn()};t.append(b)}
+  _tt=setTimeout(()=>t.hidden=true,ms||(act?8000:3800));
+}
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+// Bigger things (photos, PDFs, videos) go in the browser's own database. Every call is safe to fail.
+const DB={_p:null,open(){return this._p||(this._p=new Promise((ok,no)=>{try{const r=indexedDB.open("cbm-tool-"+document.documentElement.dataset.tool,1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}))},
+  async run(mode,f){try{const db=await this.open();return await new Promise((ok,no)=>{const tx=db.transaction("kv",mode),q=f(tx.objectStore("kv"));tx.oncomplete=()=>ok(q&&q.result);tx.onerror=tx.onabort=()=>no(tx.error)})}catch(e){return undefined}},
+  get(k){return this.run("readonly",s=>s.get(k))},async set(k,v){return(await this.run("readwrite",s=>s.put(v,k)))!==undefined},del(k){return this.run("readwrite",s=>s.delete(k))},clear(){return this.run("readwrite",s=>s.clear())},keys(){return this.run("readonly",s=>s.getAllKeys())}};
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+const saveJSON=(o,name)=>download(new Blob([JSON.stringify(o)],{type:"application/json"}),name);
+function pick(accept,multiple){return new Promise(ok=>{const i=document.createElement("input");i.type="file";i.accept=accept;i.multiple=!!multiple;i.style.display="none";document.body.append(i);i.onchange=()=>{ok([...i.files]);i.remove()};i.oncancel=()=>{ok([]);i.remove()};i.click()})}
+const readURL=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(f)});
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("image"));i.src=src});
+const size=n=>n<1e3?n+" B":n<1e6?(n/1e3).toFixed(n<1e4?1:0)+" KB":n<1e9?(n/1e6).toFixed(1)+" MB":(n/1e9).toFixed(2)+" GB";
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function ask(title,text,yes){return new Promise(ok=>{const d=document.createElement("dialog");d.innerHTML=`<div class="stack"><h2>${esc(title)}</h2><p>${esc(text)}</p><div class="row"><button class="red" value="y">${esc(yes)}</button><button value="n">Cancel</button></div></div>`;document.body.append(d);let r=false;d.onclick=e=>{const b=e.target.closest("button");if(b){r=b.value==="y";d.close()}};d.onclose=()=>{d.remove();ok(r)};d.showModal()})}
+// Backup menu: the button with data-menu opens the next .menu
+document.addEventListener("click",e=>{const b=e.target.closest("[data-menu]");$$(".menu").forEach(m=>{const own=b&&b.nextElementSibling===m;const show=own&&m.hidden;m.hidden=!show;m.previousElementSibling.setAttribute("aria-expanded",show);if(show)m.querySelector("button").focus()})});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$$(".menu").forEach(m=>{if(!m.hidden){m.hidden=true;m.previousElementSibling.focus();m.previousElementSibling.setAttribute("aria-expanded",false)}})});
+
+// Cuts and repairs videos without re-recording them. Browser recordings come out with no length and can't be skipped through.
+// This rewrites the file around the same picture and sound, so nothing loses quality. Reads the file in small pieces, so long videos are fine.
+const VID=(()=>{
+ const reader=b=>{let w=new Uint8Array(0),at=0;return async(o,n)=>{if(o<at||o+n>at+w.length){at=o;w=new Uint8Array(await b.slice(o,o+Math.max(n,4<<20)).arrayBuffer())}return w.subarray(o-at,Math.min(w.length,o-at+n))}};
+ const be=(b,o,n)=>{let r=0;for(let i=0;i<n;i++)r=r*256+b[o+i];return r},num=(v,n)=>{const r=new Uint8Array(n);for(let i=n-1;i>=0;i--){r[i]=v%256;v=Math.floor(v/256)}return r};
+ const cat=(...a)=>{a=a.flat(9).map(x=>typeof x==="string"?Uint8Array.from(x,c=>c.charCodeAt(0)):x);const r=new Uint8Array(a.reduce((s,x)=>s+x.length,0));let o=0;for(const x of a){r.set(x,o);o+=x.length}return r};
+ // ---------- WebM
+ const vlen=b=>Math.clz32(b)-23,hex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
+ async function el(rd,o){const h=await rd(o,12);if(h.length<2)return null;const il=vlen(h[0]);if(il>4)return null;const id=be(h,0,il),sl=vlen(h[il]);let sz=h[il]&(255>>sl),un=sz===(255>>sl);for(let i=1;i<sl;i++){sz=sz*256+h[il+i];if(h[il+i]!==255)un=false}return{id,o,d:o+il+sl,n:un?-1:sz}}
+ const E=(id,b)=>{b=b instanceof Uint8Array?b:cat(b);return cat(hex(id),cat([Uint8Array.of(1)],num(b.length,7)),b)};
+ async function webm(file,a,z){const rd=reader(file),end=file.size;let o=0,e,head=null,tracks=null,scale=1e6,ct=0,vt=1;const B=[];
+  while(o<end&&(e=await el(rd,o))){if(e.id===0x1a45dfa3){head=(await rd(o,e.d-o+e.n)).slice();o=e.d+e.n}
+   else if(e.id===0x18538067||e.id===0x1f43b675||e.id===0xa0){if(e.id===0xa0){let p=e.d,bl=null,ref=false;while(p<e.d+e.n){const c=await el(rd,p);if(!c)break;if(c.id===0xa1)bl=c;if(c.id===0xfb)ref=true;p=c.d+c.n}if(bl){const h=await rd(bl.d,12),t=vlen(h[0]);B.push({tr:be(h,0,t)&(127>>(t-1)),t:ct+(be(h,t,2)<<16>>16),k:!ref,f:h[t+2]&0x7f,o:bl.d+t+3,n:bl.n-t-3})}o=e.d+e.n}else o=e.d}
+   else if(e.n<0)throw Error("webm");
+   else{if(e.id===0x1654ae6b){tracks=(await rd(o,e.d-o+e.n)).slice();let p=e.d;while(p<e.d+e.n){const t=await el(rd,p);if(t.id===0xae){let q=t.d,no=0,ty=0;while(q<t.d+t.n){const c=await el(rd,q),v=await rd(c.d,Math.min(8,c.n));if(c.id===0xd7)no=be(v,0,c.n);if(c.id===0x83)ty=v[0];q=c.d+c.n}if(ty===1)vt=no}p=t.d+t.n}}
+    else if(e.id===0x1549a966){let p=e.d;while(p<e.d+e.n){const c=await el(rd,p);if(c.id===0x2ad7b1)scale=be(await rd(c.d,c.n),0,c.n);p=c.d+c.n}}
+    else if(e.id===0xe7)ct=be(await rd(e.d,e.n),0,e.n);
+    else if(e.id===0xa3){if(e.d+e.n>end)break;const h=await rd(e.d,12),t=vlen(h[0]);B.push({tr:be(h,0,t)&(127>>(t-1)),t:ct+(be(h,t,2)<<16>>16),k:!!(h[t+2]&128),f:h[t+2]&0x7f,o:e.d+t+3,n:e.n-t-3})}
+    o=e.d+e.n}}
+  if(!head||!tracks||!B.length)throw Error("webm");const ms=1e6/scale;a=(a||0)*1e3*ms;z=z==null?1/0:z*1e3*ms;const V=B.filter(b=>b.tr===vt);let s0=0;
+  // The picture can only start on a full frame, so use the closest one to the chosen start.
+  if(V.length){const K=V.filter(b=>b.k);if(!K.length)throw Error("webm");s0=K.reduce((m,b)=>Math.abs(b.t-a)<Math.abs(m.t-a)?b:m,K[0]).t}else s0=a;if(!a)s0=V.length?V.find(b=>b.k).t:B[0].t;
+  const U=B.filter(b=>b.t>=s0&&b.t<z),cl=[];let c=null,last=0;for(const b of U){const t=b.t-s0;if(!c||(b.tr===vt?b.k:!V.length&&t-c.t>1000*ms)||t-c.t>30000){c={t:Math.round(t),b:[]};cl.push(c)}c.b.push(b);last=Math.max(last,t)}
+  if(!U.length)throw Error("empty");const vs=U.filter(b=>b.tr===vt),fd=vs.length>1?(vs.at(-1).t-vs[0].t)/(vs.length-1):20*ms,dur=last+fd,parts=[],sizes=[];
+  for(const c of cl){const p=[E("e7",num(c.t,4))];for(const b of c.b){const r=b.t-s0-c.t,d=await rd(b.o,b.n);p.push(cat(hex("a3"),Uint8Array.of(1),num(b.n+4,7),Uint8Array.of(128|b.tr,r>>8&255,r&255,(b.k?128:0)|b.f)),d.slice())}const n=p.reduce((s,x)=>s+x.length,0);parts.push(new Blob([hex("1f43b675"),Uint8Array.of(1),num(n,7),...p]));sizes.push(12+n)}
+  const f8=new DataView(new ArrayBuffer(8));f8.setFloat64(0,dur);const info=E("1549a966",[E("2ad7b1",num(scale,4)),E("4489",new Uint8Array(f8.buffer)),E("4d80",cat("clark-bros-recorder")),E("5741",cat("clark-bros-recorder"))]);
+  const cues=base=>{let p=base;return E("1c53bb6b",cl.map((c,i)=>{const r=E("bb",[E("b3",num(c.t,4)),E("b7",[E("f7",num(vt,1)),E("f1",num(p,8))])]);p+=sizes[i];return r}))};const cn=cues(0).length,pre=info.length+tracks.length+cn,tot=pre+sizes.reduce((s,x)=>s+x,0);
+  return{blob:new Blob([head,hex("18538067"),Uint8Array.of(1),num(tot,7),info,tracks,cues(pre),...parts],{type:"video/webm"}),dur:dur/ms/1e3}}
+ // ---------- MP4
+ const boxes=(b,o=0,e=b.length)=>{const r=[];while(o+8<=e){let n=be(b,o,4),h=8;if(n===1){n=be(b,o+8,8);h=16}if(!n)n=e-o;if(n<h)break;r.push({t:String.fromCharCode(...b.subarray(o+4,o+8)),b:b.subarray(o+h,o+n),raw:b.subarray(o,o+n)});o+=n}return r},kid=(b,...p)=>p.reduce((x,t)=>x&&(boxes(x.b||x).find(k=>k.t===t)),b);
+ const X=(t,...p)=>{const b=cat(...p);return cat(num(b.length+8,4),t,b)},XF=(t,v,f,...p)=>X(t,Uint8Array.of(v),num(f,3),...p),N=(v,n=4)=>num(v,n);
+ async function mp4(file,a,z){const rd=reader(file);let o=0,ftyp=null,T=null,tx={};
+  while(o+8<=file.size){const h=await rd(o,16);let n=be(h,0,4);const t=String.fromCharCode(...h.subarray(4,8));if(n===1)n=be(h,8,8);if(!n)n=file.size-o;if(n<8)break;
+   if(t==="ftyp")ftyp=(await rd(o,n)).slice();
+   else if(t==="moov"){const m=(await rd(o,n)).slice(8),mv=kid(m,"mvex");if(mv)boxes(mv.b).filter(x=>x.t==="trex").forEach(x=>tx[be(x.b,4,4)]={d:be(x.b,12,4),s:be(x.b,16,4),f:be(x.b,20,4)});
+    T=boxes(m).filter(x=>x.t==="trak").map(k=>{const th=kid(k,"tkhd").b,mh=kid(k,"mdia","mdhd").b,st=kid(k,"mdia","minf","stbl"),r={id:be(th,th[0]?20:12,4),ts:be(mh,mh[0]?20:12,4),hd:kid(k,"mdia","hdlr"),ty:String.fromCharCode(...kid(k,"mdia","hdlr").b.subarray(8,12)),minf:boxes(kid(k,"mdia","minf").b).filter(x=>x.t!=="stbl").map(x=>x.raw),stsd:kid(st,"stsd").raw,wh:th.slice(-8),mx:th.slice(-44,-8),S:[],mt:0,dts:0};
+     const el=kid(k,"edts","elst");if(el){const b=el.b,v=b[0],c=be(b,4,4);for(let i=0,p=8;i<c;i++,p+=v?20:12){const m=v?be(b,p+8,8):be(b,p+4,4);if(m<(v?2**63:0xffffffff)){r.mt=m;break}}}
+     const q=n=>{const x=kid(st,n);return x&&x.b},sz=q("stsz");if(sz&&be(sz,8,4)){const n=be(sz,8,4),fx=be(sz,4,4),tt=q("stts"),cc=q("ctts"),sc=q("stsc"),co=q("stco"),c8=q("co64"),ss=q("stss"),keys=ss&&new Set(Array.from({length:be(ss,4,4)},(_,i)=>be(ss,8+i*4,4)));
+      for(let i=0,p=8;i<be(tt,4,4);i++,p+=8)for(let j=be(tt,p,4),d=be(tt,p+4,4);j--;)r.S.push({t:r.dts,d,c:0}),r.dts+=d;if(cc){let x=0;for(let i=0,p=8;i<be(cc,4,4);i++,p+=8)for(let j=be(cc,p,4),d=be(cc,p+4,4)|0;j--;)if(r.S[x])r.S[x++].c=d}
+      const nc=be(co||c8,4,4),R=Array.from({length:be(sc,4,4)},(_,i)=>[be(sc,8+i*12,4),be(sc,12+i*12,4)]);let x=0,ri=0;for(let c=1;c<=nc;c++){while(R[ri+1]&&R[ri+1][0]<=c)ri++;let p=co?be(co,4+c*4,4):be(c8,c*8,8);for(let j=R[ri][1];j--&&x<n;x++){const s=r.S[x];s.o=p;s.n=fx||be(sz,12+x*4,4);s.k=!keys||keys.has(x+1);p+=s.n}}}
+     return r})}
+   else if(t==="moof"){const m=(await rd(o,n)).slice(8);for(const tf of boxes(m).filter(x=>x.t==="traf")){const h=kid(tf,"tfhd").b,fl=be(h,1,3),id=be(h,4,4),r=T.find(x=>x.id===id);if(!r)continue;const d={...(tx[id]||{d:0,s:0,f:0})};let p=8,base=o;if(fl&1){base=be(h,p,8);p+=8}if(fl&2)p+=4;if(fl&8){d.d=be(h,p,4);p+=4}if(fl&16){d.s=be(h,p,4);p+=4}if(fl&32)d.f=be(h,p,4);const dt=kid(tf,"tfdt");if(dt)r.dts=be(dt.b,4,dt.b[0]?8:4);let pos=base;
+     for(const x of boxes(tf.b).filter(x=>x.t==="trun")){const b=x.b,f=be(b,1,3),c=be(b,4,4);let q=8,first=null;if(f&1){pos=base+(be(b,q,4)|0);q+=4}if(f&4){first=be(b,q,4);q+=4}for(let i=0;i<c;i++){let sd=d.d,ss=d.s,sf=i===0&&first!=null?first:d.f,cc=0;if(f&0x100){sd=be(b,q,4);q+=4}if(f&0x200){ss=be(b,q,4);q+=4}if(f&0x400){sf=be(b,q,4);q+=4}if(f&0x800){cc=be(b,q,4)|0;q+=4}if(pos+ss<=file.size)r.S.push({t:r.dts,d:sd,c:cc,o:pos,n:ss,k:!(sf&0x10000)});r.dts+=sd;pos+=ss}}}}
+   o+=n}
+  if(!T)throw Error("mp4");T=T.filter(t=>t.S.length&&/vide|soun/.test(t.ty));if(!T.length)throw Error("mp4");
+  const v=T.find(t=>t.ty==="vide");
+  // Every track's clock, in seconds, starting where the first picture starts.
+  T.forEach(t=>{t.z0=t.mt/t.ts;t.p=s=>(s.t+s.c)/t.ts-t.z0});const zero=v&&!v.mt?Math.min(...v.S.map(v.p)):0;a=a||0;const full=Math.max(...T.map(t=>t.p(t.S.at(-1))+t.S.at(-1).d/t.ts))-zero;z=Math.min(z==null?1/0:z,full);const out=z-a;if(!(out>0))throw Error("empty");
+  for(const t of T){const A=a+zero,Z=z+zero;let i=0,j=t.S.length;while(j>1&&t.p(t.S[j-1])>=Z)j--;if(t===v){for(let q=0;q<j;q++)if(t.S[q].k&&t.p(t.S[q])<=A+1e-4)i=q}else while(i<j-1&&t.p(t.S[i+1])<=A)i++;t.U=t.S.slice(i,j);const b=t.U[0].t;t.U=t.U.map((s,q)=>({...s,t:s.t-b,d:q+1<t.U.length?Math.max(0,t.U[q+1].t-s.t):s.d}));t.edit=Math.max(0,Math.round((A+t.z0)*t.ts)-b);t.gap=Math.max(0,t.p(t.S[i])-A)}
+  // group into half-second runs, pictures and sound side by side
+  const ch=[];for(const t of T){let c=null;for(const s of t.U){if(!c||c.e!==s.o||s.t-c.t0>t.ts/2){c={tr:t,o:s.o,e:s.o,n:0,t0:s.t,at:s.t/t.ts};ch.push(c)}c.e+=s.n;c.n++}}ch.sort((x,y)=>x.at-y.at);const data=ch.reduce((s,c)=>s+c.e-c.o,0),big=data>4e9,MS=1000,tot=Math.round(out*MS);
+  const rle=(S,g)=>{const r=[];for(const s of S){const v=g(s);r.length&&r.at(-1)[1]===v?r.at(-1)[0]++:r.push([1,v])}return r},U32=x=>x<0?x+2**32:x;
+  const moov=base=>{let p=base;ch.forEach(c=>{c.p=p;p+=c.e-c.o});const M=cat(N(65536),N(0),N(0),N(0),N(65536),N(0),N(0),N(0),N(0x40000000));return X("moov",XF("mvhd",0,0,N(0),N(0),N(MS),N(tot),N(65536),N(256,2),N(0,10),M,N(0,24),N(T.length+1)),...T.map((t,i)=>{const md=t.U.at(-1).t+t.U.at(-1).d,C=ch.filter(c=>c.tr===t),tt=rle(t.U,s=>s.d),ct=rle(t.U,s=>s.c),sc=[];C.forEach((c,k)=>{if(!sc.length||sc.at(-1)[1]!==c.n)sc.push([k+1,c.n])});const gap=Math.round(t.gap*MS),ed=gap>1?[[gap,0xffffffff],[tot-gap,t.edit]]:[[tot,t.edit]];
+    return X("trak",XF("tkhd",0,3,N(0),N(0),N(i+1),N(0),N(tot),N(0,8),N(0,2),N(t===v?0:1,2),N(t===v?0:256,2),N(0,2),t.mx,t.wh),X("edts",XF("elst",0,0,N(ed.length),ed.map(e=>[N(e[0]),N(e[1]),N(65536)]))),X("mdia",XF("mdhd",0,0,N(0),N(0),N(t.ts),N(md),N(0x55c4,2),N(0,2)),t.hd.raw,X("minf",...t.minf,X("stbl",t.stsd,XF("stts",0,0,N(tt.length),tt.map(x=>[N(x[0]),N(x[1])])),ct.some(x=>x[1])?XF("ctts",ct.some(x=>x[1]<0)?1:0,0,N(ct.length),ct.map(x=>[N(x[0]),N(U32(x[1]))])):[],t===v?XF("stss",0,0,N(t.U.filter(s=>s.k).length),t.U.flatMap((s,i)=>s.k?[N(i+1)]:[])):[],XF("stsc",0,0,N(sc.length),sc.map(x=>[N(x[0]),N(x[1]),N(1)])),XF("stsz",0,0,N(0),N(t.U.length),t.U.map(s=>N(s.n))),XF(big?"co64":"stco",0,0,N(C.length),C.map(c=>N(c.p,big?8:4)))))))}))};
+  const ft=X("ftyp","isom",N(512),"isomiso2mp41"),mh=big?cat(N(1),"mdat",N(data+16,8)):cat(N(data+8),"mdat"),L=moov(0).length;return{blob:new Blob([ft,moov(ft.length+L+mh.length),mh,...ch.map(c=>file.slice(c.o,c.e))],{type:"video/mp4"}),dur:out}}
+ async function cut(file,a,z){const h=new Uint8Array(await file.slice(0,12).arrayBuffer());return be(h,0,4)===0x1a45dfa3?webm(file,a,z):String.fromCharCode(...h.subarray(4,8))==="ftyp"?mp4(file,a,z):Promise.reject(Error("type"))}
+ return{cut}})();
+
+const KEY="cbm-screen-recorder",DEF={mode:"both",mir:true,mic:true,sys:false,cd:3,ql:1080,fmt:"",bub:24,bx:.97,by:.95,camId:"",micId:""};let C={...DEF,...LS.get(KEY,{})};
+const MD=navigator.mediaDevices,canScreen=!!(MD&&MD.getDisplayMedia),canRec=typeof MediaRecorder!=="undefined"&&!!MD;
+const TYPES=canRec?[["mp4","MP4 (opens everywhere)",["video/mp4;codecs=avc1.640028,mp4a.40.2","video/mp4;codecs=avc1.42E01F,mp4a.40.2","video/mp4;codecs=avc1.4D0028,mp4a.40.2"]],["mp4x","MP4 (plays in Chrome, VLC and most editors)",["video/mp4;codecs=avc1.640028,opus","video/mp4;codecs=avc1,opus"]],["webm","WebM (plays in browsers and VLC)",["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"]],["mp4","MP4",["video/mp4"]]].map(([k,n,m])=>[k,n,m.find(x=>MediaRecorder.isTypeSupported(x))]).filter((x,i,a)=>x[2]&&a.findIndex(y=>y[0]===x[0])===i).filter((x,i,a)=>x[0]!=="mp4x"||!a.some(y=>y[0]==="mp4")):[];
+if(!TYPES.some(t=>t[0]===C.fmt))C.fmt=TYPES[0]?TYPES[0][0]:"";if(!canScreen)C.mode="cam";
+const save=()=>LS.set(KEY,C),mmss=s=>{s=Math.max(0,s);const h=s/3600|0,m=(s/60|0)%60,x=Math.floor(s%60);return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")},mmt=s=>mmss(s)+"."+Math.floor((s*10+.001)%10);
+const cv=$("#cv"),cx=cv.getContext("2d",{alpha:false}),pv=$("#pv");let st="idle",cam=null,mic=null,scr=null,ac=null,an=null,rec=null,clock=null,srcS=null,srcC=null,t0=0,acc=0,chunks=[],sess=null,cur=null,A=0,Z=0,tossed=false,track=null,wr=null;
+
+// ---- one live picture source. Uses raw frames when the browser allows it, so it keeps going while you're in another window.
+function source(tr){const o={w:0,h:0,f:null,stop(){o.dead=true;o.f&&o.f.close&&o.f.close();o.f=null;o.v&&(o.v.srcObject=null);o.r&&o.r.cancel().catch(()=>{})}};
+ if(typeof MediaStreamTrackProcessor!=="undefined"){o.cl=tr.clone();o.r=new MediaStreamTrackProcessor({track:o.cl,maxBufferSize:2}).readable.getReader();const s=o.stop;o.stop=()=>{s();o.cl.stop()};(async()=>{try{for(;;){const{value:v,done:d}=await o.r.read();if(d||o.dead){v&&v.close();break}o.f&&o.f.close();o.f=v;o.w=v.displayWidth;o.h=v.displayHeight}}catch(e){}})()}
+ else{const v=o.v=document.createElement("video");v.muted=true;v.playsInline=true;v.srcObject=new MediaStream([tr]);v.play().catch(()=>{});v.onresize=v.onloadedmetadata=()=>{o.w=v.videoWidth;o.h=v.videoHeight;o.f=v}}return o}
+const ready=async o=>{for(let i=0;i<100&&!o.f;i++)await new Promise(r=>setTimeout(r,50))};
+// A timer the browser doesn't slow down when this tab is in the background.
+function ticker(fn,ms){let w,i;try{const u=URL.createObjectURL(new Blob([`setInterval(()=>postMessage(0),${ms})`]));w=new Worker(u);w.onmessage=fn;w.onerror=()=>{if(!i)i=setInterval(fn,ms)}}catch(e){i=setInterval(fn,ms)}return()=>{w&&w.terminate();clearInterval(i)}}
+const bub=()=>{const d=Math.min(cv.width,cv.height*1.6)*C.bub/100,m=cv.height*.03;return{d,x:m+(cv.width-d-2*m)*C.bx,y:m+(cv.height-d-2*m)*C.by}};
+function cover(o,x,y,w,h){const k=Math.max(w/o.w,h/o.h),sw=w/k,sh=h/k;cx.save();if(C.mir){cx.translate(2*x+w,0);cx.scale(-1,1)}cx.drawImage(o.f,(o.w-sw)/2,(o.h-sh)/2,sw,sh,x,y,w,h);cx.restore()}
+function paint(){const W=cv.width,H=cv.height;cx.imageSmoothingQuality="high";if(C.mode==="cam"){if(srcC&&srcC.f)cover(srcC,0,0,W,H);return}
+ if(srcS&&srcS.f){const k=Math.min(W/srcS.w,H/srcS.h),w=srcS.w*k,h=srcS.h*k;cx.fillStyle="#000";if(w<W-1||h<H-1)cx.fillRect(0,0,W,H);cx.drawImage(srcS.f,(W-w)/2,(H-h)/2,w,h)}else if(!srcS){cx.fillStyle="#1a1a1c";cx.fillRect(0,0,W,H);cx.fillStyle="#aeaab0";cx.font=`600 ${H/22}px system-ui,sans-serif`;cx.textAlign="center";cx.fillText("Your screen goes here",W/2,H*.42)}
+ if(C.mode==="both"&&srcC&&srcC.f){const{d,x,y}=bub();cx.save();cx.beginPath();cx.arc(x+d/2,y+d/2,d/2,0,7);cx.clip();cover(srcC,x,y,d,d);cx.restore();cx.lineWidth=Math.max(3,d*.022);cx.strokeStyle="#fff";cx.beginPath();cx.arc(x+d/2,y+d/2,d/2,0,7);cx.stroke()}}
+function fitCanvas(o){const q=C.ql,w=o.w||1280,h=o.h||720,k=Math.min(1,q*16/9/Math.max(w,h),q/Math.min(w,h));cv.width=Math.round(w*k/2)*2;cv.height=Math.round(h*k/2)*2;$("#stage").style.aspectRatio=cv.width>=cv.height?cv.width+"/"+cv.height:"1/1"}
+
+const why=(e,w)=>e&&e.name==="NotAllowedError"?`Your browser blocked the ${w}. Click the icon next to the address bar, allow it, then try again.`:e&&e.name==="NotFoundError"?`No ${w} found on this device.`:e&&e.name==="NotReadableError"?`Another program is using the ${w}. Close it and try again.`:`The ${w} didn't start. Check that it's plugged in.`;
+const need=()=>C.mode!=="screen",halt=s=>s&&s.getTracks().forEach(t=>t.stop());let tok=0;
+async function setCam(){const my=++tok;srcC&&srcC.stop();srcC=null;halt(cam);cam=null;if(!need()||!canRec)return view();try{const v={width:{ideal:1280},height:{ideal:720}};if(C.camId)v.deviceId={ideal:C.camId};else v.facingMode="user";const s=await MD.getUserMedia({video:v});if(my!==tok)return halt(s);cam=s;srcC=source(s.getVideoTracks()[0]);await devices();await ready(srcC);if(my!==tok)return;if(st==="idle"){if(C.mode==="cam")fitCanvas(srcC);else{cv.width=1280;cv.height=720;$("#stage").style.aspectRatio="16/9"}}}catch(e){if(my===tok){camErr=why(e,"camera")}}view()}
+let camErr="",mtok=0;
+async function setMic(){const my=++mtok;halt(mic);mic=null;an=null;$("#lvl").style.width=0;if(!C.mic||!canRec)return;try{const s=await MD.getUserMedia({audio:{...(C.micId?{deviceId:{ideal:C.micId}}:{}),echoCancellation:true,noiseSuppression:true}});if(my!==mtok)return halt(s);mic=s;$("#micH").textContent="Say something. The bar should move.";await devices();ac=ac||new(window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(s).connect(an)}catch(e){$("#micH").textContent=why(e,"microphone")}}
+async function devices(){const d=await MD.enumerateDevices(),f=(s,k,id,n)=>{const l=d.filter(x=>x.kind===k&&x.deviceId);$(s).innerHTML=l.map((x,i)=>`<option value="${esc(x.deviceId)}">${esc(x.label||n+" "+(i+1))}</option>`).join("")||`<option value="">${n}</option>`;if(l.some(x=>x.deviceId===id))$(s).value=id};f("#camS","videoinput",C.camId,"Camera");f("#micS","audioinput",C.micId,"Microphone")}
+const buf=new Float32Array(1024);function loop(){if(st==="idle"||st==="done"){if(!cv.hidden&&st==="idle")paint()}if(an&&st!=="done"){an.getFloatTimeDomainData(buf);let m=0;for(const v of buf)m+=v*v;$("#lvl").style.width=Math.min(100,Math.sqrt(m/buf.length)*420)+"%"}requestAnimationFrame(loop)}
+
+async function start(){if(st!=="idle")return;if(!canRec||!TYPES.length)return toast("This browser can't record video. Use Chrome, Edge or Safari.");$("#go").disabled=true;let cancel=false;const off=()=>{$("#go").disabled=false};
+ if(ac&&ac.state==="suspended")ac.resume();
+ try{if(C.mode!=="cam"){try{scr=await MD.getDisplayMedia({video:{frameRate:{ideal:30}},audio:C.sys?{echoCancellation:false,noiseSuppression:false,autoGainControl:false}:false,...(C.sys?{systemAudio:"include"}:{}),selfBrowserSurface:"include"})}catch(e){off();scr=null;if(e.name!=="NotAllowedError")toast("Your browser couldn't share the screen. Try Chrome or Edge on a computer.");else toast("Nothing was shared, so nothing was recorded.",0,0,5000);return}}
+  if(need()&&!srcC){await setCam();if(!srcC){off();halt(scr);scr=null;return toast(camErr||"The camera didn't start")}}
+  if(C.mic&&!mic)await setMic();
+  if(scr){srcS=source(scr.getVideoTracks()[0]);await ready(srcS);scr.getVideoTracks()[0].addEventListener("ended",()=>{if(st==="rec"||st==="paused")stop();else if(st==="count")cancel=true});if(C.sys&&!scr.getAudioTracks().length)toast("Your browser didn't share any computer sound, so this will only have your voice.",0,0,6000)}
+  fitCanvas(scr?srcS:srcC);st="count";view();paint()
+ }catch(e){off();halt(scr);scr=null;srcS&&srcS.stop();srcS=null;st="idle";view();return toast("Something stopped the recording from starting. Try again.")}
+ off();const c=$("#count");const end0=scr&&scr.getVideoTracks()[0];const ui=ticker(paint,50);
+ for(let i=+C.cd;i>0&&!cancel;i--){c.hidden=false;c.textContent=i;document.title=i+"...";await new Promise(r=>setTimeout(r,1000));if(end0&&end0.readyState==="ended")cancel=true}c.hidden=true;ui();if(cancel)return reset();
+ begin()}
+function begin(){const tr=[];
+ if(typeof MediaStreamTrackGenerator!=="undefined"){track=new MediaStreamTrackGenerator({kind:"video"});wr=track.writable.getWriter()}else{track=cv.captureStream(30).getVideoTracks()[0];wr=null}tr.push(track);
+ const a=[mic,scr].filter(s=>s&&s.getAudioTracks().length);let mix=null;if(a.length){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();mix=ac.createMediaStreamDestination();a.forEach(s=>{const n=ac.createMediaStreamSource(new MediaStream(s.getAudioTracks()));n.connect(mix)});tr.push(mix.stream.getAudioTracks()[0])}
+ const ty=TYPES.find(t=>t[0]===C.fmt)||TYPES[0],px=cv.width*cv.height;rec=new MediaRecorder(new MediaStream(tr),{mimeType:ty[2],videoBitsPerSecond:px>1.2e6?8e6:4.5e6,audioBitsPerSecond:128e3,videoKeyFrameIntervalDuration:1000});
+ chunks=[];tossed=false;sess=uid();const my=sess,type=ty[2].split(";")[0];let n=0;DB.set("live",{id:my,type});rec.ondataavailable=e=>{if(e.data.size){chunks.push(e.data);if(!tossed)DB.set("part:"+my+":"+String(n++).padStart(7,"0"),e.data)}};
+ rec.onerror=()=>{toast("The recording hit a problem. Saving what we have.");stop()};rec.onstop=()=>finish(my,type);
+ const s0=performance.now();let busy=false,lastSec=-1;const frame=()=>{if(st!=="rec"&&st!=="paused")return;if(st==="rec"){paint();if(wr&&!busy){busy=true;const f=new VideoFrame(cv,{timestamp:Math.round((performance.now()-s0)*1e3)});wr.write(f).then(()=>busy=false,()=>{busy=false})}}const s=el()|0;if(s!==lastSec){lastSec=s;timeUI()}};
+ st="rec";acc=0;t0=performance.now();paint();rec.start(1000);frame();clock=ticker(frame,33);view()}
+const el=()=>(acc+(st==="rec"?performance.now()-t0:0))/1e3;
+function timeUI(){const t=mmss(el());$("#live").textContent=(st==="paused"?"Paused ":"")+t;$("#live").className=st==="paused"?"p":"";document.title=(st==="paused"?"Paused ":"REC ")+t;if(pip){pip.document.getElementById("t").textContent=$("#live").textContent;pip.document.getElementById("p").textContent=st==="paused"?"Resume":"Pause"}}
+function pause(){if(st==="rec"){acc+=performance.now()-t0;st="paused";rec.pause()}else if(st==="paused"){t0=performance.now();st="rec";rec.resume()}else return;$("#pause").textContent=st==="paused"?"Resume":"Pause";timeUI()}
+function stop(){if(st!=="rec"&&st!=="paused")return;acc=el()*1e3;st="saving";if(rec.state!=="inactive")rec.stop();clock&&clock();clock=null;view()}
+function cleanup(){clock&&clock();clock=null;srcS&&srcS.stop();srcS=null;halt(scr);scr=null;if(wr){wr.close().catch(()=>{});wr=null}track&&track.stop();track=null;pip&&pip.close();document.title="Screen Recorder"}
+async function dropParts(id){for(const k of(await DB.keys())||[])if(String(k).startsWith("part:"+id))await DB.del(k);await DB.del("live")}
+function reset(){cleanup();st="idle";pv.pause();pv.removeAttribute("src");pv.load();cur=null;view();setCam();setMic()}
+async function keepVideo(raw,name){let r={blob:raw,dur:0},ok=true;try{r=await VID.cut(raw)}catch(e){ok=false}if(!r.dur)r.dur=await new Promise(k=>{const v=document.createElement("video");v.onloadedmetadata=()=>k(Number.isFinite(v.duration)?v.duration:0);v.onerror=()=>k(0);v.src=URL.createObjectURL(raw)});const it={id:uid(),name,at:Date.now(),dur:r.dur,size:r.blob.size,type:r.blob.type||raw.type,ok};const s=await DB.set("rec:"+it.id,r.blob);it.blob=r.blob;it.saved=s;if(s){const l=await list();l.unshift({...it,blob:undefined});await DB.set("list",l)}return it}
+const list=async()=>(await DB.get("list"))||[];
+async function finish(id,type){cleanup();if(tossed){chunks=[];await dropParts(id);return reset()}const raw=new Blob(chunks,{type});chunks=[];if(!raw.size){await dropParts(id);toast("That was too short to save.");return reset()}const d=new Date(),it=await keepVideo(raw,"Recording "+d.toLocaleDateString(undefined,{month:"short",day:"numeric"})+", "+d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}));await dropParts(id);if(!it.saved)toast("This browser is out of room, so the video is only in this tab. Download it now.",0,0,12000);recs();open(it)}
+async function open(it){const b=it.blob||await DB.get("rec:"+it.id);if(!b)return toast("That recording is gone from this browser");halt(cam);halt(mic);srcC&&srcC.stop();srcC=null;cam=mic=an=null;tok++;mtok++;cur={...it,blob:b};A=0;Z=it.dur;pv.src&&URL.revokeObjectURL(pv.src);pv.src=URL.createObjectURL(b);st="done";$("#trH").textContent=it.ok===false?"This one can't be trimmed here, but you can download the whole video.":"Drag the two handles to cut off the start and the end. The original stays in your list."+(/webm/.test(it.type)?" In WebM files the start lands within about half a second of your mark.":"");view();trimUI();$("#stage").style.aspectRatio="16/9";pv.onloadedmetadata=()=>{if(pv.videoWidth>=pv.videoHeight)$("#stage").style.aspectRatio=pv.videoWidth+"/"+pv.videoHeight;if(!it.dur&&Number.isFinite(pv.duration)){cur.dur=Z=pv.duration;trimUI()}pv.currentTime=.01};scrollTo({top:0})}
+function trimUI(){const d=cur.dur||1,p=x=>x/d*100+"%";$("#hA").style.left=p(A);$("#hB").style.left=p(Z);const i=$(".trim .in");i.style.left=p(A);i.style.width=(Z-A)/d*100+"%";$("#tA").textContent=mmt(A);$("#tB").textContent=mmt(Z);$("#tL").textContent="Length "+mmt(Z-A);[["#hA",A],["#hB",Z]].forEach(([s,v])=>{const h=$(s);h.setAttribute("aria-valuemin",0);h.setAttribute("aria-valuemax",d.toFixed(1));h.setAttribute("aria-valuenow",v.toFixed(1));h.setAttribute("aria-valuetext",mmt(v))});head()}
+const head=()=>{if(cur)$(".trim .ph").style.left=Math.min(100,pv.currentTime/(cur.dur||1)*100)+"%"};const MIN=.5;
+const setA=v=>{A=Math.max(0,Math.min(v,Z-MIN));pv.currentTime=A;trimUI()},setB=v=>{Z=Math.min(cur.dur,Math.max(v,A+MIN));pv.currentTime=Math.max(A,Z-.05);trimUI()};
+[["#hA",setA,()=>A],["#hB",setB,()=>Z]].forEach(([s,f,g])=>{const h=$(s);h.onpointerdown=e=>{if(cur.ok===false)return;e.preventDefault();h.focus();h.setPointerCapture(e.pointerId);pv.pause();h.onpointermove=m=>{const r=$("#trim").getBoundingClientRect();f((m.clientX-r.left)/r.width*cur.dur)};h.onpointerup=h.onpointercancel=()=>h.onpointermove=null};h.onkeydown=e=>{const d={ArrowLeft:-.1,ArrowRight:.1,ArrowDown:-1,ArrowUp:1}[e.key];if(d&&cur.ok!==false){e.preventDefault();f(g()+d)}}});
+$("#trim").onpointerdown=e=>{if(e.target.closest("button"))return;const go=m=>{const r=$("#trim").getBoundingClientRect();pv.currentTime=Math.min(cur.dur,Math.max(0,(m.clientX-r.left)/r.width*cur.dur))};go(e);$("#trim").setPointerCapture(e.pointerId);$("#trim").onpointermove=go;$("#trim").onpointerup=$("#trim").onpointercancel=()=>$("#trim").onpointermove=null};
+$("#setA").onclick=()=>setA(pv.currentTime);$("#setB").onclick=()=>setB(pv.currentTime);
+pv.ontimeupdate=()=>{if(!cur)return;if(!pv.paused&&pv.currentTime>=Z-.02&&Z<cur.dur-.05){pv.pause();pv.currentTime=Z}head()};pv.onseeked=head;pv.onplay=pv.onpause=()=>$("#play").textContent=pv.paused?"Play":"Pause";
+const follow=()=>{if(st==="done"&&!pv.paused){head();pv.ontimeupdate()}setTimeout(follow,40)};follow();
+$("#play").onclick=()=>{if(!pv.paused)return pv.pause();if(pv.currentTime<A-.05||pv.currentTime>=Z-.1)pv.currentTime=A;pv.play()};
+const fileName=it=>it.name.replace(/[^\w\- ]+/g,"").replace(/\s+/g,"-").toLowerCase()+(/mp4/.test(it.type)?".mp4":".webm");
+$("#dl").onclick=async()=>{const full=A<.05&&Z>cur.dur-.05;if(full)return download(cur.blob,fileName(cur));const b=$("#dl");b.disabled=true;b.textContent="Cutting...";try{const r=await VID.cut(cur.blob,A,Z>cur.dur-.05?null:Z);download(r.blob,fileName({...cur,name:cur.name+" trimmed"}));toast("Trimmed video downloaded. "+mmt(r.dur)+" long.")}catch(e){toast("This video can't be trimmed here. Drag the handles back to the ends to download all of it.",0,0,7000)}b.disabled=false;b.textContent="Download video"};
+$("#again").onclick=reset;
+async function recs(){const l=await list();const b=$("#recs");if(!l.length){b.innerHTML='<p class="hint">Nothing yet. Your recordings show up here when you stop.</p>';return}b.replaceChildren(...l.map(it=>{const e=document.createElement("div");e.className="rc";e.innerHTML='<div><b></b><span class="hint"></span></div><button data-a="o">Open</button><button data-a="d">Download</button><button class="quiet" data-a="x">Delete</button>';$("b",e).textContent=it.name;$(".hint",e).textContent=`${mmss(it.dur)}, ${size(it.size)}, ${/mp4/.test(it.type)?"MP4":"WebM"}`;e.onclick=async v=>{const a=v.target.dataset.a;if(!a)return;if(a!=="d"&&st!=="idle"&&st!=="done")return toast("Stop the recording first");if(a==="o")open(it);if(a==="d"){const f=await DB.get("rec:"+it.id);f?download(f,fileName(it)):toast("That recording is gone from this browser")}if(a==="x"){if(!await ask("Delete this recording?",it.name+" will be gone from this browser. Files you downloaded stay.","Delete"))return;await DB.del("rec:"+it.id);await DB.set("list",(await list()).filter(x=>x.id!==it.id));if(cur&&cur.id===it.id)reset();recs()}};return e}))}
+
+function view(){const i=st==="idle",d=st==="done",r=st==="rec"||st==="paused",scrn=C.mode!=="cam";$("#cIdle").hidden=!(i||st==="count");$("#go").hidden=!i;$("#cRec").hidden=!r;$("#cDone").hidden=!d;$("#side").style.opacity=i?1:.45;$("#side").inert=!i;if(r||st==="count"){$("#side").inert=false}$("#stage").classList.toggle("cam",C.mode==="both"&&!d);
+ $("#live").hidden=!r;if(r){$("#pause").textContent=st==="paused"?"Resume":"Pause";timeUI();$("#float").hidden=typeof documentPictureInPicture==="undefined"}
+ pv.hidden=!d;const live=!d&&(r||st==="count"||(need()&&!!srcC));cv.hidden=!live;$("#msg").hidden=live||d;$("#msg").textContent=st==="saving"?"Saving your video...":!canRec?"This browser can't record. Open this page in Chrome, Edge or Safari.":need()?camErr&&!srcC?camErr:"Starting your camera...":"Press Start, then pick the window, tab or screen to record.";
+ $("#recH").textContent=scrn?"Go to the window you're showing. Recording keeps going behind it. Come back here to stop, or press Stop sharing in your browser's bar.":"Recording your camera. Don't lock your phone or switch apps.";
+ const lock=r||st==="count"||st==="saving";["#camS","#micS","#mic","#sys","#cd","#ql","#fmt"].forEach(s=>$(s).disabled=lock);$$("#mode button").forEach(b=>{b.disabled=lock||(!canScreen&&b.dataset.v!=="cam");b.setAttribute("aria-pressed",b.dataset.v===C.mode)});if(lock)$("#side").style.opacity=1;
+ $("#camW").hidden=!need();$("#bubW").hidden=C.mode!=="both";$("#micW").hidden=!C.mic;$("#sysW").hidden=$("#sysH").hidden=!scrn;if(!C.sys)$("#sysH").hidden=true}
+let pip=null;$("#float").onclick=async()=>{if(pip)return pip.close();try{pip=await documentPictureInPicture.requestWindow({width:330,height:150});const d=pip.document;d.body.innerHTML='<style>body{margin:0;background:#0e0e0f;color:#fff;font:700 17px system-ui,sans-serif;display:grid;gap:8px;padding:12px}div{display:flex;gap:8px}button{flex:1;font:inherit;min-height:48px;border-radius:6px;border:1.5px solid #fff;background:#151517;color:#fff;cursor:pointer}#s{background:#d4181f;border-color:#d4181f}#t{font-size:24px;font-variant-numeric:tabular-nums}</style><span id="t"></span><div><button id="s">Stop</button><button id="p">Pause</button></div>';d.getElementById("s").onclick=stop;d.getElementById("p").onclick=pause;pip.addEventListener("pagehide",()=>pip=null);timeUI();toast("These stay on top of other windows. They show up in the video if you share your whole screen.",0,0,6000)}catch(e){pip=null;toast("Your browser wouldn't open the floating buttons")}};
+$("#go").onclick=start;$("#stop").onclick=stop;$("#pause").onclick=pause;$("#toss").onclick=async()=>{const was=st;if(st==="rec")pause();if(await ask("Throw this recording away?","It can't be brought back.","Throw away")){if(st==="rec"||st==="paused"){tossed=true;stop()}}else if(was==="rec"&&st==="paused")pause()};
+$("#mode").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;C.mode=b.dataset.v;camErr="";save();setCam()};
+$("#camS").onchange=e=>{C.camId=e.target.value;save();setCam()};$("#micS").onchange=e=>{C.micId=e.target.value;save();setMic()};
+[["mic",()=>setMic()],["sys"],["mir"]].forEach(([k,f])=>$("#"+k).onchange=e=>{C[k]=e.target.checked;save();view();f&&f()});["cd","ql"].forEach(k=>$("#"+k).onchange=e=>{C[k]=+e.target.value;save();if(k==="ql"&&C.mode==="cam"&&srcC&&st==="idle")fitCanvas(srcC)});$("#fmt").onchange=e=>{C.fmt=e.target.value;save()};$("#bub").oninput=e=>{C.bub=+e.target.value;save()};
+cv.onpointerdown=e=>{if(C.mode!=="both")return;const r=cv.getBoundingClientRect(),k=Math.min(r.width/cv.width,r.height/cv.height),ox=(r.width-cv.width*k)/2,oy=(r.height-cv.height*k)/2,P=v=>[(v.clientX-r.left-ox)/k,(v.clientY-r.top-oy)/k],b=bub(),[x,y]=P(e);if(Math.hypot(x-b.x-b.d/2,y-b.y-b.d/2)>b.d/2*1.2)return;e.preventDefault();cv.setPointerCapture(e.pointerId);const m=cv.height*.03,cl=v=>Math.min(1,Math.max(0,v));cv.onpointermove=v=>{const[a,c]=P(v);C.bx=cl((b.x+a-x-m)/(cv.width-b.d-2*m));C.by=cl((b.y+c-y-m)/(cv.height-b.d-2*m))};cv.onpointerup=cv.onpointercancel=()=>{cv.onpointermove=null;save()}};
+$("#bVid").onclick=async()=>{if(st!=="idle"&&st!=="done")return toast("Stop the recording first");const f=(await pick("video/mp4,video/webm,.mp4,.webm,.m4v"))[0];if(!f)return;let r;try{r=await VID.cut(f)}catch(e){return toast("This tool can trim its own recordings and most MP4 or WebM files. That one won't open.",0,0,7000)}const it=await keepVideo(new File([f],f.name,{type:r.blob.type}),f.name.replace(/\.[^.]+$/,""));recs();open(it)};
+$("#bSave").onclick=()=>saveJSON({tool:"screen-recorder",...C,camId:"",micId:""},"screen-recorder-settings.json");
+$("#bOpen").onclick=async()=>{if(st!=="idle")return toast("Finish this recording first");const f=(await pick(".json,application/json"))[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.tool!=="screen-recorder")throw 0;const n=(v,a,b,d)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):d;C={...DEF,mode:canScreen&&["screen","both","cam"].includes(o.mode)?o.mode:canScreen?"both":"cam",mir:!!o.mir,mic:!!o.mic,sys:!!o.sys,cd:[0,3,5].includes(o.cd)?o.cd:3,ql:o.ql===720?720:1080,fmt:TYPES.some(t=>t[0]===o.fmt)?o.fmt:C.fmt,bub:n(o.bub,12,45,24),bx:n(o.bx,0,1,.97),by:n(o.by,0,1,.95)};save();form();setCam();setMic();toast("Settings opened")}catch(e){toast("That isn't a Screen Recorder settings file")}};
+addEventListener("beforeunload",e=>{if(st==="rec"||st==="paused"||st==="saving")e.preventDefault()});
+function form(){["mic","sys","mir"].forEach(k=>$("#"+k).checked=C[k]);["cd","ql","bub"].forEach(k=>$("#"+k).value=C[k]);$("#fmt").innerHTML=TYPES.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join("");$("#fmt").value=C.fmt;view()}
+(async()=>{if(!canScreen){$("#nope").hidden=false;$("#nopeT").textContent=/iPhone|iPad|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))?"Phones and tablets don't let web pages record the screen. You can still record yourself with Just me. For the screen, use the recorder that came with your phone.":"This browser doesn't let web pages record the screen. Use Chrome or Edge on a computer. Just me still works if you have a camera."}
+ form();loop();recs();setCam().then(setMic);
+ const l=await DB.get("live");if(l&&st==="idle"){const k=((await DB.keys())||[]).filter(x=>String(x).startsWith("part:"+l.id)).sort(),p=[];for(const x of k)p.push(await DB.get(x));if(p.length>1){const it=await keepVideo(new Blob(p,{type:l.type}),"Rescued recording");await recs();toast("The last recording got cut off. We saved what was there.","Open",()=>st==="idle"&&open(it),15000)}await dropParts(l.id)}})();
+</script>
+</body></html>

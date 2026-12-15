@@ -1,0 +1,16 @@
+MADE-UP SAMPLE. Not a real business.
+Deck for our meeting Tuesday Dec 22. Me (Ray), Jess, Marco. 10 minutes. I want a yes or no on raising window prices.
+
+Dalton Exterior Cleaning, Jan 1 to Nov 27 2026, from our sales file.
+184 jobs. 898.5 hours. $49,325 left after materials.
+
+Job, sold, price, materials, hours, left per job, left per hour
+Roof wash, 17, 650, 140, 5, 510, 102
+Pressure washing, 38, 420, 60, 4, 360, 90
+Gutter cleaning, 46, 180, 40, 2, 140, 70
+Holiday lights, 12, 900, 520, 9, 380, 42
+Window washing, 71, 260, 35, 6.5, 225, 35
+
+windows are killing us on time. thinking $325. Jess says people will complain.
+new quotes only, keep prices we already gave. try it on the next 10 quotes.
+hours in the file are our standard times, nobody timed them. marco should time 5 window jobs.
