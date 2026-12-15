@@ -216,8 +216,12 @@ class Checker:
         self.social = list(dict.fromkeys(h for p in pages for h in p.p.links if re.match(r"https?://(www\.)?(facebook|instagram|youtube|tiktok|linkedin|yelp|x|twitter|nextdoor)\.com/\w", h, re.I)))
         # services
         self.services = list(f.get("services") or []) or self._services()
+        listed = {u.rstrip("/").replace("://www.", "://") for u in self.s.sitemap_urls}
         for p in pages:
             p.kind = self._kind(p)
+            # A hidden page that isn't one people need to find (a landing page, a sample, a private page) was hidden on purpose.
+            if p.kind == "other" and p.url.rstrip("/").replace("://www.", "://") not in listed and self.hidden(p):
+                p.kind = "utility"
 
     def _services(self):
         head = re.compile(r"\b(services|what we do|what we offer|what we clean|our work|treatments|how we help|packages)\b", re.I)
@@ -260,7 +264,7 @@ class Checker:
             return "utility"
         if re.search(r"blog|news|article|post|/20\d\d/", path) or re.search(r'"@type"\s*:\s*"(?:Blog|News)?(?:Article|Posting)"', p.html):
             return "article"
-        for rx, k in ((r"about|our-story|team|meet", "about"), (r"contact|location|find-us", "contact"), (r"pric|rates|cost", "pricing"), (r"faq|question", "faq"), (r"review|testimonial", "reviews")):
+        for rx, k in ((r"about|our-story|\bteam\b|\bmeet\b", "about"), (r"contact|location|find-us", "contact"), (r"pric|rates|cost", "pricing"), (r"faq|question", "faq"), (r"review|testimonial", "reviews")):
             if re.search(rx, path) or re.match(rx.replace("-", " "), p.h1.lower()):
                 return k
         if re.search(r"/(our-)?services/?$|/(our-)?services\.\w+$|what-we-do", path):
@@ -587,6 +591,8 @@ class Checker:
         wrong, notes = [], []
         kind = ""
         for o, types, p in self.ld:
+            if p.kind == "utility" and len(self.ld) > 1:
+                continue
             kind = kind or sorted(types & (LB | ORG))[0]
             n = o.get("name")
             if isinstance(n, str) and n not in alltext and name_key(n) not in name_key(alltext):
