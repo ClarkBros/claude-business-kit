@@ -17,8 +17,8 @@ HIDES = {
     "egg": "egg eggs mayo mayonnaise meringue aioli hollandaise custard frittata omelet brioche".split() + ["egg noodle", "fresh pasta"],
     "wheat": "flour bread breadcrumbs panko pasta spaghetti penne macaroni noodles ramen udon couscous bulgur farro seitan semolina orzo cracker crackers pita naan bagel bun buns brioche baguette pie-crust roux malt beer teriyaki hoisin".split() + ["soy sauce", "flour tortilla", "cream of mushroom"],
     "gluten": "barley rye".split(),
-    "peanut": "peanut peanuts satay".split() + ["peanut butter", "mole sauce"],
-    "tree nut": "almond almonds walnut walnuts pecan pecans cashew cashews pistachio pistachios hazelnut hazelnuts macadamia pesto marzipan nutella praline frangipane granola".split() + ["pine nut", "pine nuts", "brazil nut", "mixed nuts"],
+    "peanut": "peanut peanuts groundnut groundnuts satay mole nut nuts".split() + ["peanut butter", "peanut oil", "mole sauce", "pad thai", "kung pao", "trail mix", "nut butter", "mixed nuts"],
+    "tree nut": "almond almonds walnut walnuts pecan pecans cashew cashews pistachio pistachios hazelnut hazelnuts macadamia pesto marzipan nutella praline frangipane granola".split() + ["pine nut", "pine nuts", "brazil nut", "mixed nuts", "nut", "nuts", "nut butter", "trail mix", "baklava", "nougat", "gianduja"],
     "fish": "salmon tuna cod tilapia anchovy anchovies halibut sardine sardines trout mahi pollock haddock bass catfish worcestershire caesar".split() + ["fish", "fish sauce"],
     "shellfish": "shrimp prawn prawns crab lobster clam clams mussel mussels oyster oysters scallop scallops squid calamari crawfish".split() + ["oyster sauce", "shrimp paste"],
     "soy": "soy tofu tempeh edamame miso tamari hoisin teriyaki soybean soybeans".split() + ["soy sauce"],
@@ -27,14 +27,17 @@ HIDES = {
     "beef": "beef steak brisket chuck veal".split(),
     "alcohol": "wine beer vodka rum sherry mirin brandy".split()}
 HIDES["gluten"] += HIDES["wheat"]
+# "No nuts" means both kinds. Only an exact "tree nuts" or "peanuts" narrows it.
+HIDES["nut"] = HIDES["tree nut"] + HIDES["peanut"]
 HIDES["meat"] = HIDES["pork"] + HIDES["beef"] + "chicken turkey lamb duck meatball meatballs".split() + ["chicken broth", "beef broth", "bone broth"]
 HIDES["animal"] = HIDES["meat"] + HIDES["milk"] + HIDES["egg"] + HIDES["fish"] + HIDES["shellfish"] + ["honey"]
-SAME = {"dairy": "milk", "lactose": "milk", "eggs": "egg", "nuts": "tree nut", "tree nuts": "tree nut", "peanuts": "peanut", "shell fish": "shellfish", "celiac": "gluten", "vegetarian": "meat", "vegan": "animal", "soya": "soy"}
+SAME = {"dairy": "milk", "lactose": "milk", "eggs": "egg", "nuts": "nut", "nut": "nut", "nut allergy": "nut", "tree nuts": "tree nut", "peanuts": "peanut", "shell fish": "shellfish", "celiac": "gluten", "vegetarian": "meat", "vegan": "animal", "soya": "soy"}
 # these sound like the food but aren't
 FINE = {"milk": ["coconut milk", "almond milk", "oat milk", "soy milk", "rice milk", "coconut cream", "peanut butter", "almond butter", "butternut", "butter beans", "butter lettuce", "cream of tartar", "creamed corn", "cocoa butter", "apple butter"],
         "egg": ["eggplant"], "tree nut": ["nutmeg", "butternut", "coconut", "doughnut", "water chestnut"], "peanut": [],
         "wheat": ["rice noodles", "rice flour", "corn flour", "almond flour", "corn pasta", "rice pasta", "buckwheat", "glass noodles", "chickpea pasta", "chickpea flour"], "fish": [], "shellfish": [], "soy": [], "sesame": []}
 FINE["gluten"] = FINE["wheat"]
+FINE["nut"] = FINE["tree nut"]
 FINE["animal"] = FINE["milk"] + FINE["egg"] + ["vegetable broth"]
 FINE["meat"] = ["beefsteak tomato", "vegetable broth", "steak seasoning"]
 # packaged foods where the label has to be read every time
@@ -64,6 +67,8 @@ def find(item, food):
 
 
 def covers(word, food):
+    if word == "nut":
+        return food in ("nut", "tree nut", "peanut")
     return {"dairy": "milk", "milk": "milk", "gluten": "gluten", "wheat": "wheat", "egg": "egg", "nut": "tree nut", "soy": "soy", "sesame": "sesame"}[word] == food or (word == "gluten" and food == "wheat")
 
 

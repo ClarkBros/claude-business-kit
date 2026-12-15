@@ -97,7 +97,7 @@ PANDORA|TIDAL|DEEZER|SIRIUS|SXM\*,Music or radio,,,Fun and streaming,personal,su
 XBOX|PLAYSTATION|NINTENDO|STEAM ?(GAMES|POWERED)|ROBLOX|EPIC GAMES|TWITCH|DISCORD,Games,,,Fun and streaming,personal,shop,,,"Account settings on the website, not just deleting the app."
 TINDER|BUMBLE|HINGE|MATCH\.COM|EHARMONY,Dating app,,,Fun and streaming,personal,sub,dating,,Cancel in the app store you bought it from.
 NYTIMES|NEW YORK TIMES|WSJ|WASHINGTON ?POST|ECONOMIST|THE ATHLETIC|D J\*,News subscription,,,Fun and streaming,personal,sub,news,,Often needs a chat or a call to cancel.
-HELLOFRESH|BLUE APRON|FACTOR75|CHEWY|BARKBOX|IPSY|FABFITFUN|STITCH FIX|DOLLAR SHAVE|HIMS|BUTCHERBOX,Box or refill subscription,,,Shopping,personal,sub,,,"Sign in, open billing or plan settings, cancel there."
+HELLOFRESH|BLUE APRON|FACTOR75|BARKBOX|IPSY|FABFITFUN|STITCH FIX|DOLLAR SHAVE|HIMS|BUTCHERBOX,Box or refill subscription,,,Shopping,personal,sub,,,"Sign in, open billing or plan settings, cancel there."
 DOORDASH.*DASHPASS|DASHPASS|UBER \*?ONE|INSTACART\+|WALMART\+|WMT PLUS|GRUBHUB\+,Delivery membership,,,Eating out,personal,sub,delivery membership,,"Sign in, open billing or plan settings, cancel there."
 EXPERIAN|CREDIT ?KARMA|TRANSUNION|EQUIFAX|MYFICO|IDENTITYGUARD|AURA\b,Credit monitoring,,,Software and tools,personal,sub,credit monitoring,,Often needs a phone call. Free weekly reports are at annualcreditreport.com.
 ANCESTRY|23ANDME|DUOLINGO|MASTERCLASS|SKILLSHARE|COURSERA|UDEMY,Learning or hobby subscription,,,Fun and streaming,personal,sub,,,"Sign in, open billing or plan settings, cancel there."
@@ -127,3 +127,4 @@ CVS|WALGREEN|RITE AID|PHARMACY|DENTAL|DENTIST|CLINIC|MEDICAL|HOSPITAL|DOCTOR|OPT
 DANCE|DAYCARE|CHILD|PRESCHOOL|KINDERCARE|TUTOR|KUMON|LITTLE LEAGUE|GYMNAST|SCHOOL|ACADEMY|SUMMER CAMP|TOYS?\b|CARTERS,Kids and family,,,Kids and family,personal,bill,,,
 PETSMART|PETCO|\bVET\b|VETERIN|ANIMAL HOSP|GROOMING,Pets,,,Kids and family,personal,shop,,,
 OLD NAVY|GAP US|KOHL|MACY|TJ ?MAXX|ROSS STORE|MARSHALLS|NORDSTROM|NIKE|SEPHORA|ULTA|BATH & BODY|BEST BUY|ETSY|EBAY|WAYFAIR|IKEA|SHEIN|TEMU|ZARA|H&M|HAIR|SALON|BARBER|NAIL,Shopping and personal care,,,Shopping,personal,shop,,,
+CHEWY,Chewy pet supplies,y,,Shopping,either,shop,,,"Sign in, open Autoship, cancel there if it is one."

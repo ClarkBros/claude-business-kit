@@ -57,3 +57,7 @@ Add it to `answers.csv` for this person, or to `decoder.csv` if it's true for ev
 - `one_company` is `y` when the name is one brand. Leave it blank for a type of place, like "Coffee and snacks".
 - `kind` is one of: `sub`, `bill` (fixed), `variable` (moves every month), `shop`, `habit` (coffee, fuel, parking, where repeats are normal), `ticket`, `person`, `check`, `atm`, `transfer`, `cardpay`, `deposit`, `fee`, `interest`, `tax`.
 - `job` is what it does, in two words. Two live subscriptions with the same job set off check 6.
+
+## Category names that count as must-pay
+
+Use these exact names when you add an answer or a decoder row, or the "how long could you go" number comes out wrong: Rent and space, Loans and leases, Insurance, Utilities, Phone and internet, Groceries, Fuel, Taxes and licenses. A truck or equipment loan goes under Loans and leases.

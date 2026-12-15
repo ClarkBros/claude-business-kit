@@ -78,7 +78,7 @@ It stops on: food they can't eat, raw meat sitting too long, leftovers older tha
 
 ### 5. Do the allergy check by hand too
 
-The script searches for words. It knows pesto has nuts and milk and that soy sauce has wheat. It can't know what's in a brand. So:
+The script searches for words. It knows pesto has nuts and milk and that soy sauce has wheat. It can't know what's in a brand. "No nuts" is checked as tree nuts and peanuts. If they only mean one kind, they have to say so. So:
 
 1. Read every ingredient yourself against every allergy.
 2. List the packaged things whose label has to be read. The script prints a start.

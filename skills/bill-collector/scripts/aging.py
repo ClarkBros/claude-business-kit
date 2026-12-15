@@ -22,7 +22,7 @@ from xlsxlite import Book  # noqa: E402
 
 # percent and flat fee (cents) the common card companies keep. Only used to spot a likely match.
 FEES = [(2.9, 30), (2.6, 10), (2.6, 15), (2.7, 5), (3.3, 30), (3.5, 15), (2.99, 49), (3.49, 49), (1.0, 0)]
-HOLD = r"disput|not happy|unhappy|complain|missed (?!call)|redo|damage|\bbroke\b|refund|lawyer|attorney|bankrupt|passed away|died|deceased"
+HOLD = r"disput|not happy|unhappy|complain|missed (?!call)|redo|damage|\bbroke\b|refund|lawyer|attorney|bankrupt|nicked|\bcut\b|\bhurt\b|injur|bleed|scratch|ruined|\bupset\b|\bangry\b|\bmad\b|wrong|problem|\bissue|not right|wants? a call|call (?:me|him|her|them) back|refus|won.t pay|passed away|died|deceased"
 SKIP = {"the", "and", "inc", "llc", "co", "company", "group", "family", "services", "of", "hoa", "from", "property",
         "properties", "auto", "check", "deposit", "transfer", "payment"}
 
@@ -81,11 +81,11 @@ def words(name):
 def read_invoices(path, terms, dayfirst):
     rows = table(path)
     h = rows[0]
-    ix = {"no": pick(h, "invoice", "invoice number", "number", "invoice #", "no"),
+    ix = {"no": pick(h, "invoice", "invoice number", "number", "invoice #", "no", "inv #", "inv#", "inv no", "inv"),
           "who": pick(h, "customer", "client", "name", "bill to"),
           "sent": pick(h, "invoice date", "sent", "date", "issued"), "due": pick(h, "due date", "due"),
           "amt": pick(h, "amount", "total", "balance"), "paid": pick(h, "paid", "paid so far", "amount paid"),
-          "email": pick(h, "email"), "phone": pick(h, "phone", "cell"), "notes": pick(h, "notes", "note", "comment")}
+          "email": pick(h, "email"), "phone": pick(h, "phone", "cell"), "notes": pick(h, "notes", "note", "comment", "memo", "comment", "remark", "description", "job")}
     for need in ("who", "amt"):
         if ix[need] is None:
             sys.exit("STOP: the invoice list needs a customer column and an amount column. Found: " + ", ".join(h))
@@ -111,9 +111,14 @@ def read_payments(paths, dayfirst):
     out = []
     for p in paths:
         rows = table(p)
+        # banks put the account name and number above the real heading row
+        for k, r in enumerate(rows[:12]):
+            if pick(r, "date") is not None and pick(r, "amount", "credit", "deposit", "gross") is not None and len([c for c in r if c.strip()]) >= 3:
+                rows = rows[k:]
+                break
         h = rows[0]
         d, a = pick(h, "date"), pick(h, "amount", "credit", "deposit", "gross")
-        s = pick(h, "description", "customer", "name", "payee", "memo", "from")
+        s = pick(h, "description", "customer", "name", "payee", "memo", "details", "narrative", "merchant", "from")
         if None in (d, a, s):
             sys.exit("STOP: %s needs date, description and amount columns. Found: %s" % (p, ", ".join(h)))
         for r in rows[1:]:
@@ -132,6 +137,7 @@ def match(invs, pays):
     """Best evidence first. Each payment is used once. Nothing here is marked paid, only 'check this'."""
     def say(inv, pay, level, why):
         inv["match"] = level
+        inv["in"] = min(pay["amt"], inv["left"])
         inv["hit"] = "%s %s from \"%s\". %s" % (pay["date"], usd(pay["amt"]), pay["desc"], why)
         pay["used"] = True
 
@@ -180,6 +186,8 @@ def plan(inv, late):
         return "FIX FIRST", "There is a problem on file. Call and settle that before asking for money."
     if late <= 0:
         return "NOT DUE", ("Due in %d days. " % -late if late else "Due today. ") + "Nothing to send yet."
+    if late >= 30 and re.search(r"\bno (?:reminders?|emails?|contact)\b|never (?:sent|reminded|emailed|contacted)|not (?:reminded|contacted)", inv["notes"].lower()):
+        return "EMAIL 2", "Nobody has reminded them yet, so don't open with the hard one. Say the bill may have been missed and ask for a pay date."
     if late < 15:
         return "EMAIL 1", "Friendly reminder. Most late bills are just forgotten."
     if late < 30:
@@ -246,7 +254,7 @@ def main():
     for label, lo, hi in buckets:
         g = [i["left"] for i in invs if lo <= i["late"] <= hi]
         print("  %-20s %2d  %s" % (label, len(g), usd(sum(g))))
-    chk = sum(i["left"] for i in invs if i["step"] == "CHECK FIRST")
+    chk = sum(i.get("in", i["left"]) for i in invs if i["step"] == "CHECK FIRST")
     print("May already be paid: %s" % usd(chk) if a.payments else
           "WARNING: no payments file, so nothing was checked against the bank. Ask for one before drafting emails.")
     for i in invs:

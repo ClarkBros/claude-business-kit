@@ -40,7 +40,11 @@ def read_calendar(text, start):
     for line in text.splitlines():
         if not line.strip():
             continue
-        m = re.match(r"\s*(?:[a-z]{3,9},?\s+)?(?:(\d{4})-(\d\d)-(\d\d)|([a-z]{3,9})\.?\s+(\d{1,2}))(?:,?\s*\d{4})?\s*:\s*(.*)", line, re.I)
+        m = re.match(r"\s*(?:[a-z]{3,9},?\s+)?(?:(\d{4})-(\d\d)-(\d\d)|([a-z]{3,9})\.?\s+(\d{1,2}))(?:,?\s*\d{4})?\s*(?::|\s-\s)\s*(.*)", line, re.I)
+        q = re.match(r"\s*(?:([a-z]{3,9})\.?,?\s+)?(\d{1,2})/(\d{1,2})(?:/\d{2,4})?\s*(?::|-|\s)\s*(.*)", line, re.I)
+        if not m and q and 1 <= int(q.group(2)) <= 12 and 1 <= int(q.group(3)) <= 31:      # Tues 12/22 - Amato 10 to noon
+            line = f"{(q.group(1) or '')[:3]} {MON[int(q.group(2)) - 1]} {q.group(3)}: {q.group(4)}".strip()
+            m = re.match(r"\s*(?:[a-z]{3},?\s+)?(?:(\d{4})-(\d\d)-(\d\d)|([a-z]{3})\s+(\d{1,2})):\s*(.*)", line, re.I)
         if not m:
             odd.append(line.strip()); continue
         if m.group(1):
@@ -60,6 +64,13 @@ def read_calendar(text, start):
             if re.match(r"all day", part.strip(), re.I):
                 ev.append((0, 1440, part.strip())); continue
             q = re.match(r"\s*(\d{1,2}(?::?\d{2})?\s*(?:am|pm|a|p)?)\s*(?:-|to|–)\s*(\d{1,2}(?::?\d{2})?\s*(?:am|pm|a|p)?)\b\s*(.*)", part, re.I)
+            T = r"(?:\d{1,2}(?::?\d{2})?\s*(?:am|pm|a|p)?|noon)"
+            if not q:                                                  # name first: "Amato 10 to noon", "kids soccer 9am"
+                z = re.match(rf"\s*(.*?)\s*\b({T})\s*(?:-|to|–)\s*({T})\s*$", part, re.I) or re.match(r"\s*(.*?)\s*\b(\d{1,2}(?::\d{2})?\s*(?:am|pm)|noon)()\s*$", part, re.I)
+                if z:
+                    x = clock(re.sub("noon", "12pm", z.group(2), flags=re.I)); y = clock(re.sub("noon", "12pm", z.group(3), flags=re.I), after=x) if z.group(3) else (x + 60 if x is not None else None)
+                    if x is not None and y is not None and y > x:
+                        ev.append((x, y, (z.group(1).strip() or "busy") + ("" if z.group(3) else " (no end time, so I blocked 1 hour)"))); continue
             a = clock(q.group(1)) if q else None
             b = clock(q.group(2), after=a) if a is not None else None
             if b is None or b <= a:
@@ -154,9 +165,13 @@ def page(p, free, used, total, out):
         o.append(f'<div class="tag">{e(p["label"])}</div>')
     o.append(f'<h1>{A:%B} {A.day} to {B:%B} {B.day}</h1><p class="sub">{e(p["business"])}. {hm(total)} open, {hm(used)} planned.</p>')
     o.append(f'<div class="one"><span class="sub">The one thing</span><b>{e(o1["do"])}</b><p>{e(o1["why"])}</p><p class="sub">Done means: {e(o1["done"])}</p></div>')
-    pct = min(100, 100 * g["have"] / g["need"])
+    known = isinstance(g.get("have"), (int, float)) and isinstance(g.get("need"), (int, float)) and g["need"]
+    pct = min(100, 100 * g["have"] / g["need"]) if known else 0
     u = "$" if g.get("money", True) else ""
-    o.append(f'<p><b>{e(g["text"])}</b> {u}{g["have"]:,} of {u}{g["need"]:,}. {u}{g["need"] - g["have"]:,} to go.</p><div class="bar" role="img" aria-label="{pct:.0f}% there"><i style="width:{pct:.0f}%"></i></div>' + "".join(f"<p>{e(x)}</p>" for x in g.get("math", [])))
+    if not known:
+        o.append(f'<p><b>{e(g.get("text") or "No goal number yet")}</b> Tell me the number and I can show how far off you are.</p>' + "".join(f"<p>{e(x)}</p>" for x in g.get("math", [])))
+    else:
+        o.append(f'<p><b>{e(g["text"])}</b> {u}{g["have"]:,} of {u}{g["need"]:,}. {u}{g["need"] - g["have"]:,} to go.</p><div class="bar" role="img" aria-label="{pct:.0f}% there"><i style="width:{pct:.0f}%"></i></div>' + "".join(f"<p>{e(x)}</p>" for x in g.get("math", [])))
     o.append("<h2>Top three each day</h2><div class=days>")
     for d in p["days"]:
         day = dt.date.fromisoformat(d["date"]); f = free.get(day)
@@ -166,7 +181,8 @@ def page(p, free, used, total, out):
     if p.get("heads_up"):
         o.append("<h2 class='pg'>These don't match</h2><ul>" + "".join(f"<li>{e(x)}</li>" for x in p["heads_up"]) + "</ul>")
     o.append(f'<h2{"" if p.get("heads_up") else " class=pg"}>What slipped</h2>' + '<div class="wrap"><table><tr><th>What</th><th>How long</th><th>Now what</th></tr>' + "".join(f'<tr><td>{e(x["what"])}</td><td>{e(x["age"])}</td><td>{e(x["now"])}</td></tr>' for x in p["slipped"]) + "</table></div>")
-    o.append('<h2>Numbers that moved</h2><div class="wrap"><table><tr><th>Number</th><th>Week before</th><th>This week</th><th>What it means</th></tr>' + "".join(f'<tr><td>{e(x["name"])}</td><td>{e(x["before"])}</td><td><b>{e(x["now"])}</b></td><td>{e(x["means"])}</td></tr>' for x in p["numbers"]) + "</table></div>")
+    if p.get("numbers"):
+        o.append('<h2>Numbers that moved</h2><div class="wrap"><table><tr><th>Number</th><th>Week before</th><th>This week</th><th>What it means</th></tr>' + "".join(f'<tr><td>{e(x["name"])}</td><td>{e(x["before"])}</td><td><b>{e(x["now"])}</b></td><td>{e(x["means"])}</td></tr>' for x in p["numbers"]) + "</table></div>")
     if p.get("leave"):
         o.append("<h2>Leave these alone this week</h2><ul>" + "".join(f"<li>{e(x)}</li>" for x in p["leave"]) + "</ul>")
     o.append('<h2 class="msgs">Who\'s waiting on you</h2>' + "".join(f'<div class="msg"><b>{e(w["who"])}</b>, answer by {e(w["by"])}<br>{e(w["wants"])}<q>{e(w["draft"])}</q></div>' for w in p["waiting"]))

@@ -138,5 +138,4 @@ Not counted, and say so: renewals (they may want them), interest (it only stops 
 - `references/decoder.csv`: billing names and what they really are. Add rows when you learn one.
 - `references/decoding.md`: how to work out a strange billing name.
 - `references/judgment.md`: what looks like a problem and isn't, dispute deadlines, and what to say.
-- `tests/`: made-up statements with answer keys. After any change to the scripts run `python3 tests/run_tests.py`, then `python3 tests/stress.py`.
 - `example/`: a made-up year for a made-up cleaning company, and the report it produced.

@@ -4,7 +4,7 @@ Give each waiting message points. Highest first. Show the reason, not the number
 
 | Points | What it is |
 |---|---|
-| +50 | A real deadline today |
+| +100 | A real deadline today. This always goes first |
 | +30 | A real deadline in the next two working days |
 | +30 | Says they want to book, buy or pay |
 | +30 | Unhappy customer, or something went wrong on a job |

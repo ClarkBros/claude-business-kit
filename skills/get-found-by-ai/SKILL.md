@@ -169,4 +169,3 @@ Without a file tool, print each fix in its own code block with its file name abo
 - `scripts/check_site.py`: the checker. `scripts/score_ai_test.py`: adds up the monthly test.
 - `references/checks-by-hand.md`, `claim-your-listings.md`, `ai-test.md`, `sources.md`
 - `example/`: a finished report and fixes for a made-up business.
-- `tests/run_test.py`: four made-up sites with known problems. Run it after changing a script.
