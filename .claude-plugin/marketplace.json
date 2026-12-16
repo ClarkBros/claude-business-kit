@@ -6,35 +6,35 @@
  },
  "metadata": {
   "description": "AI employees, app replacements and tools for running a business with Claude.",
-  "version": "1.0.0"
+  "version": "1.1.0"
  },
  "plugins": [
   {
    "name": "ai-employees",
-   "description": "20 AI employees for your business.",
+   "description": "20 AI employees for your business. Video editor, virtual assistant, SEO manager, paralegal and 16 more.",
    "source": "./",
    "strict": false,
    "skills": [
-    "./skills/inbox-assistant",
-    "./skills/receptionist",
-    "./skills/bookkeeper",
-    "./skills/bill-collector",
-    "./skills/proposal-writer",
-    "./skills/follow-up-rep",
-    "./skills/sales-coach",
-    "./skills/ad-writer",
-    "./skills/copywriter",
-    "./skills/web-designer",
+    "./skills/video-editor",
+    "./skills/script-writer",
+    "./skills/video-clipper",
+    "./skills/virtual-assistant",
     "./skills/seo-manager",
     "./skills/social-media-manager",
-    "./skills/video-scriptwriter",
+    "./skills/carousel-designer",
+    "./skills/copywriter",
+    "./skills/landing-page-designer",
+    "./skills/media-buyer",
     "./skills/email-marketer",
-    "./skills/recruiter",
-    "./skills/contract-reviewer",
-    "./skills/researcher",
-    "./skills/slide-designer",
+    "./skills/lead-researcher",
+    "./skills/market-researcher",
+    "./skills/software-developer",
+    "./skills/customer-service-rep",
+    "./skills/bookkeeper",
     "./skills/data-analyst",
-    "./skills/chief-of-staff"
+    "./skills/recruiter",
+    "./skills/paralegal",
+    "./skills/presentation-designer"
    ]
   },
   {
@@ -47,7 +47,7 @@
     "./skills/writing-fixer",
     "./skills/translator",
     "./skills/post-designer",
-    "./skills/slide-designer",
+    "./skills/presentation-designer",
     "./skills/trip-planner",
     "./skills/meal-planner",
     "./skills/resume-builder",

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{BASE}}/</loc></url>
+  <url><loc>{{BASE}}/our-story/</loc></url>
+  <url><loc>{{BASE}}/services/</loc></url>
+  <url><loc>{{BASE}}/services/monthly-bookkeeping/</loc></url>
+  <url><loc>{{BASE}}/services/catch-up-work/</loc></url>
+  <url><loc>{{BASE}}/services/payroll/</loc></url>
+  <url><loc>{{BASE}}/rates/</loc></url>
+  <url><loc>{{BASE}}/help/</loc></url>
+  <url><loc>{{BASE}}/contact/</loc></url>
+  <url><loc>{{BASE}}/blog/receipts/</loc></url>
+</urlset>

@@ -1,0 +1,8 @@
+Set up my 20 AI employees. Run these two commands:
+
+claude plugin marketplace add ClarkBros/claude-business-kit
+claude plugin install ai-employees@claude-business-kit
+
+Then open https://raw.githubusercontent.com/ClarkBros/claude-business-kit/main/shared/business.md and ask me those questions one at a time. Save my answers as business.md in this folder.
+
+When you're done, list all 20 and one thing I can say to each of them.

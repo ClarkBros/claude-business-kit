@@ -1,0 +1,26 @@
+/* Tall heavy capitals, whole slides of colour, a number so big it falls off the page */
+.s .hd{font-family:'Anton';font-weight:400;text-transform:uppercase;line-height:1.1;letter-spacing:.002em;text-wrap:wrap}
+.s .top{padding:56px 64px 0}
+.s .in{padding:34px 64px 0;position:relative}
+.s .ft{padding:26px 64px 54px}
+.s .tx{font-weight:500;border-top:10px solid currentColor;padding-top:28px;margin-top:20px}
+.s em{color:var(--pop)}
+.s.main em{--embg:var(--on-main);background:linear-gradient(transparent 19%,var(--embg) 19% 87%,transparent 87%);color:var(--main-ink);padding:0 .09em;margin:0 -.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.s .big-n{position:absolute;right:-26px;bottom:-190px;font:400 760px/1 'Anton';color:var(--ink);opacity:.09}
+.t-cover .in{padding-top:22px}.t-cover .tx{border:0;margin-top:6px;font-size:50px}
+.t-number .num{font-family:'Anton';color:var(--pop);white-space:nowrap}
+.t-number .hd.h2{font-size:82px}
+.t-list li{flex:1;max-height:270px;align-items:center;font:400 calc(var(--li)*1.35)/1.14 'Anton';text-transform:uppercase;padding:24px 0;border-top:6px solid currentColor;display:flex;gap:30px}
+.t-list li b{color:var(--pop);font-weight:400;min-width:calc(var(--li)*.9);font-size:1.6em;line-height:1}
+.t-list .hd{font-size:128px;margin-bottom:34px;line-height:1.08}
+.t-compare .in{padding:0;margin-top:30px}
+.t-compare .side{flex:1;min-height:0;padding:34px 64px;display:flex;flex-direction:column}
+.t-compare .b{background:var(--fill);color:var(--onfill)}
+.t-compare .lab{font-size:38px;font-weight:700;margin-bottom:8px}
+.t-compare .ft{background:var(--fill);color:var(--onfill)}
+.t-quote .tx,.t-payoff .tx{font-size:52px}
+.t-photo .pic{flex:1;min-height:0;margin:0 -64px}.t-photo .fit{flex:none;height:300px;margin-top:28px}.t-photo .tx{border:0;padding:0;margin-top:8px}
+.t-cta .go{background:var(--fill);color:var(--onfill);font:400 84px/1.1 'Anton';text-transform:uppercase;padding:34px 44px;margin-top:34px;align-self:flex-start}
+.t-cta .tx{border:0;padding:0}
+/* a pale brand colour can't be read as letters on a light page, so it goes behind the word */
+.s.light.weak em{--embg:var(--main);background:linear-gradient(transparent 19%,var(--embg) 19% 87%,transparent 87%);color:var(--dark);padding:0 .09em;margin:0 -.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}

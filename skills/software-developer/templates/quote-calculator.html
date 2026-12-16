@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote calculator</title>
+<style>
+:root{--accent:#e4572e;--on-accent:#101010;--accent-words:#b23a15;--ink:#141414;--soft:#5c5c5c;--line:#141414;--hair:#d6d6d6;--paper:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.45 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent-words);outline-offset:3px}
+.in{width:min(1200px,100% - 40px);margin-inline:auto}
+header{border-bottom:3px solid var(--line)}
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding:12px 0}
+#shopname{font-weight:800;font-size:1.25rem;margin-right:auto;letter-spacing:-.01em}
+nav{display:flex;gap:22px}
+nav a{min-height:44px;display:flex;align-items:center;color:inherit;font-weight:600;text-decoration:none;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--accent)}
+.strip{background:#fff3c4;padding:12px 20px;text-align:center;font-weight:600}
+h1{font-weight:800;font-size:clamp(2rem,5vw,3.1rem);line-height:1.04;letter-spacing:-.03em;padding:36px 0 22px;text-wrap:balance}
+h2{font-weight:800;font-size:1.45rem;letter-spacing:-.015em}
+.btn{min-height:52px;padding:8px 22px;border:2px solid var(--line);background:transparent;font-weight:700;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:hover{box-shadow:inset 0 -4px 0 currentColor}
+.small{font-size:1rem;color:var(--soft)}
+input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),select,textarea{width:100%;min-height:52px;border:2px solid #767676;border-radius:4px;background:#fff;padding:8px 12px}
+label{font-weight:600}
+
+/* the working side and the paper side */
+.desk{display:grid;gap:44px;padding-bottom:140px}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center;padding:18px 0;border-top:1px solid var(--hair)}
+.line:first-of-type{border-top:3px solid var(--line)}
+.line .what{font-weight:700;font-size:1.2rem}
+.step{display:flex;align-items:stretch;border:2px solid var(--line);border-radius:4px;overflow:hidden}
+.step button{width:50px;min-height:50px;border:0;background:#fff;font-weight:700;font-size:1.5rem;line-height:1}
+.step button:hover{background:var(--accent);color:var(--on-accent)}
+.step input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]){width:76px;min-height:50px;border:0;border-inline:2px solid var(--line);border-radius:0;text-align:center;font-weight:700;font-size:1.2rem;padding:0}
+.on .what::before{content:"";display:inline-block;width:12px;height:12px;background:var(--accent);margin-right:10px}
+fieldset{border:0;margin:34px 0 0;padding:0;min-width:0}
+legend{font-weight:800;font-size:1.45rem;letter-spacing:-.015em;padding:0 0 12px}
+.picks{display:flex;flex-wrap:wrap;gap:10px}
+.picks label{border:2px solid #767676;border-radius:4px;min-height:52px;padding:8px 16px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.picks label:has(:checked){border-color:var(--line);box-shadow:inset 0 0 0 2px var(--line)}
+.picks input{width:20px;height:20px;accent-color:var(--ink);margin:0}
+.picks span span{font-weight:400;color:var(--soft)}
+.who{display:grid;gap:16px;margin-top:34px}
+.who label{display:grid;gap:6px}
+
+.paper{background:var(--ink);color:#fff;padding:28px 26px 26px;border-radius:4px}
+.paper h2{font-size:1.15rem;font-weight:600}
+.total{font-weight:800;font-size:clamp(4rem,16vw,6.6rem);line-height:.95;letter-spacing:-.055em;padding:10px 0 18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.total.long{font-size:clamp(3rem,11vw,4.4rem)}
+.rows{list-style:none;border-top:2px solid #fff}
+.rows li{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #4a4a4a;font-variant-numeric:tabular-nums}
+.rows li span:last-child{white-space:nowrap;font-weight:700}
+.paper .small{color:#c9c9c9;margin-top:14px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.acts .main{grid-column:1/-1}
+.paper .btn:not(.main){border-color:#fff}
+#forwho,.q,.rows li span:first-child,#printed{overflow-wrap:anywhere;min-width:0}
+.q>*{min-width:0}
+.bar{position:fixed;inset:auto 0 0;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));z-index:3}
+.bar b{font-size:1.9rem;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+.q{display:grid;gap:6px 20px;padding:20px 0;border-top:1px solid var(--hair)}
+.q:first-child{border-top:3px solid var(--line)}
+.q h3{font-size:1.3rem;font-weight:800}
+.q .amt{font-weight:800;font-size:1.7rem;letter-spacing:-.03em}
+.q .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.q select{width:auto;min-width:140px}
+.empty{border:3px solid var(--line);padding:34px 26px;border-radius:4px;max-width:620px}
+.empty p{margin:8px 0 18px}
+
+.set{display:grid;gap:14px;padding:0 0 34px;max-width:920px}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 0;border-top:1px solid var(--hair);align-items:end}
+.prow label{display:grid;gap:5px;font-size:1rem}
+.prow .wide{grid-column:1/-1}
+input[type=color]{width:100%;height:52px;border:2px solid #767676;border-radius:4px;background:#fff;padding:4px}
+.link{background:none;border:0;min-height:44px;padding:0 4px;font-weight:700;text-decoration:underline;text-underline-offset:4px;justify-self:start}
+footer{border-top:3px solid var(--line);padding:26px 0 120px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
+footer p{flex:1 1 260px}
+.file{position:relative;cursor:pointer}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.file:focus-within{outline:3px solid var(--accent-words);outline-offset:3px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#fff;border:3px solid var(--line);border-radius:4px;padding:8px 18px;min-height:56px;display:flex;align-items:center;gap:16px;font-weight:600;z-index:9;width:max-content;max-width:calc(100% - 32px)}
+#toast button{min-height:44px;border:0;background:none;font-weight:800;text-decoration:underline;color:var(--accent-words)}
+#printed{display:none}
+@media(min-width:960px){
+  .desk{grid-template-columns:1fr 430px;gap:64px;align-items:start;padding-bottom:80px}
+  .paper{position:sticky;top:24px}
+  .bar{display:none}
+  .who{grid-template-columns:1fr 1fr}.who .wide{grid-column:1/-1}
+  .q{grid-template-columns:1fr auto;align-items:center}
+  .q .btns{grid-column:1/-1}
+  .prow{grid-template-columns:2fr 1fr 1fr auto}.prow .wide{grid-column:auto}
+  footer{padding-bottom:50px}#toast{bottom:28px}
+}
+@media print{
+  body>*:not(#printed){display:none!important}
+  #printed{display:block;font-size:12pt;color:#000}
+  #printed h1{font-size:26pt;padding:0 0 4pt}
+  #printed table{width:100%;border-collapse:collapse;margin:18pt 0}
+  #printed td{padding:7pt 0;border-bottom:1px solid #999}
+  #printed td:last-child{text-align:right;white-space:nowrap}
+  #printed tr:last-child td{font-weight:800;font-size:17pt;border-bottom:0;border-top:2px solid #000}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="in"><span id="shopname"></span>
+  <nav aria-label="Pages"><a href="#quote" data-go="quote">Quote</a><a href="#saved" data-go="saved">Saved</a><a href="#prices" data-go="prices">Prices</a></nav></div></header>
+<div class="strip" id="sample" hidden>These are sample prices. Put yours in under Prices.</div>
+<div class="strip" id="nosave" role="alert" hidden>This browser isn't saving. Save a backup before you close this page.</div>
+
+<main class="in">
+  <section data-view="quote">
+    <h1>What are we pricing?</h1>
+    <div class="desk">
+      <div>
+        <div id="services"></div>
+        <div id="choices"></div>
+        <fieldset id="extrabox"><legend>Anything extra?</legend><div class="picks" id="extras"></div></fieldset>
+        <div class="who">
+          <h2 class="wide">Who is it for?</h2>
+          <label>Name<input id="cname" autocomplete="off" maxlength="80"></label>
+          <label>Phone or email<input id="creach" autocomplete="off" maxlength="120"></label>
+          <label class="wide">Note on the quote<textarea id="cnote" rows="2" maxlength="600"></textarea></label>
+          <label>Take off (a discount)<input id="off" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        </div>
+      </div>
+      <aside class="paper" id="paper" aria-label="The quote">
+        <h2 id="forwho">Quote</h2>
+        <div class="total" id="total" aria-live="polite"></div>
+        <ul class="rows" id="rows"></ul>
+        <p class="small" id="terms"></p>
+        <div class="acts">
+          <button class="btn main" id="copyq" type="button">Copy as a message</button>
+          <button class="btn" id="saveq" type="button">Save quote</button>
+          <button class="btn" id="printq" type="button">Print or PDF</button>
+          <button class="btn" id="clearq" type="button" style="grid-column:1/-1">Start over</button>
+        </div>
+      </aside>
+    </div>
+    <div class="bar"><b id="bartotal"></b><a class="btn main" href="#paper" id="see">See quote</a></div>
+  </section>
+
+  <section data-view="saved" hidden>
+    <h1>Saved quotes</h1>
+    <p class="small" id="score" style="padding-bottom:20px"></p>
+    <div id="list"></div>
+  </section>
+
+  <section data-view="prices" hidden>
+    <h1>Your prices</h1>
+    <div class="set" id="shopset"></div>
+    <h2>What you charge for</h2><div class="set" id="svcset"></div>
+    <h2>Things that change the price</h2><p class="small" style="padding:6px 0 10px">1 means no change. 1.4 means 40 percent more.</p><div class="set" id="choset"></div>
+    <h2>Extras</h2><div class="set" id="extset"></div>
+  </section>
+</main>
+
+<footer><div class="in"><p class="small">Saved on this device only, in this browser. <span id="backupnote"></span></p>
+  <button class="btn" id="backup" type="button">Save a backup</button>
+  <label class="btn file">Bring back a backup<input type="file" id="restore" accept=".json,application/json"></label>
+</div></footer>
+<div id="toast" role="status" hidden></div>
+<div id="printed"></div>
+
+<script>
+/* ===== CHANGE THIS PART ===== */
+const KEY = "quote-calculator";        /* a short name with no spaces. Use a different one for every app you make */
+const TITLE = "Quotes";
+const PAGE = "#ffffff";
+const START = {
+  shop: { name: "Dalton Exterior Cleaning", phone: "", accent: "#e4572e", sample: true, money: "USD", minimum: 150, tax: 0, days: 14, terms: "Final price is checked on site before any work starts." },
+  services: [
+    { id: "win", name: "Windows, outside", unit: "window", price: 8 },
+    { id: "gut", name: "Gutters cleaned", unit: "foot", price: 1.25 },
+    { id: "roof", name: "Roof washed", unit: "square foot", price: 0.35 },
+    { id: "drive", name: "Driveway washed", unit: "square foot", price: 0.2 }
+  ],
+  choices: [{ id: "h", name: "How tall is the building?", options: [{ name: "One story", times: 1 }, { name: "Two stories", times: 1.4 }, { name: "Three stories", times: 1.9 }] }],
+  extras: [{ id: "scr", name: "Wash the screens", kind: "flat", price: 40 }, { id: "rush", name: "This week", kind: "percent", price: 15 }],
+  quotes: [], next: 1
+};
+/* ===== END ===== */
+const good = d => !!d && typeof d === "object" && !!d.shop && Array.isArray(d.services) && Array.isArray(d.quotes) && Array.isArray(d.choices) && Array.isArray(d.extras);
+/* ---------- small helpers, the same in every template ---------- */
+const $ = id => document.getElementById(id);
+/* builds page parts. Words people typed always go in as plain text, never as code */
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k === "class") n.className = v;
+    else if (k === "value") n.value = v;
+    else if (k === "checked") n.checked = true;
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  n.append(...kids.flat().filter(k => k !== null && k !== undefined && k !== false));
+  return n;
+}
+const newId = () => Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 6);
+const today = (add = 0) => { const d = new Date(); d.setDate(d.getDate() + add); return isoDay(d); };
+const isoDay = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const dayFrom = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+const niceDay = iso => dayFrom(iso).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+
+let data = load();
+function load() {
+  const fresh = JSON.parse(JSON.stringify(START));
+  try { const got = JSON.parse(localStorage.getItem(KEY)); return good(got) ? { ...fresh, ...got } : fresh; } catch (e) { return fresh; }
+}
+function save(changed = true) {
+  if (changed) data.sinceBackup = (data.sinceBackup || 0) + 1;
+  try { localStorage.setItem(KEY, JSON.stringify(data)); $("nosave").hidden = true; } catch (e) { $("nosave").hidden = false; }
+  backupNote();
+}
+/* the same file open in two tabs stays in step */
+addEventListener("storage", e => { if (e.key === KEY) { data = load(); paint(); draw(); } });
+
+let toastTimer;
+function toast(words, undo) {
+  const t = $("toast"); t.replaceChildren(el("span", {}, words));
+  if (undo) t.append(el("button", { type: "button", onclick: () => { undo(); t.hidden = true; } }, "Undo"));
+  t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, undo ? 9000 : 3500);
+}
+function download(name, text, type) {
+  const a = el("a", { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const t = el("textarea", { "aria-label": "Text to copy" }); t.value = text; document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove(); if (!ok) return toast("Couldn't copy. Select the words and copy them yourself."); }
+  toast(done);
+}
+function backup() {
+  data.sinceBackup = 0; data.lastBackup = today(); save(false);
+  download(KEY + "-backup-" + today() + ".json", JSON.stringify(data, null, 1), "application/json"); toast("Backup saved to your downloads.");
+}
+function restore(file) {
+  if (!file) return;
+  file.text().then(t => {
+    let got; try { got = JSON.parse(t); } catch (e) { return toast("That isn't a backup file from here. Nothing changed."); }
+    if (!good(got)) return toast("That isn't a backup file from here. Nothing changed.");
+    const before = data; data = { ...JSON.parse(JSON.stringify(START)), ...got }; save(false); paint(); draw();
+    toast("Backup is back.", () => { data = before; save(false); paint(); draw(); });
+  });
+}
+function backupNote() {
+  const n = data.sinceBackup || 0;
+  $("backupnote").textContent = (data.lastBackup ? "Last backup " + niceDay(data.lastBackup) + ". " : "No backup yet. ") + (n ? n + (n === 1 ? " change" : " changes") + " since." : "Nothing new since.");
+}
+/* one accent colour. Words on it, and words in it, are adjusted until they are easy to read */
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const lum = c => { const v = c.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+const gap = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+function paint() {
+  const c = /^#[0-9a-f]{6}$/i.test(data.shop.accent) ? data.shop.accent : START.shop.accent, a = rgb(c), page = rgb(PAGE), to = lum(page) > .5 ? 0 : 255;
+  let w = a, i = 0; while (gap(w, page) < 4.6 && i++ < 40) w = w.map(x => Math.round(x + (to - x) * .08));
+  const s = document.documentElement.style;
+  s.setProperty("--accent", c); s.setProperty("--on-accent", gap(a, [255, 255, 255]) >= gap(a, [16, 16, 16]) ? "#ffffff" : "#101010"); s.setProperty("--accent-words", "rgb(" + w.join() + ")");
+  $("shopname").textContent = data.shop.name; document.title = TITLE + " | " + data.shop.name; $("sample").hidden = !data.shop.sample;
+}
+function go(view) {
+  if (!document.querySelector(`[data-view="${view}"]`)) view = document.querySelector("[data-view]").dataset.view;
+  document.querySelectorAll("[data-view]").forEach(v => { v.hidden = v.dataset.view !== view; });
+  document.querySelectorAll("[data-go]").forEach(b => b.dataset.go === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+}
+addEventListener("hashchange", () => { go(location.hash.slice(1)); scrollTo(0, 0); });
+$("backup").onclick = backup;
+$("restore").onchange = e => { restore(e.target.files[0]); e.target.value = ""; };
+
+/* ---------- the math, done in cents so it never drifts ---------- */
+let now = blank();
+function blank() { return { qty: {}, pick: {}, extra: {}, name: "", reach: "", note: "", off: "" }; }
+const num = v => { const n = parseFloat(String(v).replace(/[^\d.]/g, "")); return Number.isFinite(n) && n > 0 ? n : 0; };
+const money = c => { const o = { style: "currency", currency: data.shop.money || "USD", minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }; try { return new Intl.NumberFormat(undefined, o).format(c / 100); } catch (e) { return "$" + (c / 100).toFixed(2); } };
+const plural = (n, u) => n === 1 ? u : u === "foot" ? "feet" : u.endsWith(" foot") ? u.replace(/foot$/, "feet") : /(s|x|ch|sh)$/.test(u) ? u + "es" : u + "s";
+function work(q) {
+  const rows = []; let sub = 0;
+  for (const s of data.services) { const n = num(q.qty[s.id]); if (!n) continue; const c = Math.round(n * s.price * 100); sub += c; rows.push([`${s.name}, ${n.toLocaleString()} ${plural(n, s.unit)}`, c]); }
+  if (!rows.length) return { rows, total: 0 };
+  for (const ch of data.choices) { const o = ch.options[q.pick[ch.id] || 0]; if (o && o.times !== 1) { const c = Math.round(sub * (o.times - 1)); sub += c; rows.push([o.name, c]); } }
+  const base = sub;
+  for (const x of data.extras) if (q.extra[x.id]) { const c = x.kind === "percent" ? Math.round(base * x.price / 100) : Math.round(x.price * 100); sub += c; rows.push([x.kind === "percent" ? `${x.name}, ${x.price}%` : x.name, c]); }
+  const min = Math.round(num(data.shop.minimum) * 100);
+  if (sub < min) { rows.push([`Smallest job is ${money(min)}`, min - sub]); sub = min; }
+  const off = Math.min(sub, Math.round(num(q.off) * 100)); if (off) { rows.push(["Discount", -off]); sub -= off; }
+  const tax = Math.round(sub * num(data.shop.tax) / 100); if (tax) { rows.push([`Tax, ${data.shop.tax}%`, tax]); sub += tax; }
+  return { rows, total: sub };
+}
+const termsLine = (from = today()) => { const d = dayFrom(from); d.setDate(d.getDate() + (num(data.shop.days) || 14)); return `Good until ${niceDay(isoDay(d))}. ${data.shop.terms || ""}`.trim(); };
+const asText = (q, w, from) => [`Quote from ${data.shop.name}`, q.name ? `For ${q.name}` : "", "", ...w.rows.map(r => `${r[0]}: ${money(r[1])}`), "", `Total: ${money(w.total)}`, "", q.note, termsLine(from), data.shop.phone ? `Questions? ${data.shop.phone}` : ""].filter((l, i, a) => l || (a[i - 1] && i)).join("\n").trim();
+
+/* ---------- quote page ---------- */
+function drawInputs() {
+  $("services").replaceChildren(...data.services.map(s => {
+    const i = el("input", { inputmode: "decimal", "aria-label": `${s.name}, how many ${plural(2, s.unit)}`, value: now.qty[s.id] || "", placeholder: "0", autocomplete: "off" });
+    const jump = /foot/.test(s.unit) ? (s.price < 1 ? 100 : 10) : 1;
+    const row = el("div", { class: "line" }, el("div", {}, el("div", { class: "what" }, s.name), el("div", { class: "small" }, `${money(Math.round(s.price * 100))} a ${s.unit}`)),
+      el("div", { class: "step" }, el("button", { type: "button", "aria-label": `Less: ${s.name}`, onclick: () => set(Math.max(0, num(i.value) - jump)) }, "−"), i, el("button", { type: "button", "aria-label": `More: ${s.name}`, onclick: () => set(num(i.value) + jump) }, "+")));
+    const mark = () => row.classList.toggle("on", num(i.value) > 0);
+    const set = v => { i.value = v || ""; now.qty[s.id] = v; mark(); drawTotal(); };
+    i.oninput = () => { now.qty[s.id] = i.value; mark(); drawTotal(); }; mark();
+    return row;
+  }));
+  $("choices").replaceChildren(...data.choices.map(c => el("fieldset", {}, el("legend", {}, c.name), el("div", { class: "picks" }, c.options.map((o, i) =>
+    el("label", {}, el("input", { type: "radio", name: "c" + c.id, checked: (now.pick[c.id] || 0) === i, onchange: () => { now.pick[c.id] = i; drawTotal(); } }), o.name))))));
+  $("extrabox").hidden = !data.extras.length;
+  $("extras").replaceChildren(...data.extras.map(x => el("label", {}, el("input", { type: "checkbox", checked: !!now.extra[x.id], onchange: e => { now.extra[x.id] = e.target.checked; drawTotal(); } }),
+    el("span", {}, x.name + " ", el("span", {}, x.kind === "percent" ? `+${x.price}%` : `+${money(Math.round(x.price * 100))}`)))));
+  for (const [id, k] of [["cname", "name"], ["creach", "reach"], ["cnote", "note"], ["off", "off"]]) { $(id).value = now[k]; $(id).oninput = e => { now[k] = e.target.value; drawTotal(); }; }
+}
+function drawTotal() {
+  const w = work(now), t = money(w.total);
+  $("total").textContent = t; $("total").classList.toggle("long", t.length > 6); $("bartotal").textContent = t;
+  $("forwho").textContent = now.name ? `Quote for ${now.name}` : "Quote";
+  $("rows").replaceChildren(...(w.rows.length ? w.rows.map(r => el("li", {}, el("span", {}, r[0]), el("span", {}, money(r[1])))) : [el("li", {}, "Add something and the price shows here.")]));
+  $("terms").textContent = w.rows.length ? termsLine() : "";
+}
+const need = () => { if (work(now).rows.length) return true; toast("Add at least one thing first."); $("services").querySelector("input")?.focus(); return false; };
+$("copyq").onclick = () => need() && copy(asText(now, work(now)), "Copied. Paste it into a text or email.");
+$("printq").onclick = () => {
+  if (!need()) return; const w = work(now);
+  $("printed").replaceChildren(el("h1", {}, data.shop.name), el("p", {}, `Quote${now.name ? " for " + now.name : ""}, ${niceDay(today())}`),
+    el("table", {}, el("tbody", {}, w.rows.map(r => el("tr", {}, el("td", {}, r[0]), el("td", {}, money(r[1])))), el("tr", {}, el("td", {}, "Total"), el("td", {}, money(w.total))))), now.note ? el("p", {}, now.note) : null, el("p", {}, termsLine()), el("p", {}, data.shop.phone || ""));
+  print();
+};
+$("saveq").onclick = () => {
+  if (!need()) return; const w = work(now), last = data.quotes[0];
+  if (last && JSON.stringify(last.q) === JSON.stringify(now) && last.total === w.total) return toast(`Already saved as quote ${last.no}.`);
+  /* the lines are saved as they are today, so changing a price later never changes an old quote */
+  data.quotes.unshift({ id: newId(), no: data.next++, day: today(), state: "Sent", q: JSON.parse(JSON.stringify(now)), rows: w.rows, total: w.total });
+  save(); drawSaved(); toast(`Saved as quote ${data.next - 1}.`);
+};
+$("clearq").onclick = () => { const was = now; now = blank(); drawInputs(); drawTotal(); toast("Cleared.", () => { now = was; drawInputs(); drawTotal(); }); };
+$("see").onclick = e => { e.preventDefault(); $("paper").scrollIntoView(); };
+
+/* ---------- saved ---------- */
+function drawSaved() {
+  const won = data.quotes.filter(q => q.state === "Won"), lost = data.quotes.filter(q => q.state === "Lost").length, open = data.quotes.filter(q => q.state === "Sent");
+  const sum = a => money(a.reduce((t, q) => t + q.total, 0));
+  $("score").textContent = data.quotes.length ? `Waiting on ${open.length}, worth ${sum(open)}. Won ${won.length}, worth ${sum(won)}. Lost ${lost}.` : "";
+  $("list").replaceChildren(...(data.quotes.length ? data.quotes.map(q => el("div", { class: "q" },
+    el("div", {}, el("h3", {}, q.q.name || "No name"), el("div", { class: "small" }, `Quote ${q.no}, ${niceDay(q.day)}${q.q.reach ? ", " + q.q.reach : ""}`)), el("div", { class: "amt" }, money(q.total)),
+    el("div", { class: "btns" }, el("label", {}, el("span", { class: "small" }, "How it went "), (() => { const s = el("select", { onchange: e => { q.state = e.target.value; save(); drawSaved(); } }, ["Sent", "Won", "Lost"].map(v => el("option", {}, v))); s.value = q.state; return s; })()),
+      el("button", { class: "btn", type: "button", onclick: () => copy(asText(q.q, q, q.day), "Copied.") }, "Copy"),
+      el("button", { class: "btn", type: "button", onclick: () => { now = JSON.parse(JSON.stringify(q.q)); drawInputs(); drawTotal(); location.hash = "quote"; if (work(now).total !== q.total) toast("Your prices changed since this quote. This is today's price."); } }, "Open"),
+      el("button", { class: "btn", type: "button", "aria-label": `Delete quote ${q.no}`, onclick: () => { const i = data.quotes.indexOf(q); data.quotes.splice(i, 1); save(); drawSaved(); toast(`Quote ${q.no} deleted.`, () => { data.quotes.splice(i, 0, q); save(); drawSaved(); }); } }, "Delete"))))
+    : [el("div", { class: "empty" }, el("h2", {}, "No quotes yet"), el("p", {}, "Price a job, press Save quote, and it waits here until you mark it won or lost."), el("a", { class: "btn main", href: "#quote" }, "Price a job"))]));
+}
+
+/* ---------- prices ---------- */
+const field = (label, obj, key, o = {}) => el("label", { class: o.wide ? "wide" : "" }, label, el("input", { type: o.type || "text", inputmode: o.number ? "decimal" : undefined, value: obj[key] ?? "", autocomplete: "off",
+  oninput: e => { obj[key] = o.number ? num(e.target.value) : e.target.value; data.shop.sample = false; save(); paint(); drawInputs(); drawTotal(); } }));
+const gone = (list, item, name) => el("button", { class: "link", type: "button", "aria-label": `Remove ${item.name || name}`, onclick: () => { const i = list.indexOf(item); list.splice(i, 1); draw(); save(); toast("Removed.", () => { list.splice(i, 0, item); save(); draw(); }); } }, "Remove");
+const more = (words, list, item) => el("button", { class: "btn", type: "button", style: "justify-self:start", onclick: () => { list.push(item()); save(); draw(); } }, words);
+function drawPrices() {
+  const s = data.shop;
+  $("shopset").replaceChildren(el("div", { class: "prow" }, field("Business name", s, "name", { wide: 1 }), field("Phone", s, "phone"), field("Accent color", s, "accent", { type: "color" })),
+    el("div", { class: "prow" }, field("Line at the bottom of the quote", s, "terms", { wide: 1 }), field("Smallest job", s, "minimum", { number: 1 }), field("Tax %", s, "tax", { number: 1 }), field("Good for, days", s, "days", { number: 1 })));
+  $("svcset").replaceChildren(...data.services.map(x => el("div", { class: "prow" }, field("What", x, "name", { wide: 1 }), field("Per", x, "unit"), field("Price", x, "price", { number: 1 }), gone(data.services, x, "service"))), more("Add something you sell", data.services, () => ({ id: newId(), name: "New service", unit: "item", price: 0 })));
+  $("choset").replaceChildren(...data.choices.flatMap(c => [el("div", { class: "prow" }, field("Question", c, "name", { wide: 1 }), gone(data.choices, c, "question")),
+    ...c.options.map(o => el("div", { class: "prow" }, field("Answer", o, "name", { wide: 1 }), field("Times", o, "times", { number: 1 }), c.options.length > 1 ? gone(c.options, o, "answer") : null)), more("Add an answer", c.options, () => ({ name: "New answer", times: 1 }))]),
+    more("Add a question", data.choices, () => ({ id: newId(), name: "New question", options: [{ name: "Normal", times: 1 }, { name: "Harder", times: 1.25 }] })));
+  $("extset").replaceChildren(...data.extras.map(x => { const k = el("select", { onchange: e => { x.kind = e.target.value; save(); drawInputs(); drawTotal(); } }, el("option", { value: "flat" }, "Set amount"), el("option", { value: "percent" }, "Percent")); k.value = x.kind;
+    return el("div", { class: "prow" }, field("Extra", x, "name", { wide: 1 }), el("label", {}, "Kind", k), field("Amount", x, "price", { number: 1 }), gone(data.extras, x, "extra")); }), more("Add an extra", data.extras, () => ({ id: newId(), name: "New extra", kind: "flat", price: 0 })));
+}
+function draw() { drawInputs(); drawTotal(); drawSaved(); drawPrices(); backupNote(); }
+paint(); draw(); go(location.hash.slice(1) || "quote");
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{"look": "poster", "size": "portrait", "out": "roof-streaks", "brand": "brand.json",
+ "caption": "Those black streaks on your roof aren't dirt. Rain won't wash them off.\n\nThe quickest way to wreck a roof is to blast them with a pressure washer. Swipe for what they are, what works, and the one question to ask anybody you hire.\n\nText ROOF to 555-0142 and send a photo. I'll tell you if yours needs it.\n\n#dallashomes #roofwashing #tarrantcounty",
+ "slides": [
+  {"type": "cover", "head": "The black streaks on your roof are *alive*", "text": "And the usual fix makes it worse."},
+  {"type": "point", "head": "It isn't dirt.\nIt's algae.", "text": "It lands on the shingles as a speck, then grows down the slope in long dark lines.", "follows": "The cover says the streaks are alive, so this says they're algae."},
+  {"type": "point", "head": "Rain won't wash it off", "text": "Water helps it grow. That's why the shady side of the roof always looks worse.", "follows": "If it's algae that grows, why doesn't rain wash it off?"},
+  {"type": "quote", "head": "So people grab a pressure washer. *Please don't.*", "follows": "Rain won't wash it, so people reach for a washer."},
+  {"type": "compare", "a": {"label": "Pressure washer", "text": "Strips the grit off your shingles. The algae's roots stay."}, "b": {"label": "Soft wash", "text": "Cleaner does the work. Rinsed about as hard as a garden hose."}, "follows": "Why not a pressure washer? Here's what it does next to a soft wash."},
+  {"type": "number", "number": "$650", "head": "A roof wash, start to finish", "text": "One price. It takes us about 5 hours.", "follows": "A soft wash sounds better. What does a wash cost?"},
+  {"type": "list", "head": "Look up tonight", "items": ["Dark lines running down the slope", "Worse on the shady side", "Moss along the edges"], "follows": "Is it worth the price? Look at your own roof."},
+  {"type": "point", "head": "See none of that?\nLeave it alone.", "text": "Don't pay anybody to wash a clean roof. That includes us.", "follows": "You looked for the dark lines. If there are none, leave the roof."},
+  {"type": "payoff", "head": "Ask one thing before you hire: *\"What pressure do you use?\"*", "text": "If they're proud of how strong it is, say no thanks.", "follows": "You won't pay for a clean roof. If you do pay somebody, ask this before you hire."},
+  {"type": "cta", "head": "Not sure about yours?", "text": "Before you hire anybody, send a photo from your driveway. Ray will tell you if it needs it.", "action": "Text ROOF to 555-0142", "follows": "Not sure what to ask or who to hire? Ray will look at a photo and tell you."}
+ ]}

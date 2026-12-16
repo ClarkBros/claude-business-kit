@@ -1,0 +1,30 @@
+/* A till receipt on a coloured counter: typewriter letters, dashed lines, torn edges */
+.s{--paper:var(--light);--pi:var(--dark);padding:64px 84px 0;font-family:'Courier Prime';font-size:48px;line-height:1.24}
+.s.dark{--fill:var(--main)}
+.s .paper{position:relative;flex:1;min-height:0;background:var(--paper);color:var(--pi);display:flex;flex-direction:column;padding:26px 56px 0;margin-bottom:104px}
+.s .paper:before,.s .paper:after{content:"";position:absolute;left:0;right:0;height:26px;background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/38px 26px,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/38px 26px}
+.s .paper:after{bottom:-25px}
+.s .paper:before{top:-25px;transform:scaleY(-1)}
+.s .top{padding:16px 0 20px;border-bottom:5px dashed;font-size:36px;font-weight:700}
+.s .ft{padding:18px 0 26px;border-top:5px dashed;font-weight:700;font-size:36px}
+.s .in{padding:34px 0 24px}
+.s .hd{font-weight:700;letter-spacing:-.045em;line-height:1.06;text-wrap:wrap}
+.s em{background:var(--pi);color:var(--paper);padding:.02em .12em 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.s .tx{border-top:5px dashed;padding-top:26px;margin-top:22px}
+.s .big-n{font-weight:700;font-size:44px;line-height:1.2;margin-bottom:20px}
+.s .big-n:before{content:"ITEM "}
+.t-cover .tx{border:0;padding-top:6px}
+.t-number .num{font-weight:700;letter-spacing:-.08em;white-space:nowrap}
+.t-number .in{text-align:center}.t-number .hd.h2{font-size:70px}.t-number .tx{text-align:left}
+.t-list .hd{font-size:96px;margin-bottom:26px}
+.t-list li{display:flex;gap:26px;padding:22px 0;border-top:5px dashed;line-height:1.15;font-size:var(--li);flex:1;max-height:230px;align-items:center}
+.t-list li b{min-width:38px}
+.t-list li.p{justify-content:space-between}
+.t-compare .in{gap:0}
+.t-compare .side{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 0 10px}
+.t-compare .b{border-top:5px dashed;padding-top:28px}
+.t-compare .lab{font-weight:700;font-size:42px;background:var(--pi);color:var(--paper);align-self:flex-start;padding:8px 18px 2px;margin-bottom:18px}
+.t-photo .pic{flex:1;min-height:0;filter:grayscale(1) contrast(1.15)}.t-photo .fit{flex:none;height:200px;margin-top:24px}.t-photo .tx{border:0;margin:0;padding-top:8px}
+.t-cta .go{font-weight:700;font-size:70px;line-height:1.1;letter-spacing:-.05em;background:var(--pi);color:var(--paper);padding:34px 30px 24px;margin:22px 0 0;text-align:center}
+.sq .bars{display:none}.sq .top{padding-top:4px}
+.bars{height:92px;margin:22px 0 4px;background:repeating-linear-gradient(90deg,var(--pi) 0 6px,transparent 6px 12px,var(--pi) 12px 22px,transparent 22px 27px,var(--pi) 27px 30px,transparent 30px 41px,var(--pi) 41px 55px,transparent 55px 60px)}

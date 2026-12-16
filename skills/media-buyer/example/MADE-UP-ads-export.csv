@@ -1,0 +1,11 @@
+﻿"Reporting starts","Reporting ends","Campaign name","Ad set name","Ad name","Ad delivery","Results","Result indicator","Cost per results","Amount spent (USD)","Impressions","Reach","Frequency","Link clicks","CTR (link click-through rate)"
+2026-11-01,2026-11-30,,,,,,,,"$2,946.40",171200,60100,,1810,
+2026-11-01,2026-11-30,Fall leads,Everyone,Roof price sign,active,14,actions:onsite_conversion.lead_grouped,40.00,$560.00,31000,14000,2.21,420,1.35
+2026-11-01,2026-11-30,Fall leads,Everyone,Truck and logo,active,,,,$612.40,42000,9800,4.29,96,0.23
+2026-11-01,2026-11-30,Fall leads,Everyone,Before and after,active,2,actions:onsite_conversion.lead_grouped,391.00,$782.00,38000,15000,2.5,460,1.21
+
+2026-11-01,2026-11-30,Fall leads,Everyone,HOA letter,active,7,actions:onsite_conversion.lead_grouped,70,$490.00,22000,9000,2.44,300,1.36
+2026-11-01,2026-11-30,Fall leads,Everyone,Free redo,active,1,actions:onsite_conversion.lead_grouped,92,$92.00,5200,3100,1.7,64,1.23
+2026-11-01,2026-11-30,Get seen,Everyone,Drone video,inactive,9100,actions:video_thruplay_watched_actions,0.03,$310.00,33000,9200,3.5,470,1.4
+2026-11-01,2026-11-30,Fall leads,Everyone,Window ad,archived,"—",,,$100.00,0,0,,0,
+2026-11-01,2026-11-30,Fall leads,Everyone,Not started,not_delivering,,,,0,0,0,,0,

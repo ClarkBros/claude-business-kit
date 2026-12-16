@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{BASE}}/</loc></url>
+  <url><loc>{{BASE}}/about.html</loc></url>
+  <url><loc>{{BASE}}/services.html</loc></url>
+  <url><loc>{{BASE}}/house-washing.html</loc></url>
+  <url><loc>{{BASE}}/gallery.html</loc></url>
+  <url><loc>{{BASE}}/faq.html</loc></url>
+  <url><loc>{{BASE}}/roof-cleaning.html</loc></url>
+</urlset>

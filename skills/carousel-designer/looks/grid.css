@@ -1,0 +1,32 @@
+/* Swiss poster: strict left edge, one shape that rolls from slide to slide, type at the bottom */
+.s .top{position:absolute;left:64px;right:64px;top:0;padding-top:50px;z-index:3;font-weight:700}
+.s .shape{position:relative;flex:none;height:500px;overflow:hidden;background:var(--fill)}
+.s .shape i{position:absolute;width:760px;height:760px;border-radius:50%;background:var(--bg);left:var(--cx);top:120px}
+.s .shape .top{left:64px}
+.s .shape u{position:absolute;left:0;top:40px;height:74px;width:100%;background:var(--fill)}
+.s .shape,.s .shape .top{color:var(--onfill)}
+.s .in{padding:44px 64px 0}
+.s .ft{padding:22px 64px 52px;font-weight:700}
+.s .hd{font-weight:800;letter-spacing:-.045em;line-height:1;text-wrap:wrap}
+.s em{color:var(--pop)}.s.main em{--embg:var(--on-main);background:linear-gradient(transparent 15%,var(--embg) 15% 89%,transparent 89%);color:var(--main-ink);padding:0 .09em;margin:0 -.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.s .tx{padding-top:24px;max-width:880px}
+.s .big-n{position:absolute;right:64px;bottom:28px;font:800 300px/.8 'DM Sans';letter-spacing:-.07em;color:var(--onfill);z-index:2}
+.s .big-n.over{color:var(--ink)}
+.t-cover .shape{height:430px}
+.t-number .num{font-weight:800;letter-spacing:-.07em;white-space:nowrap;line-height:.9;color:var(--pop)}
+.t-number .shape,.t-list .shape,.t-compare .shape{height:150px}.t-number .shape i,.t-list .shape i,.t-compare .shape i{display:none}
+.t-number .hd.h2{font-size:80px}
+.t-list .hd{font-size:120px;margin:14px 0 36px}
+.t-list li{display:grid;grid-template-columns:130px 1fr auto;padding:26px 0;border-top:8px solid var(--ink);font-weight:700;font-size:var(--li);line-height:1.15;flex:1;max-height:240px}
+.t-list li b{color:var(--pop);font-weight:800}
+.t-compare .in{padding-top:0}
+.t-compare .side{flex:1;min-height:0;display:grid;grid-template-columns:260px 1fr;align-content:start;padding:40px 0 20px;border-bottom:8px solid var(--ink)}
+.t-compare .side .fit{height:100%}
+.t-compare .b{border:0}.t-compare .lab{font-weight:800;color:var(--pop);font-size:42px;padding-top:8px}
+.t-photo .shape{display:none}.t-photo .pic{height:760px;flex:none;margin:0 -64px}.t-photo .in{padding-top:0}.t-photo .fit{margin-top:30px}
+.sq.t-photo .pic{height:540px}
+.t-photo .top{position:static;padding:50px 64px 26px}
+.t-cta .shape{height:360px}
+.t-cta .go{font-weight:800;font-size:74px;line-height:1.1;letter-spacing:-.03em;background:var(--fill);color:var(--onfill);padding:36px 40px;margin:30px 0 0;align-self:stretch}
+/* a pale brand colour can't be read as letters on a light page, so it goes behind the word */
+.s.light.weak em{--embg:var(--main);background:linear-gradient(transparent 15%,var(--embg) 15% 89%,transparent 89%);color:var(--dark);padding:0 .09em;margin:0 -.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}

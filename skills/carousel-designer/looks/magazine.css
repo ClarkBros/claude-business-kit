@@ -1,0 +1,30 @@
+/* A printed magazine page: serif, thin rules, a wide empty margin with the number in it */
+.s{padding:0 72px}
+.s .top{padding:50px 0 22px;border-bottom:2px solid var(--ink);font-weight:500}
+.s .ft{padding:20px 0 48px;border-top:2px solid var(--ink)}
+.s .hd{font-family:'Gelasio';font-weight:600;letter-spacing:-.018em;line-height:1.06;text-wrap:pretty}
+.s em{font-style:italic;color:var(--pop)}
+.s .in{padding:52px 0 40px;position:relative}
+.t-point .in:has(.big-n),.t-quote .in{padding-left:214px}
+.s .big-n{position:absolute;left:-6px;top:8px;font:italic 400 230px/1 'Gelasio';color:var(--pop)}
+.t-point .tx,.t-payoff .tx{border-left:3px solid var(--pop);padding-left:34px}
+.t-cover .in{padding-top:70px}
+.t-cover .tx{font:italic 400 54px/1.28 'Gelasio';max-width:780px;padding-top:24px}
+.t-number .num{font-family:'Gelasio';font-weight:400;letter-spacing:-.04em;color:var(--pop);white-space:nowrap;align-items:flex-end}
+.t-number .hd.h2{font-size:72px;border-top:2px solid var(--ink);padding-top:28px}.t-number .tx{margin-top:20px}
+.t-list .hd{font-size:112px;margin-bottom:38px}
+.t-list li{display:flex;gap:34px;padding:24px 0;border-top:2px solid var(--ink);font-size:var(--li);line-height:1.25;flex:1;max-height:230px;align-items:center}
+.t-list li b{font:italic 400 2em/1 'Gelasio';color:var(--pop);min-width:1.1em}
+.t-compare .in{flex-direction:row;gap:0;padding:52px 0}
+.t-compare .side{flex:1;min-width:0;display:flex;flex-direction:column;padding-right:42px}
+.t-compare .b{border-left:2px solid var(--ink);padding:0 0 0 42px}
+.t-compare .lab{white-space:nowrap;font:italic 400 48px/1.2 'Gelasio';color:var(--pop);margin-bottom:26px}
+.t-compare .a .lab{color:inherit}
+.t-compare .tx{margin-top:26px}
+.t-quote .in:before{content:"\201C";position:absolute;left:-8px;top:20px;font:400 360px/1 'Gelasio';color:var(--pop)}
+.t-quote .hd{font-weight:400}
+.t-photo .pic{flex:1;min-height:0}.t-photo .fit{flex:none;height:210px;margin-top:30px}.t-photo .tx{margin-top:10px}
+.t-photo .in{padding-top:30px}
+.t-cta .go{font:italic 400 84px/1.15 'Gelasio';color:var(--pop);border-bottom:5px solid;align-self:flex-start;margin-top:34px}
+/* a pale brand colour can't be read as letters on a light page, so it goes behind the word */
+.s.light.weak em{--embg:var(--main);background:linear-gradient(transparent 10%,var(--embg) 10% 92%,transparent 92%);color:var(--dark);padding:0 .09em;margin:0 -.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a visit</title>
+<style>
+:root{--accent:#ffd23f;--on-accent:#101010;--accent-words:#ffd23f;--bg:#111210;--lift:#1f211d;--edge:#8b8f84;--ink:#f7f7f2;--soft:#c3c6bb}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.15rem/1.45 "Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:dark;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent-words);outline-offset:3px}
+.in{width:min(1080px,100% - 40px);margin-inline:auto}
+header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding:16px 0}
+#shopname{font-weight:800;font-size:1.2rem}
+header a{min-height:44px;display:inline-flex;align-items:center;color:var(--ink);font-weight:600}
+.strip{background:var(--accent);color:var(--on-accent);padding:12px 20px;text-align:center;font-weight:700}
+h1{font-weight:800;font-size:clamp(2.7rem,10vw,5.6rem);line-height:.95;letter-spacing:-.045em;padding:26px 0 14px;text-wrap:balance;max-width:11ch}
+.lede{font-size:1.25rem;color:var(--soft);max-width:38ch;padding-bottom:20px}
+h2{font-weight:800;font-size:1.7rem;letter-spacing:-.02em;margin-bottom:16px}
+fieldset{border:0;padding:0;margin:40px 0 0;min-width:0}
+legend{font-weight:800;font-size:1.7rem;letter-spacing:-.02em;padding:0 0 16px}
+.sm{font-size:1rem;color:var(--soft)}
+.btn{min-height:54px;padding:8px 22px;border:2px solid var(--ink);background:transparent;font-weight:700;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit;text-align:center}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+input:not([type=radio]):not([type=checkbox]):not([type=color]):not([type=file]),select,textarea{width:100%;min-height:56px;border:2px solid var(--edge);border-radius:10px;background:var(--lift);padding:10px 14px}
+label{font-weight:600}
+.err{color:#ffb4a8;font-weight:600;font-size:1rem}
+[aria-invalid=true]{border-color:#ffb4a8!important}
+
+.jobs{display:grid;gap:10px}
+.jobs label,.times label{position:relative;border:2px solid var(--edge);border-radius:10px;min-height:64px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;align-items:center;cursor:pointer}
+.jobs b{font-size:1.2rem}
+.jobs input,.times input,.days input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+label:has(>input:checked){background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+label:has(>input:checked) .sm{color:inherit}
+label:has(>input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+label:has(>input:disabled){opacity:.45;cursor:not-allowed}
+/* the calendar is the thing people remember: big numbers, torn off like a wall calendar */
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.days label{position:relative;border:2px solid var(--edge);border-radius:10px;min-height:104px;display:grid;place-content:center;text-align:center;cursor:pointer;line-height:1.1}
+.days b{display:block;font-size:2.5rem;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.days span{font-size:1rem;font-weight:600}
+.times{display:grid;gap:10px}
+.you{display:grid;gap:18px}
+.you label{display:grid;gap:7px}
+
+.ticket{margin:44px 0 60px;background:var(--ink);color:#111210;border-radius:14px;padding:28px 26px;-webkit-mask:radial-gradient(circle 13px at 0 108px,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 108px,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 13px at 0 108px,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 13px at 100% 108px,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.ticket h2{min-height:54px;margin:0 0 24px;display:flex;align-items:center}
+.ticket dl{margin:0;border-top:2px dashed #111210;padding-top:20px;display:grid;gap:10px}
+.ticket dl div{display:grid;grid-template-columns:90px 1fr;gap:12px}
+.ticket dt{color:#55584f}.ticket dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.ticket .acts{display:grid;gap:10px;margin-top:24px}
+.ticket .btn{border-color:#111210}.ticket .btn.main{background:#111210;color:#fff}
+.ticket .sm{color:#55584f;margin-top:14px}
+
+.own{display:grid;gap:40px;padding-bottom:60px}
+.req{border-top:2px solid var(--edge);padding:20px 0;display:grid;gap:10px}
+.req{overflow-wrap:anywhere}.req>*{min-width:0}
+.req h3{font-size:1.35rem;font-weight:800}
+.req .when{font-weight:800;color:var(--accent-words);font-size:1.15rem}
+.req .btns{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:4px}
+.req select{width:auto;min-width:150px}
+.req.off{opacity:.6}
+.empty{border:2px dashed var(--edge);border-radius:14px;padding:30px 24px}
+.empty p{margin-top:8px;color:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tabs button{min-height:48px;padding:6px 18px;border-radius:999px;border:2px solid var(--edge);background:none;font-weight:700}
+.tabs [aria-pressed=true]{background:var(--ink);color:#111210;border-color:var(--ink)}
+.warn{background:#4a2018;border-radius:10px;padding:10px 14px;font-weight:600}
+.prow{display:grid;gap:12px;padding:16px 0;border-top:2px solid #3b3e37;align-items:end}
+.prow label{display:grid;gap:6px}
+.week{display:flex;flex-wrap:wrap;gap:8px}
+.week label{position:relative;min-height:52px;padding:8px 16px;border:2px solid var(--edge);border-radius:10px;display:flex;align-items:center;cursor:pointer}
+.week input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}
+input[type=color]{width:100%;height:56px;border:2px solid var(--edge);border-radius:10px;background:var(--lift);padding:5px}
+.linkb{background:none;border:0;min-height:44px;padding:0 4px;font-weight:700;text-decoration:underline;text-underline-offset:4px;justify-self:start}
+details summary{min-height:56px;display:flex;align-items:center;font-weight:800;font-size:1.7rem;letter-spacing:-.02em;cursor:pointer}
+details summary::after{content:"+";margin-left:14px;color:var(--accent-words)}
+details[open] summary::after{content:"\2212"}
+footer{border-top:2px solid #3b3e37;padding:26px 0 60px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+footer p{flex:1 1 260px}
+.file{position:relative;cursor:pointer}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.file:focus-within{outline:3px solid var(--accent-words);outline-offset:3px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--ink);color:#111210;border-radius:14px;padding:8px 24px;min-height:56px;display:flex;align-items:center;gap:16px;font-weight:700;z-index:9;width:max-content;max-width:calc(100% - 32px)}
+#toast button{min-height:44px;border:0;background:none;font-weight:800;text-decoration:underline}
+@media(min-width:860px){
+  .book{display:grid;grid-template-columns:1fr 360px;gap:0 60px;align-items:start}
+  .ticket{position:sticky;top:24px;margin-top:38px}
+  .times{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .you{grid-template-columns:1fr 1fr}.you .wide{grid-column:1/-1}
+  .prow{grid-template-columns:2fr 1fr 1fr auto}
+}
+</style>
+</head>
+<body>
+<header><div class="in"><span id="shopname"></span><a href="#owner" data-go="owner" id="toOwner">Owner page</a><a href="#book" data-go="book" id="toBook" hidden>See the booking page</a></div></header>
+<div class="strip" id="sample" hidden>Sample set up. Change the jobs, days and phone on the owner page.</div>
+<div class="strip" id="nosave" role="alert" hidden>This browser isn't saving. Save a backup before you close this page.</div>
+
+<main class="in">
+  <section data-view="book">
+    <h1>Pick a day.</h1>
+    <p class="lede" id="lede"></p>
+    <form class="book" id="form" novalidate>
+      <div>
+        <fieldset><legend>What do you need?</legend><div class="jobs" id="jobs"></div><p class="err" id="e-job" hidden>Pick one.</p></fieldset>
+        <fieldset><legend>Which day?</legend><div class="days" id="days"></div><p class="err" id="e-day" hidden>Pick a day.</p></fieldset>
+        <fieldset><legend>What time?</legend><div class="times" id="times"></div><p class="err" id="e-time" hidden>Pick a time.</p></fieldset>
+        <fieldset><legend>Who and where?</legend><div class="you">
+          <label>Your name<input id="name" autocomplete="name" maxlength="80" aria-describedby="e-name"><span class="err" id="e-name" hidden>We need a name.</span></label>
+          <label>Your phone<input id="phone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="e-phone"><span class="err" id="e-phone" hidden>We need a phone number to confirm. At least 7 digits.</span></label>
+          <label class="wide">Address<input id="where" autocomplete="street-address" maxlength="160" aria-describedby="e-where"><span class="err" id="e-where" hidden>Where should we come?</span></label>
+          <label class="wide">Anything we should know?<textarea id="notes" rows="3" maxlength="500"></textarea></label>
+        </div></fieldset>
+      </div>
+      <aside class="ticket" aria-label="Your request">
+        <h2>Your request</h2>
+        <dl id="sum"></dl>
+        <div class="acts" id="acts"></div>
+        <p class="sm">This is a request. It isn't booked until we write back.</p>
+      </aside>
+    </form>
+  </section>
+
+  <section data-view="owner" hidden>
+    <h1>Requests</h1>
+    <div class="own">
+      <div>
+        <h2>Add one from a message</h2>
+        <label for="paste" class="sm" style="display:block;margin-bottom:8px">Copy the text a customer sent you and paste it here. You can paste several at once.</label>
+        <textarea id="paste" rows="4"></textarea>
+        <button class="btn main" id="addpaste" type="button" style="margin-top:12px">Add to my list</button>
+      </div>
+      <div><h2>Your list</h2><p class="sm" style="margin:-8px 0 14px">Took one by phone? Fill in the booking page here and press Save it on this device.</p><div class="tabs" id="tabs" role="group" aria-label="Show"></div><div id="list"></div></div>
+      <details id="setup"><summary>Set up</summary>
+        <div id="shopset"></div>
+        <h3 style="margin-top:24px">Jobs</h3><div id="jobset"></div>
+        <h3 style="margin-top:24px">Days you work</h3><div class="week" id="week" style="margin-top:12px"></div>
+        <h3 style="margin-top:24px">Times</h3><div id="timeset"></div>
+        <h3 style="margin-top:24px">Days off</h3><div id="offset"></div>
+        <h3 style="margin-top:24px">Put these changes online</h3>
+        <p class="sm" style="margin:8px 0 12px">What you change here stays on this device. To show it to customers, copy your set up, give it to Claude with this file, and put the new file online.</p>
+        <button class="btn" type="button" id="copyset">Copy my set up</button>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer id="ownfoot" hidden><div class="in"><p class="sm">Saved on this device only, in this browser. <span id="backupnote"></span></p>
+  <button class="btn" id="backup" type="button">Save a backup</button>
+  <label class="btn file">Bring back a backup<input type="file" id="restore" accept=".json,application/json"></label>
+</div></footer>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* ===== CHANGE THIS PART =====
+   Customers open this page on their own phone, so what you type on the owner page stays on YOUR device.
+   For customers to see your real jobs, days and phone, they have to be written here before it goes online. */
+const KEY = "booking-request";         /* a short name with no spaces. Use a different one for every app you make */
+const TITLE = "Book a visit";
+const PAGE = "#111210";
+const START = {
+  shop: { name: "Dalton Exterior Cleaning", phone: "", email: "", accent: "#ffd23f", sample: true, area: "Fort Worth and 20 miles around", ahead: 21, notice: 1 },
+  jobs: [{ id: "a", name: "Gutter cleaning", about: "About 2 hours" }, { id: "b", name: "Window cleaning", about: "About 3 hours" }, { id: "c", name: "Roof wash", about: "Half a day" }, { id: "d", name: "Not sure yet", about: "We'll take a look" }],
+  week: [1, 2, 3, 4, 5],               /* 0 is Sunday */
+  times: [{ id: "m", name: "Morning, 8 to 12", fits: 2 }, { id: "n", name: "Afternoon, 1 to 5", fits: 2 }],
+  off: [], requests: []
+};
+/* ===== END ===== */
+const good = d => !!d && typeof d === "object" && !!d.shop && Array.isArray(d.jobs) && Array.isArray(d.times) && Array.isArray(d.week) && Array.isArray(d.requests) && Array.isArray(d.off);
+/* ---------- small helpers, the same in every template ---------- */
+const $ = id => document.getElementById(id);
+/* builds page parts. Words people typed always go in as plain text, never as code */
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k === "class") n.className = v;
+    else if (k === "value") n.value = v;
+    else if (k === "checked") n.checked = true;
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  n.append(...kids.flat().filter(k => k !== null && k !== undefined && k !== false));
+  return n;
+}
+const newId = () => Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 6);
+const today = (add = 0) => { const d = new Date(); d.setDate(d.getDate() + add); return isoDay(d); };
+const isoDay = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const dayFrom = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+const niceDay = iso => dayFrom(iso).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+
+let data = load();
+function load() {
+  const fresh = JSON.parse(JSON.stringify(START));
+  try { const got = JSON.parse(localStorage.getItem(KEY)); return good(got) ? { ...fresh, ...got } : fresh; } catch (e) { return fresh; }
+}
+function save(changed = true) {
+  if (changed) data.sinceBackup = (data.sinceBackup || 0) + 1;
+  try { localStorage.setItem(KEY, JSON.stringify(data)); $("nosave").hidden = true; } catch (e) { $("nosave").hidden = false; }
+  backupNote();
+}
+/* the same file open in two tabs stays in step */
+addEventListener("storage", e => { if (e.key === KEY) { data = load(); paint(); draw(); } });
+
+let toastTimer;
+function toast(words, undo) {
+  const t = $("toast"); t.replaceChildren(el("span", {}, words));
+  if (undo) t.append(el("button", { type: "button", onclick: () => { undo(); t.hidden = true; } }, "Undo"));
+  t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, undo ? 9000 : 3500);
+}
+function download(name, text, type) {
+  const a = el("a", { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const t = el("textarea", { "aria-label": "Text to copy" }); t.value = text; document.body.append(t); t.select(); const ok = document.execCommand("copy"); t.remove(); if (!ok) return toast("Couldn't copy. Select the words and copy them yourself."); }
+  toast(done);
+}
+function backup() {
+  data.sinceBackup = 0; data.lastBackup = today(); save(false);
+  download(KEY + "-backup-" + today() + ".json", JSON.stringify(data, null, 1), "application/json"); toast("Backup saved to your downloads.");
+}
+function restore(file) {
+  if (!file) return;
+  file.text().then(t => {
+    let got; try { got = JSON.parse(t); } catch (e) { return toast("That isn't a backup file from here. Nothing changed."); }
+    if (!good(got)) return toast("That isn't a backup file from here. Nothing changed.");
+    const before = data; data = { ...JSON.parse(JSON.stringify(START)), ...got }; save(false); paint(); draw();
+    toast("Backup is back.", () => { data = before; save(false); paint(); draw(); });
+  });
+}
+function backupNote() {
+  const n = data.sinceBackup || 0;
+  $("backupnote").textContent = (data.lastBackup ? "Last backup " + niceDay(data.lastBackup) + ". " : "No backup yet. ") + (n ? n + (n === 1 ? " change" : " changes") + " since." : "Nothing new since.");
+}
+/* one accent colour. Words on it, and words in it, are adjusted until they are easy to read */
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const lum = c => { const v = c.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+const gap = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+function paint() {
+  const c = /^#[0-9a-f]{6}$/i.test(data.shop.accent) ? data.shop.accent : START.shop.accent, a = rgb(c), page = rgb(PAGE), to = lum(page) > .5 ? 0 : 255;
+  let w = a, i = 0; while (gap(w, page) < 4.6 && i++ < 40) w = w.map(x => Math.round(x + (to - x) * .08));
+  const s = document.documentElement.style;
+  s.setProperty("--accent", c); s.setProperty("--on-accent", gap(a, [255, 255, 255]) >= gap(a, [16, 16, 16]) ? "#ffffff" : "#101010"); s.setProperty("--accent-words", "rgb(" + w.join() + ")");
+  $("shopname").textContent = data.shop.name; document.title = TITLE + " | " + data.shop.name; $("sample").hidden = !data.shop.sample;
+}
+function go(view) {
+  if (!document.querySelector(`[data-view="${view}"]`)) view = document.querySelector("[data-view]").dataset.view;
+  document.querySelectorAll("[data-view]").forEach(v => { v.hidden = v.dataset.view !== view; });
+  document.querySelectorAll("[data-go]").forEach(b => b.dataset.go === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+}
+addEventListener("hashchange", () => { go(location.hash.slice(1)); scrollTo(0, 0); });
+$("backup").onclick = backup;
+$("restore").onchange = e => { restore(e.target.files[0]); e.target.value = ""; };
+
+/* ---------- customer page ---------- */
+let mine = false;                      /* turns true once the owner page is opened on this device */
+let now = { job: "", day: "", time: "", code: newCode() };
+function newCode() { const s = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; return Array.from({ length: 6 }, () => s[Math.floor(Math.random() * s.length)]).join(""); }
+const live = r => r.state === "New" || r.state === "Confirmed";
+const taken = (day, time, skip) => data.requests.filter(r => live(r) && r.day === day && r.time === time && r !== skip).length;
+const full = (day, t) => taken(day, t.name) >= (t.fits || 1);
+function radios(box, name, list, key, words) {
+  $(box).replaceChildren(...list.map(x => el("label", {}, el("input", { type: "radio", name, value: x.v, checked: now[key] === x.v, disabled: x.no, onchange: () => { now[key] = x.v; $("e-" + key).hidden = true; if (key === "day") drawTimes(); drawTicket(); } }), words(x))));
+}
+function drawBook() {
+  $("lede").textContent = `Tell us what you need and when. We'll write back to confirm.${data.shop.area ? " We cover " + data.shop.area + "." : ""}`;
+  radios("jobs", "job", data.jobs.map(j => ({ v: j.name, about: j.about })), "job", x => [el("b", {}, x.v), el("span", { class: "sm" }, x.about || "")]);
+  const days = []; const n = Math.min(60, Math.max(1, Number(data.shop.ahead) || 21));
+  for (let i = Math.max(0, Number(data.shop.notice) || 0); i <= n; i++) { const iso = today(i), d = dayFrom(iso); if (data.week.includes(d.getDay()) && !data.off.includes(iso)) days.push({ v: iso, d, no: data.times.length > 0 && data.times.every(t => full(iso, t)) }); }
+  if (now.day && !days.some(x => x.v === now.day && !x.no)) now.day = "";
+  radios("days", "day", days, "day", x => [el("span", {}, x.d.toLocaleDateString(undefined, { weekday: "short" })), el("b", {}, String(x.d.getDate())), el("span", {}, x.no ? "Full" : x.d.toLocaleDateString(undefined, { month: "short" }))]);
+  if (!days.length) $("days").replaceChildren(el("p", { style: "grid-column:1/-1" }, "No open days right now. Please call us."));
+  drawTimes(); drawTicket();
+}
+function drawTimes() {
+  const t = data.times.map(t => ({ v: t.name, no: !!now.day && full(now.day, t) }));
+  if (t.some(x => x.no && x.v === now.time)) now.time = "";
+  radios("times", "time", t, "time", x => [el("b", {}, x.v), x.no ? el("span", {}, "Full") : null]);
+}
+const val = id => $(id).value.trim();
+const request = () => ({ code: now.code, job: now.job, day: now.day, time: now.time, name: val("name"), phone: val("phone"), where: val("where"), notes: val("notes").replace(/\s*\n+\s*/g, " / ") });
+const asText = r => [`Request for ${data.shop.name}`, `Name: ${r.name}`, `Phone: ${r.phone}`, `Job: ${r.job}`, `Day: ${r.day} (${niceDay(r.day)})`, `Time: ${r.time}`, `Address: ${r.where}`, r.notes ? `Notes: ${r.notes}` : "", `Code: ${r.code}`].filter(Boolean).join("\n");
+function drawTicket() {
+  const r = request();
+  $("sum").replaceChildren(...[["Job", r.job], ["Day", r.day && niceDay(r.day)], ["Time", r.time], ["Name", r.name], ["Phone", r.phone], ["Address", r.where]].map(([a, b]) => el("div", {}, el("dt", {}, a), el("dd", {}, b || " "))));
+  const s = data.shop, b = [], send = (words, how, main) => el("button", { class: "btn" + (main ? " main" : ""), type: "button", onclick: () => check() && how(asText(request())) }, words);
+  if (s.phone) b.push(send("Text my request", t => { location.href = `sms:${s.phone.replace(/[^\d+]/g, "")}?&body=${encodeURIComponent(t)}`; }, true));
+  if (s.email) b.push(send("Email my request", t => { location.href = `mailto:${s.email}?subject=${encodeURIComponent("Booking request")}&body=${encodeURIComponent(t)}`; }, !b.length));
+  b.push(send("Copy my request", t => copy(t, s.phone ? "Copied. Paste it in a text to " + s.phone : "Copied. Paste it in a message to us."), !b.length));
+  if (mine || data.requests.length || s.sample) b.push(send("Save it on this device", () => { keep([{ ...request(), state: "New", at: today() }]); now = { job: "", day: "", time: "", code: newCode() }; $("form").reset(); drawBook(); toast("Saved. It's on the owner page."); }));
+  $("acts").replaceChildren(...b);
+}
+function check() {
+  const r = request(), bad = { job: !r.job, day: !r.day, time: !r.time, name: !r.name, phone: r.phone.replace(/\D/g, "").length < 7, where: !r.where };
+  let first;
+  for (const [k, no] of Object.entries(bad)) { $("e-" + k).hidden = !no; const box = { job: "jobs", day: "days", time: "times" }[k], f = box ? $(box).querySelector("input:not(:disabled)") : $(k); if (!box) no ? f.setAttribute("aria-invalid", "true") : f.removeAttribute("aria-invalid"); if (no && !first) first = f; }
+  if (first) { first.focus(); first.scrollIntoView({ block: "center" }); toast("A few things are missing."); }
+  return !first;
+}
+["name", "phone", "where", "notes"].forEach(id => { $(id).oninput = () => { if ($("e-" + id) && val(id)) { $("e-" + id).hidden = true; $(id).removeAttribute("aria-invalid"); } drawTicket(); }; });
+$("form").onsubmit = e => e.preventDefault();
+
+$("copyset").onclick = () => { const { requests, sinceBackup, lastBackup, ...mineOnly } = data; copy("Put this in START in my booking page, with requests: []\n" + JSON.stringify({ ...mineOnly, shop: { ...data.shop, sample: false } }, null, 2), "Copied. Paste it to Claude with this file."); };
+
+/* ---------- owner page ---------- */
+let show = "Open";
+function keep(list) {
+  let n = 0; for (const r of list) if (!data.requests.some(x => x.code === r.code)) { data.requests.push(r); n++; }
+  if (n) save(); drawOwner(); return n;
+}
+/* reads the message back. People's phones add things around it, so it looks for the labels and ignores the rest */
+function read(text) {
+  return text.split(/(?=Request for )/).map(p => {
+    const g = k => (p.match(new RegExp("^[^\\S\\n]*" + k + ":[^\\S\\n]*(.*)$", "mi")) || [])[1]?.trim() || "";
+    const day = (g("Day").match(/\d{4}-\d{2}-\d{2}/) || [])[0] || "";
+    return { code: g("Code").toUpperCase().slice(0, 12), job: g("Job"), day, time: g("Time"), name: g("Name"), phone: g("Phone"), where: g("Address"), notes: g("Notes"), state: "New", at: today() };
+  }).filter(r => r.name && r.day && r.code && !isNaN(dayFrom(r.day)) && isoDay(dayFrom(r.day)) === r.day);
+}
+$("addpaste").onclick = () => {
+  const t = val("paste"); if (!t) { $("paste").focus(); return toast("Paste the customer's message first."); }
+  const got = read(t); if (!got.length) return toast("I can't find a request in that. It needs the Name, Day and Code lines.");
+  const n = keep(got); $("paste").value = ""; toast(n ? `Added ${n}.` + (n < got.length ? " The rest were already here." : "") : "That one is already on your list.");
+};
+function drawOwner() {
+  const pass = { Open: live, "All": () => true, Done: r => r.state === "Done", Canceled: r => r.state === "Canceled" };
+  $("tabs").replaceChildren(...Object.keys(pass).map(k => el("button", { type: "button", "aria-pressed": String(show === k), onclick: () => { show = k; drawOwner(); } }, `${k} ${data.requests.filter(pass[k]).length}`)));
+  const list = data.requests.filter(pass[show]).sort((a, b) => a.day.localeCompare(b.day) || data.times.findIndex(t => t.name === a.time) - data.times.findIndex(t => t.name === b.time));
+  $("list").replaceChildren(...(list.length ? list.map(r => {
+    const t = data.times.find(t => t.name === r.time), over = live(r) && t && taken(r.day, r.time, r) + 1 > t.fits, sel = el("select", { onchange: e => { r.state = e.target.value; save(); drawOwner(); drawBook(); } }, ["New", "Confirmed", "Done", "Canceled"].map(v => el("option", {}, v)));
+    sel.value = r.state;
+    const msg = r.state === "Canceled" ? `Hi ${r.name}, we can't make ${niceDay(r.day)}. Is there another day that works?` : `Hi ${r.name}, you're set for ${r.job} on ${niceDay(r.day)}, ${r.time}. See you then. ${data.shop.name}`;
+    return el("article", { class: "req" + (live(r) ? "" : " off") }, el("div", { class: "when" }, `${niceDay(r.day)}, ${r.time}`), el("h3", {}, `${r.name}: ${r.job}`), el("p", {}, r.where), r.notes ? el("p", { class: "sm" }, r.notes) : null,
+      over ? el("p", { class: "warn" }, `Too many for this time. You said ${t.fits} fit.`) : null, live(r) && r.day < today() ? el("p", { class: "warn" }, "This day has passed. Mark it done or canceled.") : null,
+      el("div", { class: "btns" }, el("label", {}, el("span", { class: "sm" }, "Status "), sel), r.phone ? el("a", { class: "btn", href: "tel:" + r.phone.replace(/[^\d+]/g, "") }, "Call " + r.phone) : null,
+        el("button", { class: "btn", type: "button", onclick: () => copy(msg, "Reply copied. Paste it to them.") }, r.state === "Canceled" ? "Copy a sorry text" : "Copy a yes text"),
+        el("button", { class: "btn", type: "button", "aria-label": `Delete ${r.name}`, onclick: () => { const i = data.requests.indexOf(r); data.requests.splice(i, 1); save(); drawOwner(); drawBook(); toast("Deleted.", () => { data.requests.splice(i, 0, r); save(); drawOwner(); drawBook(); }); } }, "Delete")));
+  }) : [el("div", { class: "empty" }, el("h3", {}, show === "Open" ? "Nothing waiting" : "Nothing here"), el("p", {}, "When a customer texts you a request, paste it above and it lands here in date order."))]));
+}
+const field = (label, obj, key, o = {}) => el("label", {}, label, el("input", { type: o.type || "text", min: o.min, value: obj[key] ?? "", autocomplete: "off", oninput: e => { obj[key] = o.type === "number" ? Math.max(Number(o.min || 0), Number(e.target.value) || 0) : e.target.value; data.shop.sample = false; save(); paint(); drawBook(); } }));
+const gone = (list, item, what) => el("button", { class: "linkb", type: "button", "aria-label": `Remove ${what}`, onclick: () => { const i = list.indexOf(item); list.splice(i, 1); save(); draw(); toast("Removed.", () => { list.splice(i, 0, item); save(); draw(); }); } }, "Remove");
+function drawSetup() {
+  const s = data.shop;
+  $("shopset").replaceChildren(el("div", { class: "prow" }, field("Business name", s, "name"), field("Phone that gets the texts", s, "phone", { type: "tel" }), field("Email", s, "email", { type: "email" })), el("div", { class: "prow" }, field("Area you cover", s, "area"), field("Days ahead people can book", s, "ahead", { type: "number", min: 1 }), field("Days of notice you need", s, "notice", { type: "number", min: 0 }), field("Color", s, "accent", { type: "color" })));
+  $("jobset").replaceChildren(...data.jobs.map(j => el("div", { class: "prow" }, field("Job", j, "name"), field("About", j, "about"), gone(data.jobs, j, j.name))), el("button", { class: "btn", type: "button", onclick: () => { data.jobs.push({ id: newId(), name: "New job", about: "" }); save(); draw(); } }, "Add a job"));
+  $("week").replaceChildren(...["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d, i) => el("label", {}, el("input", { type: "checkbox", checked: data.week.includes(i), onchange: e => { data.week = e.target.checked ? [...data.week, i] : data.week.filter(x => x !== i); save(); drawBook(); } }), d)));
+  $("timeset").replaceChildren(...data.times.map(t => el("div", { class: "prow" }, field("Time", t, "name"), field("How many fit", t, "fits", { type: "number", min: 1 }), gone(data.times, t, t.name))), el("button", { class: "btn", type: "button", onclick: () => { data.times.push({ id: newId(), name: "New time", fits: 1 }); save(); draw(); } }, "Add a time"));
+  const d = el("input", { type: "date", "aria-label": "Day off", min: today() });
+  $("offset").replaceChildren(el("div", { class: "prow" }, d, el("button", { class: "btn", type: "button", onclick: () => { if (!d.value) return toast("Pick a date first."); if (!data.off.includes(d.value)) data.off.push(d.value); data.off.sort(); save(); draw(); } }, "Add day off")), ...data.off.map(x => el("div", { class: "prow" }, el("b", {}, niceDay(x)), gone(data.off, x, niceDay(x)))));
+}
+function draw() { drawBook(); drawOwner(); drawSetup(); backupNote(); }
+const which = () => { const own = location.hash === "#owner"; if (own && !mine) { mine = true; drawTicket(); }
+  /* customers don't get a link to the owner page. Yours is this page's address with #owner on the end */
+  $("toOwner").hidden = own || !(mine || data.requests.length || data.shop.sample); $("toBook").hidden = !own; $("ownfoot").hidden = !own; };
+addEventListener("hashchange", which);
+paint(); draw(); go(location.hash.slice(1) || "book"); which();
+</script>
+</body>
+</html>

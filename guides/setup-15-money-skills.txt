@@ -1,0 +1,12 @@
+Add these 15 skills for me. Run each command, and tell me if one doesn't work.
+
+npx -y skills add mohitagw15856/pm-claude-skills --skill unclaimed-money-tracer --skill lower-my-bill --skill bank-fee-refund --skill resale-flip-kit --skill clip-factory --skill price-increase-announcement -g -a claude-code -y
+npx -y skills add ilan-uzan/claude-money-skills --skill raise --skill hustle -g -a claude-code -y
+npx -y skills add coreyhaines31/marketingskills --skill cold-email --skill offers --skill cro -g -a claude-code -y
+npx -y skills add abullaisi/upwork-skills --skill upwork-proposal-writer -g -a claude-code -y
+claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install small-business@knowledge-work-plugins
+claude plugin marketplace add AgriciDaniel/claude-ads
+claude plugin install paid-ads@ai-marketing-hub-claude-ads
+
+When you're done, list all 15 and what I should say to use each one.

@@ -1,0 +1,326 @@
+{
+  "about": "Written before the checker was run on these sites. 'fail' lists the planted problem and words the proof line must contain. 'pass' lists decoys that must not be flagged. All three businesses are made up.",
+  "bad": {
+    "1": [
+      "fail",
+      "OAI-SearchBot",
+      "ChatGPT and Claude search bots blocked along with the training bots"
+    ],
+    "2": [
+      "pass",
+      "",
+      "nothing hidden"
+    ],
+    "3": [
+      "fail",
+      "/driveway-cleaning.html",
+      "sitemap leaves out pages"
+    ],
+    "3b": [
+      "fail",
+      "/roof-cleaning.html",
+      "sitemap lists a page that is gone"
+    ],
+    "4": [
+      "fail",
+      "what you do",
+      "opens with Welcome to our website"
+    ],
+    "5": [
+      "fail",
+      "/services.html",
+      "two pages titled Home"
+    ],
+    "5b": [
+      "fail",
+      "/driveway-cleaning.html",
+      "a page with no description"
+    ],
+    "6": [
+      "pass",
+      "Dalton, GA",
+      "city is in the footer text"
+    ],
+    "7": [
+      "fail",
+      "pricing",
+      "call for pricing; $25 off and $1,000,000 insurance are decoys"
+    ],
+    "8": [
+      "fail",
+      "Roof cleaning, Gutter cleaning",
+      "two of four services have no page"
+    ],
+    "9": [
+      "fail",
+      "Great question",
+      "three of four answers stall"
+    ],
+    "10": [
+      "fail",
+      "widget",
+      "reviews only in an outside widget"
+    ],
+    "11": [
+      "fail",
+      "706-555-0111",
+      "schema has a phone number that is nowhere on the site"
+    ],
+    "12": [
+      "fail",
+      "555-0187",
+      "two phone numbers"
+    ],
+    "13": [
+      "pass",
+      "Ray",
+      "owner is named"
+    ],
+    "14": [
+      "fail",
+      "2023",
+      "expired special"
+    ],
+    "14b": [
+      "fail",
+      "2022",
+      "old copyright year"
+    ],
+    "15": [
+      "pass",
+      "",
+      "plain HTML"
+    ]
+  },
+  "good": {
+    "1": [
+      "pass",
+      "",
+      "only /admin/ is closed"
+    ],
+    "2": [
+      "pass",
+      "",
+      "thank-you page is hidden on purpose"
+    ],
+    "3": [
+      "pass",
+      "",
+      "complete"
+    ],
+    "4": [
+      "pass",
+      "Asheville",
+      ""
+    ],
+    "5": [
+      "pass",
+      "",
+      ""
+    ],
+    "6": [
+      "pass",
+      "Asheville",
+      ""
+    ],
+    "7": [
+      "pass",
+      "$",
+      "$10 off is a decoy, real prices exist"
+    ],
+    "8": [
+      "pass",
+      "Nail trim",
+      ""
+    ],
+    "9": [
+      "pass",
+      "",
+      "Have more questions? is a decoy"
+    ],
+    "10": [
+      "pass",
+      "Biscuit",
+      ""
+    ],
+    "11": [
+      "pass",
+      "",
+      "schema uses Ln, the page uses Lane"
+    ],
+    "12": [
+      "pass",
+      "",
+      "two ways of writing one phone number, LLC in the footer"
+    ],
+    "13": [
+      "pass",
+      "Marisol",
+      ""
+    ],
+    "14": [
+      "pass",
+      "",
+      "2016 start date and a dated 2021 article are decoys"
+    ],
+    "15": [
+      "pass",
+      "",
+      ""
+    ]
+  },
+  "mixed": {
+    "1": [
+      "pass",
+      "",
+      "only the training bot is blocked"
+    ],
+    "2": [
+      "fail",
+      "/services/monthly-bookkeeping/",
+      "noindex on a service page"
+    ],
+    "3": [
+      "pass",
+      "",
+      "sitemap index, not named in robots.txt"
+    ],
+    "4": [
+      "fail",
+      "where",
+      "says what and who, never where"
+    ],
+    "5": [
+      "pass",
+      "",
+      ""
+    ],
+    "6": [
+      "fail",
+      "No city",
+      "near you is not a place"
+    ],
+    "7": [
+      "fail",
+      "/rates/",
+      "price only appears with JavaScript; save $500 is a decoy"
+    ],
+    "8": [
+      "pass",
+      "Payroll",
+      ""
+    ],
+    "9": [
+      "pass",
+      "",
+      "questions in fold-out boxes"
+    ],
+    "10": [
+      "fail",
+      "picture",
+      "reviews are pictures"
+    ],
+    "11": [
+      "fail",
+      "No LocalBusiness",
+      "no schema"
+    ],
+    "12": [
+      "pass",
+      "541",
+      "dots and brackets, St and Street, a fax number"
+    ],
+    "13": [
+      "fail",
+      "/our-story/",
+      "dedicated team of professionals"
+    ],
+    "14": [
+      "pass",
+      "",
+      "dated 2022 article"
+    ],
+    "15": [
+      "fail",
+      "/rates/",
+      "page is empty without JavaScript"
+    ]
+  },
+  "holdout": {
+    "1": [
+      "fail",
+      "Bingbot",
+      "Bingbot blocked by its own rule"
+    ],
+    "2": [
+      "pass",
+      "",
+      ""
+    ],
+    "3": [
+      "fail",
+      "No sitemap",
+      "no sitemap anywhere"
+    ],
+    "4": [
+      "pass",
+      "Leeds",
+      "h1 inside a header tag"
+    ],
+    "5": [
+      "pass",
+      "",
+      ""
+    ],
+    "6": [
+      "pass",
+      "Leeds",
+      "no US state"
+    ],
+    "7": [
+      "pass",
+      "£",
+      "pounds"
+    ],
+    "8": [
+      "fail",
+      "Safe opening",
+      "one of three services has no page"
+    ],
+    "9": [
+      "fail",
+      "1 customer question",
+      "only one question on the site"
+    ],
+    "10": [
+      "pass",
+      "2am",
+      "reviews in plain divs"
+    ],
+    "11": [
+      "fail",
+      "No LocalBusiness",
+      "no schema"
+    ],
+    "12": [
+      "pass",
+      "0113",
+      "UK phone, & in the name"
+    ],
+    "13": [
+      "pass",
+      "Dev Harrow",
+      ""
+    ],
+    "14": [
+      "pass",
+      "",
+      ""
+    ],
+    "15": [
+      "pass",
+      "",
+      "unclosed tags, one theme script"
+    ]
+  }
+}

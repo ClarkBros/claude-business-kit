@@ -1,0 +1,69 @@
+FIRST EXAMPLE BANK
+Statement period 11/01/2025 - 02/28/2026          Account number 000440718842
+
+Deposits and additions
+DATE      DESCRIPTION                                   AMOUNT
+11/06     SQUARE INC SQ TRANSFER                        820.75
+11/13     SQUARE INC SQ TRANSFER                        2,030.66
+11/20     SQUARE INC SQ TRANSFER                        1,270.60
+11/27     SQUARE INC SQ TRANSFER                        1,520.09
+12/04     SQUARE INC SQ TRANSFER                        668.60
+12/11     SQUARE INC SQ TRANSFER                        1,993.76
+12/18     SQUARE INC SQ TRANSFER                        1,543.16
+12/25     SQUARE INC SQ TRANSFER                        2,039.82
+01/01     SQUARE INC SQ TRANSFER                        1,908.74
+01/08     SQUARE INC SQ TRANSFER                        837.82
+01/15     SQUARE INC SQ TRANSFER                        950.14
+01/22     SQUARE INC SQ TRANSFER                        598.72
+01/29     SQUARE INC SQ TRANSFER                        562.26
+02/05     SQUARE INC SQ TRANSFER                        417.25
+02/12     SQUARE INC SQ TRANSFER                        842.45
+02/19     SQUARE INC SQ TRANSFER                        1,385.60
+02/26     SQUARE INC SQ TRANSFER                        306.09
+Total deposits and additions      $19,696.51
+
+Electronic withdrawals and purchases
+DATE      DESCRIPTION                                   AMOUNT
+11/03     SQUARESPACE INC. SQSP.COM NY                  23.00
+11/03     WINCO FOODS BOISE ID                          94.46
+11/07     XERO INC HTTPSWWW.XERO CO                     42.00
+11/11     WINCO FOODS BOISE ID                          38.18
+11/12     FS *CLIPNEST FASTSPRING                       12.95
+11/15     WINCO FOODS BOISE ID                          79.52
+11/18     STARBUCKS 771 BOISE ID                        4.01
+11/19     INTUIT *QUICKBOOKS ONLINE                     35.00
+11/22     WINCO FOODS BOISE ID                          97.38
+11/23     STARBUCKS 771 BOISE ID                        8.36
+12/03     SQUARESPACE INC. SQSP.COM NY                  23.00
+12/03     MAVERIK FUEL 221                              62.45
+12/03     MAVERIK FUEL 221                              49.04
+12/07     XERO INC HTTPSWWW.XERO CO                     42.00
+12/11     GRANGER TILE SUPPLY                           221.09
+12/11     GRANGER TILE SUPPLY                           221.09
+12/12     FS *CLIPNEST FASTSPRING                       12.95
+12/17     MAVERIK FUEL 221                              69.76
+12/19     INTUIT *QUICKBOOKS ONLINE                     35.00
+12/19     MAVERIK FUEL 221                              53.45
+12/24     WINCO FOODS BOISE ID                          51.55
+12/31     MAVERIK FUEL 221                              68.80
+01/03     SQUARESPACE INC. SQSP.COM NY                  23.00
+01/07     XERO INC HTTPSWWW.XERO CO                     42.00
+01/08     WIRE TRANSFER FEE                             25.00
+01/08     MAVERIK FUEL 221                              31.45
+01/12     FS *CLIPNEST FASTSPRING                       12.95
+01/16     STARBUCKS 771 BOISE ID                        5.25
+01/16     STARBUCKS 771 BOISE ID                        5.25
+01/19     INTUIT *QUICKBOOKS ONLINE                     40.00
+01/20     MAVERIK FUEL 221                              42.77
+01/20     STARBUCKS 771 BOISE ID                        6.22
+02/03     SQUARESPACE INC. SQSP.COM NY                  23.00
+02/07     XERO INC HTTPSWWW.XERO CO                     42.00
+02/09     STARBUCKS 771 BOISE ID                        5.08
+02/12     FS *CLIPNEST FASTSPRING                       12.95
+02/17     MAVERIK FUEL 221                              66.99
+02/19     INTUIT *QUICKBOOKS ONLINE                     40.00
+02/21     WINCO FOODS BOISE ID                          97.74
+02/21     STARBUCKS 771 BOISE ID                        4.03
+02/25     MAVERIK FUEL 221                              37.84
+Total withdrawals      $1,908.56
+Page 2 of 2

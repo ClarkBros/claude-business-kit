@@ -1,0 +1,9 @@
+Set up 10 skills that replace 10 apps on my phone. Run these two commands:
+
+claude plugin marketplace add ClarkBros/claude-business-kit
+claude plugin install app-replacements@claude-business-kit
+
+When you're done, list all 10 and one thing I can say to use each one:
+language tutor, writing fixer, translator, post designer, slides, trip planner, meal planner, resume builder, budget builder, day planner.
+
+Then ask me which app I want to get rid of first, and help me do that job right now.

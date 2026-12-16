@@ -1,0 +1,27 @@
+/* A sign bolted to a wall: everything centred inside a painted frame */
+.s{padding:46px}
+.s:before{content:"";position:absolute;inset:34px;border:9px solid var(--ink);border-radius:58px;pointer-events:none}
+.s:after{content:"";position:absolute;inset:66px;border-radius:50%;pointer-events:none}
+.bolts i{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--ink)}
+.bolts i:nth-child(1){left:74px;top:74px}.bolts i:nth-child(2){right:74px;top:74px}.bolts i:nth-child(3){left:74px;bottom:74px}.bolts i:nth-child(4){right:74px;bottom:74px}
+.s .top{justify-content:center;padding:34px 90px 0;font-weight:700}.s .top .no{display:none}
+.s .in{padding:30px 54px 10px;text-align:center;align-items:stretch}
+.s .ft{padding:14px 90px 30px;justify-content:center;gap:34px;font-weight:700}.s .ft .who2{display:none}
+.s .hd{font-family:'Archivo Black';font-weight:400;letter-spacing:-.025em;line-height:1.05}
+.s .fit{align-items:center}
+.s em{color:var(--pop)}.s.main em{--embg:var(--on-main);background:linear-gradient(transparent 8%,var(--embg) 8% 94%,transparent 94%);color:var(--main-ink);padding:0 .09em;margin:0 -.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.s .tx{padding:26px 10px 10px}
+.s .big-n{align-self:center;flex:none;min-width:150px;height:150px;border-radius:34px;background:var(--ink);color:var(--bg);font:400 92px/150px 'Archivo Black'}
+.t-number .num{font-family:'Archivo Black';font-weight:400;letter-spacing:-.05em;white-space:nowrap;color:var(--pop)}
+.t-number .hd.h2{font-size:68px}
+.t-list .hd{font-size:80px;margin:10px 0 34px}
+.t-list li{background:var(--ink);color:var(--bg);border-radius:26px;padding:24px 30px;margin-top:18px;font-weight:700;font-size:calc(var(--li)*.94);line-height:1.2;flex:1;max-height:200px;display:flex;align-items:center;justify-content:center}
+.t-list li b{display:none}
+.t-compare .in{gap:26px}
+.t-compare .side{flex:1;min-height:0;border-radius:36px;border:7px solid var(--ink);padding:26px 34px;display:flex;flex-direction:column}
+.t-compare .b{background:var(--ink);color:var(--bg)}
+.t-compare .lab{font-weight:800;font-size:42px}
+.t-photo .pic{flex:1;min-height:0;border-radius:36px;margin-top:8px}.t-photo .fit{flex:none;height:210px;margin-top:22px}.t-photo .tx{padding-top:4px}
+.t-cta .go{font:400 62px/1.15 'Archivo Black';background:var(--ink);color:var(--bg);border-radius:34px;padding:36px 30px;margin:20px 0 14px}
+/* a pale brand colour can't be read as letters on a light page, so it goes behind the word */
+.s.light.weak em{--embg:var(--main);background:linear-gradient(transparent 8%,var(--embg) 8% 94%,transparent 94%);color:var(--dark);padding:0 .09em;margin:0 -.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}

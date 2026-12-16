@@ -1,0 +1,26 @@
+/* A page torn from a notebook: ruled lines, a margin, marker pen headings, a highlighter */
+.s{--rule:color-mix(in srgb,var(--ink) 13%,var(--bg));padding:0 64px 0 176px;background:var(--bg);line-height:68px}
+.lines{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 65px,var(--rule) 65px 68px) 0 132px;clip-path:inset(132px 0 0 0)}
+.lines:before{content:"";position:absolute;left:136px;top:0;bottom:0;width:5px;background:var(--fill)}
+.holes i{position:absolute;left:44px;width:48px;height:48px;border-radius:50%;background:var(--hole)}
+.holes i:nth-child(1){top:16%}.holes i:nth-child(2){top:48%}.holes i:nth-child(3){top:80%}
+.s>.top,.s>.in,.s>.ft{position:relative}
+.s .top{padding:56px 0 24px;height:132px;font-weight:700}
+.s .ft{height:110px;padding-bottom:36px;font-weight:700}
+.s .in{padding-top:40px}
+.s .hd{font-family:'Permanent Marker';line-height:1.14;font-weight:400;text-wrap:wrap}
+.s em{--embg:var(--hi);background:linear-gradient(transparent 12%,var(--embg) 12% 88%,transparent 88%);color:var(--hi-ink);padding:0 .1em;margin:0 -.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.s .tx{font-size:50px;font-weight:500;padding:8px 0 34px}
+.s .big-n{flex:none;width:150px;height:140px;display:grid;place-items:center;font:400 96px/1 'Permanent Marker';border:8px solid var(--pop);border-radius:48% 52% 55% 45%/55% 48% 52% 45%;color:var(--pop);margin:0 0 26px -10px;transform:rotate(-5deg)}
+.t-number .num{font-family:'Permanent Marker';white-space:nowrap;color:var(--pop);line-height:1.05}
+.t-number .hd.h2{font-size:74px;padding-bottom:20px}
+.t-list .hd{font-size:104px;margin-bottom:30px}
+.t-list li{display:flex;gap:32px;font-size:var(--li);line-height:1.22;font-weight:500;flex:1;max-height:220px;align-items:center}
+.t-list li b{flex:none;width:58px;height:58px;border:7px solid var(--pop);border-radius:10px;font-size:0;position:relative;transform:rotate(-3deg)}
+.t-list li b:after{content:"";position:absolute;left:12px;top:-20px;width:24px;height:50px;border:solid var(--pop);border-width:0 9px 9px 0;transform:rotate(38deg)}
+.t-compare .side{flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:20px}
+.t-compare .lab{font:400 58px/1.2 'Permanent Marker';color:var(--pop)}
+.t-compare .a .fit{opacity:1}
+.t-compare .b{border-top:8px solid var(--pop);padding-top:24px}
+.t-photo .pic{flex:1;min-height:0;border:20px solid #fff;box-shadow:0 8px 26px rgba(0,0,0,.28);transform:rotate(-1.6deg);margin:0 14px 0 -30px}.t-photo .fit{flex:none;height:230px;margin-top:36px}.t-photo .tx{padding:0 0 10px}
+.t-cta .go{font:400 74px/1.16 'Permanent Marker';color:var(--onfill);background:var(--fill);padding:30px 36px;margin:10px 0 30px -14px;transform:rotate(-1.5deg);align-self:flex-start}

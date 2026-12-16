@@ -1,0 +1,27 @@
+/* A builder's drawing: fine grid, measured lines, tall narrow letters, typed labels */
+.s{--g:color-mix(in srgb,var(--ink) 11%,var(--bg));padding:54px;background:linear-gradient(var(--g) 2px,transparent 2px) var(--gx) 0/54px 54px,linear-gradient(90deg,var(--g) 2px,transparent 2px) var(--gx) 0/54px 54px,var(--bg)}
+.s:before{content:"";position:absolute;inset:54px;border:4px solid var(--ink);pointer-events:none}
+.s .top{font:600 32px/1 'Plex Mono';height:108px;padding:0 36px;border-bottom:4px solid var(--ink);margin:0 4px;background:var(--bg);border-top:4px solid var(--ink)}
+.s .ft{font:600 32px/1 'Plex Mono';height:108px;padding:0 36px;border-top:4px solid var(--ink);margin:0 4px 4px;background:var(--bg)}
+.s .in{padding:44px 44px 40px}
+.s .hd{font-family:'Barlow Condensed';font-weight:700;line-height:1;letter-spacing:-.01em;text-wrap:wrap}
+.s em{color:var(--pop)}
+.s .tx{background:var(--bg);border:4px solid var(--ink);padding:26px 32px;margin-top:24px;font-size:46px;position:relative}
+.s .tx:before{content:"";position:absolute;left:70px;top:-28px;width:4px;height:24px;background:var(--ink)}
+.s .big-n{font:600 40px/1 'Plex Mono';display:flex;align-items:center;gap:22px;margin-bottom:26px}
+.s .big-n:before{content:"NO."}
+.s .big-n:after{content:"";flex:1;height:26px;border:solid var(--ink);border-width:0 4px;background:linear-gradient(var(--ink),var(--ink)) center/100% 4px no-repeat}
+.t-number .num{font-family:'Barlow Condensed';font-weight:700;white-space:nowrap;color:var(--pop);line-height:.9;border:solid var(--ink);border-width:0 0 4px 4px;padding:0 0 10px 26px}
+.t-number .hd.h2{font-size:86px;padding-top:24px}
+.t-list .hd{font-size:132px;margin-bottom:32px}
+.t-list li{display:flex;gap:30px;align-items:center;background:var(--bg);border:4px solid var(--ink);border-bottom-width:0;padding:22px 30px;font-size:var(--li);line-height:1.2;font-weight:600;flex:1;max-height:220px}
+.t-list li:last-child{border-bottom-width:4px}
+.t-list li b{font:600 44px/1 'Plex Mono';color:var(--pop);min-width:52px}
+.t-compare .in{gap:30px}
+.t-compare .side{flex:1;min-height:0;background:var(--bg);border:4px solid var(--ink);padding:26px 32px;display:flex;flex-direction:column}
+.t-compare .b{background:var(--ink);color:var(--bg)}
+.t-compare .lab{font:600 38px/1 'Plex Mono';margin-bottom:20px}
+.t-photo .pic{flex:1;min-height:0;border:4px solid var(--ink)}.t-photo .fit{flex:none;height:210px;margin-top:26px}.t-photo .tx{margin-top:14px}.t-photo .tx:before{display:none}
+.t-cta .go{font:700 92px/1.05 'Barlow Condensed';background:var(--ink);color:var(--bg);padding:34px 36px;margin-top:26px}
+/* a pale brand colour can't be read as letters on a light page, so it goes behind the word */
+.s.light.weak em{--embg:var(--main);background:linear-gradient(transparent 10%,var(--embg) 10% 92%,transparent 92%);color:var(--dark);padding:0 .09em;margin:0 -.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}

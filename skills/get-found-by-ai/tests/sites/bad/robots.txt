@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /admin/
+
+# keep the AI bots out
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+Disallow: /
+
+Sitemap: {{BASE}}/sitemap.xml

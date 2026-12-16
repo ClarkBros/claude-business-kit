@@ -1,0 +1,3 @@
+[{"id": "M1", "must": "Has worked on ladders or roofs", "double": true, "counts": "Any paid job on ladders, roofs or lifts"},
+ {"id": "M2", "must": "Can drive the work van", "counts": "Says they have a license, or drove for a job"},
+ {"id": "M3", "must": "Has dealt with customers face to face", "counts": "Any job where they talked with customers"}]

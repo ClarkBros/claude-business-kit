@@ -1,0 +1,77 @@
+{
+  "label": "Made-up example. Every business, name, number and link here is invented.",
+  "made_up": true,
+  "country": "US",
+  "city": "Fort Worth, TX",
+  "industry": "Property managers",
+  "seller": "Dalton Exterior Cleaning",
+  "selling": "Roof, gutter and window cleaning for small apartment buildings and rentals",
+  "date": "2026-03-09",
+  "watch": ["Two of these share an office phone. One call covers both."],
+  "leads": [
+    {
+      "business": "Pecan Row Property Management", "does": "Manages 40 rental houses and duplexes", "size": "one location",
+      "phone": "817-555-0112", "phone_source": "https://pecanrow.example/contact", "website": "https://pecanrow.example",
+      "email": "office@pecanrow.example", "email_source": "https://pecanrow.example/contact",
+      "contact": "Dana Whitlock", "contact_role": "owner", "contact_source": "https://pecanrow.example/about",
+      "need": "clear", "seen": "Owners: we will line up gutter cleaning twice a year for you",
+      "why_fit": "They promise owners gutter cleaning, so they already buy what you sell.",
+      "opening_line": "Hi Dana, this is Ray with Dalton Exterior Cleaning. Your site says you line up gutter cleaning twice a year for your owners. Who does that for you now?",
+      "source": "https://pecanrow.example/owners", "page": "opened", "checked": "2026-03-09"
+    },
+    {
+      "business": "Trinity Bend Apartments", "does": "One 36-unit apartment building, two stories", "size": "one location",
+      "phone": "(817) 555-0134", "phone_source": "https://trinitybend.example/", "website": "https://trinitybend.example",
+      "contact": "Luis Ortega", "contact_role": "property manager", "contact_source": "https://trinitybend.example/staff",
+      "need": "maybe", "seen": "Exterior refresh coming this spring",
+      "why_fit": "They are fixing up the outside this spring. Washing usually comes before paint.",
+      "opening_line": "Hi Luis, Ray with Dalton Exterior Cleaning. I saw you have an exterior refresh coming this spring. Is the washing already booked, or could I give you a price?",
+      "source": "https://trinitybend.example/news", "page": "opened", "checked": "2026-03-09"
+    },
+    {
+      "business": "Stockyard Rentals", "does": "Short-stay rental houses near downtown", "size": "one location",
+      "phone": "817-555-0159", "phone_source": "https://listings.example/stockyard-rentals", "phone_from": "listing", "other_phones": ["(817) 555-0160 on their booking page"],
+      "website": "https://stockyardrentals.example",
+      "need": "clear", "seen": "Guests mentioned the dirty windows, we hear you",
+      "why_fit": "They answered a review about dirty windows in public.",
+      "opening_line": "Hi, this is Ray with Dalton Exterior Cleaning. I clean windows between guests for rentals. Who handles turnovers for Stockyard Rentals?",
+      "source": "https://listings.example/stockyard-rentals", "page": "opened", "checked": "2026-03-08"
+    },
+    {
+      "business": "Clearfork Realty Group", "does": "Sells and manages homes, 3 offices", "size": "few locations",
+      "phone": "817-555-0171", "phone_source": "https://clearforkrealty.example/contact", "website": "https://clearforkrealty.example",
+      "need": "maybe", "seen": "We manage HOAs and common areas across Tarrant County",
+      "why_fit": "HOAs have shared roofs and gutters that somebody has to clean.",
+      "opening_line": "Hi, Ray with Dalton Exterior Cleaning. I saw you manage HOAs in Tarrant County. Who picks the vendor for roof and gutter cleaning on those?",
+      "source": "https://clearforkrealty.example/hoa", "page": "opened", "checked": "2026-03-09"
+    },
+    {
+      "business": "Clearfork HOA Services", "does": "HOA side of Clearfork Realty Group", "size": "few locations",
+      "phone": "817-555-0171", "phone_source": "https://clearforkhoa.example/", "website": "https://clearforkhoa.example",
+      "need": "guess", "seen": "Vendor sign-up form",
+      "why_fit": "They take new vendors through a form on the site.",
+      "opening_line": "Hi, Ray with Dalton Exterior Cleaning. I found your vendor sign-up form. Before I fill it in, are you adding roof and gutter cleaners right now?",
+      "source": "https://clearforkhoa.example/vendors", "page": "opened", "checked": "2026-03-09"
+    },
+    {
+      "business": "Bigger Than Texas Living", "does": "National apartment chain, 4 buildings here", "size": "chain",
+      "phone": "800-555-0188", "phone_source": "https://biggerliving.example/contact", "website": "https://biggerliving.example",
+      "need": "maybe", "seen": "Vendors must be approved by our regional office",
+      "why_fit": "Big roofs, but a regional office picks vendors. Slow, worth one call.",
+      "opening_line": "Hi, Ray with Dalton Exterior Cleaning here in Fort Worth. Your site says vendors go through the regional office. Could you tell me who to send my insurance and prices to?",
+      "source": "https://biggerliving.example/vendors", "page": "opened", "checked": "2026-03-09"
+    },
+    {
+      "business": "Magnolia Court Townhomes", "does": "Townhome community", "size": "one location",
+      "website": "https://magnoliacourt.example",
+      "need": "guess", "seen": "28 townhomes off Magnolia Avenue",
+      "why_fit": "Right size of building for you. Nothing yet says they need it.",
+      "opening_line": "Hi, Ray with Dalton Exterior Cleaning. I work on townhomes around Magnolia Avenue. Who looks after the roofs and gutters there?",
+      "source": "https://magnoliacourt.example", "page": "search only", "checked": "2026-03-09"
+    }
+  ],
+  "left_out": [
+    {"business": "Fort Worth Lawn Pros", "why": "They cut grass. Came up in search but they don't manage buildings.", "url": "https://fwlawnpros.example"},
+    {"business": "Lakeside Management", "why": "The page says Fort Worth, the address is in Tulsa.", "url": "https://lakesidemgmt.example"}
+  ]
+}
