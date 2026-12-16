@@ -1,0 +1,28 @@
+Help me find the money I'm wasting. First run these two commands:
+
+claude plugin marketplace add ClarkBros/claude-business-kit
+claude plugin install money-finder@claude-business-kit
+
+Then ask me for my bank statement. Tell me to download it as a CSV from my bank's website, a full year if I can, and to take out my account number first. Never ask for my bank password.
+
+Use the money-finder skill on it and check for all 15 of these:
+
+1. Every subscription
+2. Old ones you’re still paying for
+3. Anything charged twice
+4. Prices that went up
+5. Trials that started charging
+6. Two apps doing the same job
+7. Yearly renewals coming up
+8. Bank and ATM fees
+9. Late fees and interest
+10. Refunds that never showed up
+11. Personal stuff on the business card
+12. Customers who stopped paying
+13. Where most of it goes
+14. What’s due in the next 14 days
+15. What to cancel first
+
+Ask me what I've sent back to a store lately, because a statement can't show that by itself.
+
+When you're done, tell me what to cancel first, in order, and how much each one saves me a year. Then write the cancel and refund messages. Don't send anything for me.

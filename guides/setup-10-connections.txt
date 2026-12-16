@@ -1,0 +1,35 @@
+Walk me through connecting my apps to you, one at a time.
+
+Ask me which of these 10 I use and skip the rest. For each one, tell me where to click: Settings, then Connectors, find the app, click Connect, and I sign in myself. Never ask me for a password. If the menu looks different on my screen, ask me what I see.
+
+After each one is connected, run its question below. If there's something in [brackets], ask me first. Don't send, post, pay or delete anything.
+
+1. Gmail
+Look through my inbox from the last 14 days. Who wrote to me and never got an answer? List them with the date and what they wanted, most important first. Skip newsletters and anything automated. Write a short reply for the top three and save them as drafts. Don't send anything.
+
+2. Google Calendar
+Look at my calendar for the last 4 weeks. Where did my time go? Add up the hours by type: customers, meetings, admin, personal. What could I have skipped? Then find my two best open blocks next week for [most important work].
+
+3. Google Drive
+Find the file in my Drive about [what it was]. I think it's from around [when] and it mentioned [anything you remember]. Give me the link and the part I'm looking for. If there are two versions, tell me which one is newer.
+
+4. Slack
+What did I miss in Slack since [Friday]? Only tell me: things I have to do, questions waiting on me, and decisions that got made. Link each message. Skip everything else.
+
+5. Zoom
+Go through my Zoom meetings from the last 7 days. List everything I said I'd do, who I said it to, and by when. Then list what other people said they'd do for me.
+
+6. QuickBooks
+Who owes me money right now? List every unpaid invoice with the name, the amount and how many days late it is. Add up the total. Then write a friendly reminder for anybody over 14 days late. Don't send anything.
+
+7. Stripe
+Look at my Stripe payments from the last 30 days. Which payments failed and never went through? Who canceled? Add up what that's costing me a month. Then write one short message to the people whose card failed. Don't change or refund anything.
+
+8. HubSpot
+Which of my open deals haven't had any activity in 14 days? Table: name, amount, last thing that happened, how long ago. Sort by amount. Write a follow-up for the top five. Don't send anything.
+
+9. Metricool
+Look at my posts from the last 60 days. Which five did the best and what do they have in common? Which five did the worst? Then give me five ideas for next week based on what worked, with the first line of each one.
+
+10. Canva
+Make me a [post / flyer / story] in Canva for [what it's for]. It has to say: [exact words]. Use my brand colors if you can find them. Give me two versions and the links so I can fix them myself.

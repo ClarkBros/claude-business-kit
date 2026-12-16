@@ -1,0 +1,26 @@
+Help me get my business found when people ask AI who to hire. First run these two commands:
+
+claude plugin marketplace add ClarkBros/claude-business-kit
+claude plugin install get-found-by-ai@claude-business-kit
+
+Then ask me for my website address, what I do and where I work.
+
+Use the get-found-by-ai skill to check my website for all 15 of these:
+
+1. Let the AI bots in
+2. Rewrite your first line
+3. Put your city in words
+4. Put your prices in words
+5. Give every service its own page
+6. Answer real questions
+7. Give every page its own title
+8. Put reviews on there as words
+9. Match your name, address and phone
+10. Add schema
+11. Fix your sitemap
+12. Find hidden pages
+13. Make sure it isn’t blank without JavaScript
+14. Get rid of old dates
+15. Put a real person on the about page
+
+Grade me out of 15 and show me the three to fix first. Then write every fix so I can paste it in or send it to whoever runs my website. Don't change my website yourself.
