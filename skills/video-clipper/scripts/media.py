@@ -951,8 +951,8 @@ def trim_flashes(segs, words, scene, fps):
         ws = [w for w in words if a <= (w["s"] + w["e"]) / 2 * fps <= b]
         if ws:
             for c in scene:
-                f = math.ceil(c * fps - 0.01)
-                if a < f <= ws[0]["s"] * fps and f - a < fps * 0.6:
+                f = round(c * fps)
+                if a < f <= (ws[0]["s"] + 0.06) * fps and f - a < fps * 0.6:
                     a = f
                 elif ws[-1]["e"] * fps <= f < b and b - f < fps * 0.6:
                     b = f
@@ -972,6 +972,7 @@ def render(info, segs, words, out, fps, shape="9:16", style=None, frame="auto", 
         work = Path(tmp)
         window = segs[-1][1] / rate + 0.5
         sample, scene = faces(info, start, window) if frame == "auto" else ([], [])
+        scene = [math.floor(c * rate + 0.5) / rate for c in scene]  # the same rounding ffmpeg uses to place frames
         segs = trim_flashes(segs, words, scene, rate)
         total = sum(b - a for a, b in segs)
         _, note = cut_sound(info, segs, rate, work, start, denoise=denoise)
